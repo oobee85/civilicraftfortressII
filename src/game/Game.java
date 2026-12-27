@@ -192,7 +192,7 @@ public class Game {
 		if(existing instanceof Plant) {
 			Plant existingPlant = (Plant)existing;
 			Plant plantUpdate = (Plant)update;
-			existingPlant.setType(plantUpdate.getType());
+			existingPlant.setType(Game.plantTypeMap.get(plantUpdate.getType().name()));
 		}
 		else if(update instanceof Building) {
 			Building existingBuilding = (Building)existing;
@@ -1957,10 +1957,11 @@ public class Game {
 					t.setRoad(road);
 //					road.setImmuneToLiquidDamage(true);
 					world.addBuilding(road);
-					if(t.getPlant() != null) {
-						t.getPlant().setDead(true);
-						t.getPlant().setRemoved(true);
-					}
+					// This way of removing the plant doesnt work with networking
+//					if(t.getPlant() != null) {
+//						t.getPlant().setDead(true);
+//						t.getPlant().setRemoved(true);
+//					}
 				}
 			}
 		}
