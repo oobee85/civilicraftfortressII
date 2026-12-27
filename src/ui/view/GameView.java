@@ -3,6 +3,7 @@ package ui.view;
 import java.awt.*;
 import java.awt.event.*;
 import java.awt.image.*;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.concurrent.*;
 
@@ -870,22 +871,56 @@ public class GameView {
 		
 		boolean selectedAUnit = false;
 		if(hasOnlyBuildings == false) {
+			List<Unit> potentialSelectedUnits = new LinkedList<>();
+			boolean hasOnlyWorkers = true;
+			boolean hasOnlyCaravan = true;
+			boolean hasNoCombat = true;
 			for (Tile tile : tiles) {
 				// goes through all the units on the tile and checks if they are selected
 				for (Unit candidate : tile.getUnits()) {
 					// clicking on tile w/o shift i.e only selects top unit
-					if (candidate.getFaction() == state.faction && (!candidate.getType().isBuilder() || !candidate.getType().isCaravan())) {
-						selectThing(candidate);
-						selectedAUnit = true;
-						// shift enabled -> selects whole stack
-						// shift disabled -> selects top unit
-						if (!shiftEnabled && tiles.size() == 1) {
-							break;
+					if (candidate.getFaction() == state.faction ) {
+						potentialSelectedUnits.add(candidate);
+						if(candidate.getType().isBuilder()) {
+							hasOnlyCaravan = false;
+						}else if(candidate.getType().isCaravan()) {
+							hasOnlyWorkers = false;
+						}else {
+							hasOnlyWorkers = false;
+							hasOnlyCaravan = false;
+							hasNoCombat = false;
 						}
 					}
 				}
 			}
+			if(!potentialSelectedUnits.isEmpty()) {
+				for(Unit candidate : potentialSelectedUnits) {
+					UnitType type = candidate.getType();
+					if(hasNoCombat == false) {
+						if(hasOnlyWorkers == false && type.isBuilder()) {
+							continue;
+						}else if(hasOnlyCaravan == false && type.isCaravan()) {
+							continue;
+						}
+					}else {
+						if(hasOnlyCaravan == false && type.isCaravan()) {
+							continue;
+						}
+
+					}
+					
+					selectThing(candidate);
+					selectedAUnit = true;
+					// shift enabled -> selects whole stack
+					// shift disabled -> selects top unit
+					if (!shiftEnabled && tiles.size() == 1) {
+						break;
+					}
+				}
+			}
+			
 		}
+		
 		if(hasOnlyUnits == false) {
 			if (!selectedAUnit) {
 				for (Tile tile : tiles) {
