@@ -19,7 +19,7 @@ import world.liquid.*;
 public class Generation {
 	
 //	public static final long DEFAULT_SEED = 131313131313131313L;
-	public static final long DEFAULT_SEED = 1;
+	public static final long DEFAULT_SEED = 4;
 	public static final int OREMULTIPLIER = 16384;
 
 	public static void addCliff(World world, float[][] heightmap, Random rand) {
@@ -133,8 +133,9 @@ public class Generation {
 				if (canyonPrevalence[y][x] < 0) {
 					canyonPrevalence[y][x] = 0;
 				}
-				
-				canyonPrevalence[y][x] = canyons[y][x] * canyonPrevalence[y][x];
+
+				canyonPrevalence[y][x] = canyons[y][x] * (0.5 + 0.5*canyonPrevalence[y][x]);
+//				canyonPrevalence[y][x] = canyons[y][x] * canyonPrevalence[y][x];
 //				canyons[y][x] = 1 - canyons[y][x] * canyons[y][x];
 				
 //				erosionMap[y][x] = erosionMap[y][x] * erosionMap[y][x];

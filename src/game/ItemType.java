@@ -53,7 +53,6 @@ public enum ItemType {
 	FASTER_TRAINING   	("RESEARCH_LAB",  makeCosts(BREAD,10),	"Images/interfaces/upgrades/faster_training.png", "Decreases the ticks to produce units by : 50"),
 	UNDYING_ARMY   		("RESEARCH_LAB",  makeCosts(BREAD,500),"Images/interfaces/upgrades/undying_army.png", "Gives all units lifesteal"),
 	BROADHEADS   		("RESEARCH_LAB",  makeCosts(BOW, 10),	"Images/interfaces/upgrades/broadheads.png", "Increases damage of all projectiles by : 15"),
-	
 	;
 	
 	private MipMap mipmap;

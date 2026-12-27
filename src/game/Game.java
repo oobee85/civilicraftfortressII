@@ -672,7 +672,7 @@ public class Game {
 			if (x > 4 && x < world.getWidth() - 3) {
 				if (x % 6 == 0) {
 					tile = world.get(new TileLoc(x, world.getHeight() - 16));
-					spawnCyclopsFort(tile);
+					spawnCyclopsFort(tile, 5);
 					world.spawnAnimal(Game.unitTypeMap.get("OGRE"), tile, cyclops, null);
 					world.spawnAnimal(Game.unitTypeMap.get("TREBUCHET"), tile, cyclops, null);
 				}
@@ -683,7 +683,7 @@ public class Game {
 			if (x > 4 && x < world.getWidth() - 3) {
 				if (x % 6 == 3) {
 					tile = world.get(new TileLoc(x, world.getHeight() - 10));
-					spawnCyclopsFort(tile);
+					spawnCyclopsFort(tile, 5);
 					world.spawnAnimal(Game.unitTypeMap.get("OGRE"), tile, cyclops, null);
 					world.spawnAnimal(Game.unitTypeMap.get("TREBUCHET"), tile, cyclops, null);
 				}
@@ -694,7 +694,7 @@ public class Game {
 			if (x > 4 && x < world.getWidth() - 3) {
 				if (x % 6 == 0) {
 					tile = world.get(new TileLoc(x, world.getHeight() - 5));
-					spawnCyclopsFort(tile);
+					spawnCyclopsFort(tile, 5);
 					world.spawnAnimal(Game.unitTypeMap.get("OGRE"), tile, cyclops, null);
 					world.spawnAnimal(Game.unitTypeMap.get("TREBUCHET"), tile, cyclops, null);
 				}
@@ -746,23 +746,24 @@ public class Game {
 		makeRoads(easymode);
 		world.clearDeadAndAddNewThings();
 //		meteorStrike();
-		
-		spawnStartingEnemies();
 		makeStartingCastleAndUnits(easymode, players, world.worldRNG);
+		spawnStartingEnemies();
+		
 	}
 
 	public void spawnStartingEnemies() {
-		spawnCyclopsFort();
-		spawnDesertRuins();
-		spawnPyramidRuins();
+		// should arrange by largest structure to smallest
+		
 		spawnLabyrinthRuins();
-		spawnForestRuins(2);
 		spawnAbandonedCastle(2);
 		generateStronghold();
+		spawnDesertRuins();
+		spawnPyramidRuins();
+		spawnForestRuins(2);
 		spawnSquareRoom(3);
 		spawnRoundRoom(8);
 		spawnUndead();
-		
+		spawnCyclopsFort();
 		makeDwarves(world);
 		// ent grove
 		// orc town?
@@ -836,64 +837,116 @@ public class Game {
 		Thing windmill = summonBuilding(forWindmill, Game.buildingTypeMap.get("WINDMILL"),
 				world.getFaction(World.UNDEAD_FACTION_ID), true, 0);
 		windmill.setInventory(world.getFaction(World.UNDEAD_FACTION_ID).getInventory());
+	}
+	
+	public boolean validateStructureSpawn(Tile t, int size, List<Terrain> terrainList) {
 
-//		for (TileLoc neighbor : neighbors) {
-//			Animal skeleton = world.spawnAnimal(
-//					Game.unitTypeMap.get("SKELETON"),
-//					world.get(neighbor),
-//					world.getFaction(World.CYCLOPS_FACTION_ID),
-//					null);
-//			skeleton.setPassiveAction(PlannedAction.GUARD);
-//		}
+	    int detectedBadTiles = 0;
+	    int tilesSearched = 0;
+	    if(t.getLocation().x() <= size || t.getLocation().x() + size > world.getWidth()) {
+	    	return false;
+	    }
+	    if(t.getLocation().y() <= size || t.getLocation().y() + size > world.getHeight()) {
+	    	return false;
+	    }
+	    // use this to get the tiles in radius
+	    for (Tile nearby : Utils.getTilesInRadius(t, world, size)){
+	    	tilesSearched ++;
+	    	Tile tile = nearby;
+	    
+            if (tile.hasBuilding()) {
+                return false;
+            }
+            Terrain tileTerrain = tile.getTerrain();
+            boolean terrainMatch = false;
+            if(terrainList != null) {
+            	for (Terrain terrain : terrainList) {
+	                if (tileTerrain == terrain) {
+	                    terrainMatch = true;
+	                    break;
+	                }
+	            }
+	            if (terrainMatch == false) {
+	            	detectedBadTiles ++;
+	            	if(tilesSearched/10 <= detectedBadTiles) {
+	            		return false;
+	            	}
+	            }
+            }
+	    }
+	    return true;
 	}
 
 	public void spawnCyclopsFort() {
+		int size = 5;
+		List<Terrain> terrainList = Arrays.asList(Terrain.ROCK);
 		for (Tile t : world.getTiles()) {
-			if (t.getResource() == ResourceType.IRON) {
-				spawnCyclopsFort(t);
-				break;
+			if (t.getResource() == ResourceType.IRON || t.getResource() == ResourceType.GOLD) {
+				if(validateStructureSpawn(t, (int)(size*4), null)) {
+					spawnCyclopsFort(t, size);
+					return;
+				}
 			}
 		}
 	}
 	public void spawnDesertRuins() {
+		int size = (4+((int)(Math.random()+0.5)));
+		
+		List<Terrain> terrainList = Arrays.asList(Terrain.SAND);
+//				new LinkedList<>(Collections.singletonList(Terrain.SAND));
 		for (Tile t : world.getTilesRandomly()) {
 			if(t.getTerrain() != Terrain.SAND) {
 				continue;
 			}else {
-				spawnDesertRuins(t);
-				return;
+				if(validateStructureSpawn(t, size, terrainList)) {
+					spawnDesertRuins(t, size);
+					return;
+				}
 			}
 		}
 	}
 	public void spawnPyramidRuins() {
+		int size = 5 + (int)(Math.random() * 3);
+		List<Terrain> terrainList = Arrays.asList(Terrain.SAND);
 		for (Tile t : world.getTilesRandomly()) {
 			if(t.getTerrain() != Terrain.SAND) {
 				continue;
 			}else {
-				spawnPyramidRuins(t);
-				return;
+				if(validateStructureSpawn(t, size, terrainList)) {
+					spawnPyramidRuins(t, size);
+					return;
+				}
 			}
 		}
 	}
 	public void spawnLabyrinthRuins() {
+		int size = (5+((int)(Math.random()*5)));
+		List<Terrain> terrainList = Arrays.asList(Terrain.SAND);
 		for (Tile t : world.getTilesRandomly()) {
 			if(t.getTerrain() != Terrain.SAND) {
 				continue;
 			}else {
-				spawnLabyrinthRuins(t, (5+((int)(Math.random()*5))));
-				return;
+				if(validateStructureSpawn(t, size, terrainList)) {
+					spawnLabyrinthRuins(t, size);
+					return;
+				}
 			}
 		}
 	}
 	public void spawnAbandonedCastle(int number) {
 		int spawned = 0;
+		int size = (2+((int)(Math.random()*2)));
+		List<Terrain> terrainList = Arrays.asList(Terrain.GRASS);
 		for (Tile t : world.getTilesRandomly()) {
 			if(t.getTerrain() != Terrain.GRASS) {
 				continue;
 			}else {
 				if(spawned < number) {
-					generateAbandonedCastle(t, (2+((int)(Math.random()*2))));
-					spawned ++;
+					if(validateStructureSpawn(t, size, terrainList)) {
+						generateAbandonedCastle(t, size);
+						spawned ++;
+					}
+					
 				}else {
 					return;
 				}
@@ -904,13 +957,17 @@ public class Game {
 	
 	public void spawnSquareRoom(int number) {
 		int spawned = 0;
+		int size = (2+((int)(Math.random()*2)));
+		List<Terrain> terrainList = Arrays.asList(Terrain.GRASS);
 		for (Tile t : world.getTilesRandomly()) {
 			if(t.getTerrain() != Terrain.GRASS) {
 				continue;
 			}else {
 				if(spawned < number) {
-					generateSquareRoom(t, (2+((int)(Math.random()*2))));
-					spawned ++;
+					if(validateStructureSpawn(t, size, terrainList)) {
+						generateSquareRoom(t, size);
+						spawned ++;
+					}
 				}else {
 					return;
 				}
@@ -921,13 +978,17 @@ public class Game {
 	
 	public void spawnRoundRoom(int number) {
 		int spawned = 0;
+		int size = (2+((int)(Math.random()*2)));
+		List<Terrain> terrainList = Arrays.asList(Terrain.GRASS);
 		for (Tile t : world.getTilesRandomly()) {
 			if(t.getTerrain() != Terrain.GRASS) {
 				continue;
 			}else {
 				if(spawned < number) {
-					generateRoundRoom(t, (2+((int)(Math.random()*2))));
-					spawned ++;
+					if(validateStructureSpawn(t, size, terrainList)) {
+						generateRoundRoom(t, size);
+						spawned ++;
+					}
 				}else {
 					return;
 				}
@@ -937,18 +998,29 @@ public class Game {
 	}
 	
 	public void generateStronghold() {
+		int size = 10;
+		int spawned = 0;
+		int number = 1;
+		List<Terrain> terrainList = Arrays.asList(Terrain.DIRT, Terrain.ROCK);
 		for (Tile t : world.getTilesRandomly()) {
 			if(t.getTerrain() != Terrain.DIRT) {
 				continue;
 			}else {
-				generateSpineWithRibs(t, 10, 4);
-				return;
+				if(spawned < number) {
+					if(validateStructureSpawn(t, size, terrainList)) {
+						generateSpineWithRibs(t, size, size-6);
+						spawned ++;
+					}
+				}else {
+					return;
+				}
 			}
 		}
 		
 	}
 	public void spawnForestRuins(int number) {
 		int spawned = 0;
+		int size = (4+((int)(Math.random()+0.5)));
 		for (Tile t : world.getTilesRandomly()) {
 			if(t.getPlant() != null && t.getPlant().getType() == Game.plantTypeMap.get("TREE")) {
 				int numNeighborWithNOTree = 0;
@@ -960,24 +1032,22 @@ public class Game {
 				}
 				if(numNeighborWithNOTree == 0) {
 					if(spawned < number) {
-						spawnForestRuins(t);
+						spawnForestRuins(t, size);
 						spawned ++;
 					}else {
 						return;
 					}
-					
-					//return;
 				}
 			}
 		}
 	}
 	
-	private void spawnForestRuins(Tile tile) {
+	private void spawnForestRuins(Tile tile, int size) {
 		Faction factionId = world.getFaction(World.NO_FACTION_ID);
 		// makes the wall
 		BuildingType type = Game.buildingTypeMap.get("WALL_WOOD");
 		BuildingType chest = Game.buildingTypeMap.get("TREASURE");
-		for (int i = 0; i < (4+((int)(Math.random()+0.5))); i++) {
+		for (int i = 0; i < size; i++) {
 			Tile wall;
 			if(Math.random() > 0.5) {
 				wall = world.get(new TileLoc(tile.getLocation().x() + 3, tile.getLocation().y() - 2 + i));
@@ -1093,53 +1163,61 @@ public class Game {
 	}
 	    
 	private void spawnLabyrinthRuins(Tile origin, int size) {
+		origin.getInventory().addItem(ItemType.ADAMANTITE_BAR, 1000);
 	    Faction factionId = world.getFaction(World.NO_FACTION_ID);
+
 	    BuildingType wallType = Game.buildingTypeMap.get("WALL_STONE");
 	    BuildingType chestType = Game.buildingTypeMap.get("TREASURE");
 
 	    int gridSize = size * 2 + 1;
+	    
 	    boolean[][] visited = new boolean[size][size];
+
 	    Set<TileLoc> pathTiles = new HashSet<>();
 
-	    int startX = origin.getLocation().x();
-	    int startY = origin.getLocation().y();
+	    // Center the structure around origin
+	    int startX = origin.getLocation().x() - size;
+	    int startY = origin.getLocation().y() - size;
 
 	    // Start at random cell
 	    int startCellX = (int)(Math.random() * size);
 	    int startCellY = (int)(Math.random() * size);
 
 	    // Carve maze and track path tiles
-	    TileLoc entrance = carveMaze(startCellX, startCellY, visited, size, startX, startY, pathTiles);
-	    
-	 // Create entrance
+	    TileLoc entrance = carveMaze(
+	        startCellX, startCellY, visited, size,
+	        startX, startY, pathTiles
+	    );
+
+	    // Create entrance
 	    Tile entranceTile = clearWallAtBorder(entrance, size, startX, startY);
-	    
+
 	    // Place walls where there is no path
 	    for (int y = 0; y < gridSize; y++) {
 	        for (int x = 0; x < gridSize; x++) {
+
 	            TileLoc loc = new TileLoc(startX + x, startY + y);
+
 	            if (!pathTiles.contains(loc)) {
-	     
+
 	                Tile wallTile = world.get(loc);
-	                if(wallTile != entranceTile) {
-	                	summonBuilding(wallTile, wallType, factionId, true, 0);
+
+	                if (wallTile != null && wallTile != entranceTile) {
+	                    summonBuilding(wallTile, wallType, factionId, true, 0);
 	                }
 	            }
 	        }
 	    }
 
-	    
-	    
-	    
 	    // Find farthest tile and place chest
 	    TileLoc chestTileLoc = findFarthestPathTile(entrance, pathTiles);
-	    //clearWallAtBorder(chestTileLoc, size, startX, startY); // Ensure it's accessible
+
 	    Tile chestTile = world.get(chestTileLoc);
+
 	    summonBuilding(chestTile, chestType, factionId, true, 3);
-	    
-	    
-	 // Spawn random chests along the path
-	    spawnRandomChests(pathTiles, entrance, chestType, factionId, 0.05); // 5% chance
+
+	    // Spawn random chests along the path
+	    spawnRandomChests(pathTiles, entrance, chestType, factionId, 0.05);
 	}
 	
 	private void addLootItemsToBuilding(Building b, int lootLevel) {
@@ -1153,34 +1231,48 @@ public class Game {
 		}
 		Faction factionId = world.getFaction(World.NO_FACTION_ID);
 		int itemAmount = 10 + (int) (Math.random()*10);
+		int variant = (int)(Math.random()*3);
 		if(lootLevel == 1) {
-			b.getInventory().addItem(ItemType.BRONZE_BAR, itemAmount*2);
-			b.getInventory().addItem(ItemType.IRON_BAR, itemAmount);
-			b.getInventory().addItem(ItemType.COAL, itemAmount*5);
-			b.getInventory().addItem(ItemType.WOOD, itemAmount*10);
-			b.getInventory().addItem(ItemType.FOOD, itemAmount*10);
-//			summonUnit(t, Game.unitTypeMap.get("SPEARMAN"), factionId);
-//			summonUnit(t, Game.unitTypeMap.get("WARRIOR"), factionId);
+			if(variant == 1) {
+				b.getInventory().addItem(ItemType.BRONZE_BAR, itemAmount*2);
+				b.getInventory().addItem(ItemType.WOOD, itemAmount*5);
+			}else if(variant == 2) {
+				b.getInventory().addItem(ItemType.STONE, itemAmount*10);
+				b.getInventory().addItem(ItemType.COAL, itemAmount*5);
+				b.getInventory().addItem(ItemType.WOOD, itemAmount*10);
+			}else {
+				b.getInventory().addItem(ItemType.IRON_BAR, itemAmount*2);
+			}
+			
 		}
 		if(lootLevel == 2) {
-			b.getInventory().addItem(ItemType.IRON_BAR, itemAmount*2);
-			b.getInventory().addItem(ItemType.MITHRIL_BAR, itemAmount);
-			b.getInventory().addItem(ItemType.GOLD_BAR, itemAmount*2);
-			b.getInventory().addItem(ItemType.COAL, itemAmount*10);
-			b.getInventory().addItem(ItemType.WOOD, itemAmount*50);
-			b.getInventory().addItem(ItemType.FOOD, itemAmount*50);
-//			summonUnit(t, Game.unitTypeMap.get("SWORDSMAN"), factionId);
-//			summonUnit(t, Game.unitTypeMap.get("SPEARMAN"), factionId);
-//			summonUnit(t, Game.unitTypeMap.get("HORSEMAN"), factionId);
+			if(variant == 1) {
+				b.getInventory().addItem(ItemType.IRON_BAR, itemAmount*2);
+			}else if(variant == 2) {
+				b.getInventory().addItem(ItemType.GOLD_BAR, itemAmount*2);
+				b.getInventory().addItem(ItemType.WOOD, itemAmount*20);
+				b.getInventory().addItem(ItemType.STONE, itemAmount*15);
+			}else {
+				b.getInventory().addItem(ItemType.MITHRIL_BAR, itemAmount*2);
+			}
+			
 		}
 		if(lootLevel == 3) {
-			b.getInventory().addItem(ItemType.BETTER_WEAPONS, itemAmount/2);
-			b.getInventory().addItem(ItemType.IMPROVED_SPARRING, itemAmount/2);
-			b.getInventory().addItem(ItemType.BETTER_FORMATIONS, itemAmount/2);
-			b.getInventory().addItem(ItemType.BRICK, itemAmount*10);
-			b.getInventory().addItem(ItemType.MEDICINE, itemAmount/2);
-//			summonUnit(t, Game.unitTypeMap.get("OGRE"), factionId);
-//			summonUnit(t, Game.unitTypeMap.get("SWORDSMAN"), factionId);
+			if(variant == 1) {
+				b.getInventory().addItem(ItemType.BETTER_WEAPONS, itemAmount/2);
+				b.getInventory().addItem(ItemType.BROADHEADS, 1);
+			}else if(variant == 2) {
+				b.getInventory().addItem(ItemType.IMPROVED_SPARRING, itemAmount/2);
+				b.getInventory().addItem(ItemType.BETTER_FORMATIONS, itemAmount/2);
+			}else {
+				b.getInventory().addItem(ItemType.MEDICINE, itemAmount/2);
+				b.getInventory().addItem(ItemType.BRICK, itemAmount*20);
+			}
+			
+			
+			
+			
+			
 		}
 		
 	}
@@ -1189,8 +1281,8 @@ public class Game {
 	    for (TileLoc loc : pathTiles) {
 	        if (!loc.equals(entrance) && Math.random() < chance) {
 	        	Tile t = world.get(loc);
-	        	
-	            summonBuilding(t, chestType, factionId, true, 1);
+	        	int lootProbability = (int)(1 + (int)(Math.random()*0.2));
+	            summonBuilding(t, chestType, factionId, true, lootProbability);
 	            
 	            
 	        }
@@ -1333,17 +1425,17 @@ public class Game {
 	    }
 
 	    // Place chest or throne room at the center
-	    summonBuilding(center, chestType, factionId, true, 0);
+	    summonBuilding(center, chestType, factionId, true, 3);
 	    
 	}
 
-	private void spawnPyramidRuins(Tile tile) {
+	private void spawnPyramidRuins(Tile tile, int size) {
 
 	    Faction factionId = world.getFaction(World.NO_FACTION_ID);
 	    BuildingType chest = Game.buildingTypeMap.get("TREASURE");
 	    BuildingType type = Game.buildingTypeMap.get("WALL_STONE");
 
-	    int height = 5 + (int)(Math.random() * 3);
+	    int height = size;
 
 	    int centerX = tile.getLocation().x();
 	    int startY = tile.getLocation().y();
@@ -1390,12 +1482,12 @@ public class Game {
         summonBuilding(chestTile, chest, factionId, true, 1);
 	}
 	
-	private void spawnDesertRuins(Tile tile) {
+	private void spawnDesertRuins(Tile tile, int size) {
 		Faction factionId = world.getFaction(World.NO_FACTION_ID);
 		BuildingType chest = Game.buildingTypeMap.get("TREASURE");
 		BuildingType type = Game.buildingTypeMap.get("WALL_STONE");
 		// makes the walls
-		for (int i = 0; i < (4+((int)(Math.random()+0.5))); i++) {
+		for (int i = 0; i < size; i++) {
 			
 			Tile wall;
 			if(Math.random() > 0.1) {
@@ -1474,64 +1566,11 @@ public class Game {
 		            summonBuilding(wallBelow, wallType, factionId, true, 0);
 //		            previousWallTile = wallBelow;
 		        }
-	        }
-	        
-
-	        // Random entrance in spine wall
-//	        if (!placedEntrance && Math.random() > 0.8) {
-//	            placedEntrance = true;
-//	            if (previousWallTile != null && previousWallTile.getBuilding() != null) {
-//	                previousWallTile.getBuilding().setDead(true);
-//	            }
-//	        }
-
-	        // Create UPWARD rib (walkable)
-//	        for (int j = 1; j <= ribLength; j++) {
-//	            int ry = startY - j; // rib path tile
-//	            // Side walls for the rib path
-//	            Tile leftWall = world.get(new TileLoc(x - 1, ry));
-//	            Tile rightWall = world.get(new TileLoc(x + 1, ry));
-//	            if (leftWall != null) {
-//	                summonBuilding(leftWall, wallType, factionId);
-//	                leftWall.getBuilding().setImmuneToLiquidDamage(true);
-//	            }
-//	            if (rightWall != null) {
-//	                summonBuilding(rightWall, wallType, factionId);
-//	                rightWall.getBuilding().setImmuneToLiquidDamage(true);
-//	            }
-//	        }
-
-	        // Create DOWNWARD rib (walkable)
-//	        for (int j = 1; j <= ribLength; j++) {
-//	            int ry = startY + j; // rib path tile
-//	            // Side walls for the rib path
-//	            Tile leftWall = world.get(new TileLoc(x - 1, ry));
-//	            Tile rightWall = world.get(new TileLoc(x + 1, ry));
-//	            if (leftWall != null) {
-//	                summonBuilding(leftWall, wallType, factionId);
-//	                leftWall.getBuilding().setImmuneToLiquidDamage(true);
-//	            }
-//	            if (rightWall != null) {
-//	                summonBuilding(rightWall, wallType, factionId);
-//	                rightWall.getBuilding().setImmuneToLiquidDamage(true);
-//	            }
-//	        }
+	        } 
 	    }
-
-	    // If we didn't place an entrance, remove last wall
-//	    if (!placedEntrance && previousWallTile != null && previousWallTile.getBuilding() != null) {
-//	        previousWallTile.getBuilding().setDead(true);
-//	    }
 	}
-
-
-
-
-
-
-
 	
-	private void spawnCyclopsFort(Tile tile) {
+	private void spawnCyclopsFort(Tile tile, int size) {
 		Faction cyclopsFaction = world.getFaction(World.CYCLOPS_FACTION_ID);
 		summonBuilding(world.get(new TileLoc(tile.getLocation().x(), tile.getLocation().y())),
 				Game.buildingTypeMap.get("WATCHTOWER"), cyclopsFaction, true, 0);
@@ -1550,7 +1589,7 @@ public class Game {
 		windmill.setInventory(cyclopsFaction.getInventory());
 		granary.setInventory(cyclopsFaction.getInventory());
 		// makes the walls
-		for (int i = 0; i < 5; i++) {
+		for (int i = 0; i < size; i++) {
 			BuildingType type = Game.buildingTypeMap.get("WALL_STONE");
 			if (i == 2) {
 				type = Game.buildingTypeMap.get("GATE_STONE");
@@ -1582,8 +1621,8 @@ public class Game {
 			summonBuilding(wall, type, cyclopsFaction, true, 0);
 		}
 
-		for (int i = -1; i < 2; i++) {
-			for (int j = -1; j < 2; j++) {
+		for (int i = 0; i < 1; i++) {
+			for (int j = 0; j < 1; j++) {
 				Tile temp = world.get(new TileLoc(tile.getLocation().x() + i, tile.getLocation().y() + j));
 				if (temp == null) {
 					continue;
