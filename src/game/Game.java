@@ -68,14 +68,14 @@ public class Game {
 				firstUpdate = true;
 			}
 		}
-		System.out.println("worldToUpdate factions:");
-		for (Faction f : worldToUpdate.getFactions()) {
-			System.out.println("\t" + f);
-		}
-		System.out.println("worldInfo factions:");
-		for (Faction f : worldInfo.getFactions()) {
-			System.out.println("\t" + f);
-		}
+//		System.out.println("worldToUpdate factions:");
+//		for (Faction f : worldToUpdate.getFactions()) {
+//			System.out.println("\t" + f);
+//		}
+//		System.out.println("worldInfo factions:");
+//		for (Faction f : worldInfo.getFactions()) {
+//			System.out.println("\t" + f);
+//		}
 		if(worldToUpdate.getFactions().size() < worldInfo.getFactions().size()) {
 			for(int i = worldToUpdate.getFactions().size(); i < worldInfo.getFactions().size(); i++) {
 				Faction received = worldInfo.getFactions().get(i);
@@ -84,10 +84,10 @@ public class Game {
 				worldToUpdate.addFaction(faction);
 			}
 		}
-		System.out.println("worldToUpdate factions after:");
-		for (Faction f : worldToUpdate.getFactions()) {
-			System.out.println("\t" + f);
-		}
+//		System.out.println("worldToUpdate factions after:");
+//		for (Faction f : worldToUpdate.getFactions()) {
+//			System.out.println("\t" + f);
+//		}
 		worldToUpdate.updateTiles(worldInfo.getTileInfos());
 		
 		for(Thing update : worldInfo.getThings()) {
@@ -252,6 +252,16 @@ public class Game {
 		if (World.ticks % 20 == 0) {
 			updateTerritory();
 		}
+
+		boolean everyOther = false;
+		if (everyOther) {
+			if (World.ticks % 2 == 0) {
+				LiquidSimulation.simulatedPropogate(world);
+			}
+		} else {
+			LiquidSimulation.simulatedPropogate(world);
+		}
+
 		if (World.ticks % 2 == 0) {
 //			LiquidSimulation.propogate(world);
 //			world.doAirSimulationStuff();

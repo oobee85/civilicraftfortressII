@@ -18,9 +18,15 @@ public class LiquidSimulation {
 	private static float[][] liquidAmountsTemp;
 	private static LiquidType[][] liquidTypesTemp;
 	
+	public static void simulatedPropogate(World world) {
+		// important to update the runningAverageLiquidAmount so that rendering can actually
+		// draw the liquids
+		for(Tile tile : world.getTiles()) {
+			tile.runningAverageLiquidAmount = (tile.runningAverageLiquidAmount*9 + tile.liquidAmount)/10;
+		}
+	}
 	
 	// idea: create constant arraylist of positions, initialize it once, then every time simply use a random permutation to access all elements randomly.
-	
 	public static float propogate(World world, boolean countDelta) {
 		if(liquidAmountsTemp == null || liquidAmountsTemp.length != world.getWidth() || liquidAmountsTemp[0].length != world.getHeight()) {
 			liquidAmountsTemp = new float[world.getWidth()][world.getHeight()];
