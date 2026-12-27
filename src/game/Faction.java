@@ -210,7 +210,7 @@ public class Faction implements Externalizable {
 	
 	public void updateUpgradedCombatStats(ItemType itemType) {
 		if(itemType == ItemType.SHIELDS) {
-			this.upgradedCombatStats.addHealth(100);
+			this.upgradedCombatStats.addHealth(50);
 		}
 		if(itemType == ItemType.MEDICINE) {
 			this.upgradedCombatStats.addTicksToHeal(-10);
@@ -230,7 +230,7 @@ public class Faction implements Externalizable {
 	}
 	public void updateUpgradedAttackStyle(ItemType itemType) {
 		if(itemType == ItemType.BETTER_WEAPONS) {
-			this.upgradedAttackStyle.addDamage(15);
+			this.upgradedAttackStyle.addDamage(10);
 		}
 		if(itemType == ItemType.IMPROVED_SPARRING) {
 			this.upgradedAttackStyle.addCooldown(-5);

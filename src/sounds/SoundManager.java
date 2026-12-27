@@ -52,10 +52,12 @@ public class SoundManager {
 					@Override
 					public void update(LineEvent event) {
 						if (event.getType() == LineEvent.Type.STOP) {
+							System.out.println("Finished playing: " + nextSong.getFileName());
 							songFinished.release();
 						}
 					}
 				});
+				System.out.println("Adding to readyToPlay queue: " + nextSong.getFileName());
 				readyToPlay.add(new PlayingSound(nextSong, null, clip));
 			}
 		});
@@ -129,6 +131,9 @@ public class SoundManager {
 			while(true) {
 				while(!readyToPlay.isEmpty()) {
 					PlayingSound ready = readyToPlay.removeFirst();
+					if (ready.getSoundEffect().getIsMusic()) {
+						System.out.println("Starting Sound: " + ready.getSoundEffect().getFileName());
+					}
 					setVolumeOnClip(ready.getClip(), ready.getSourceLocation(), volume, ready.getSoundEffect().getIsMusic());
 					ready.getClip().setFramePosition(0);
 					ready.getClip().start();

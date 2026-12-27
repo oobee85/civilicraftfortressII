@@ -874,7 +874,7 @@ public class GameView {
 				// goes through all the units on the tile and checks if they are selected
 				for (Unit candidate : tile.getUnits()) {
 					// clicking on tile w/o shift i.e only selects top unit
-					if (candidate.getFaction() == state.faction) {
+					if (candidate.getFaction() == state.faction && (!candidate.getType().isBuilder() || !candidate.getType().isCaravan())) {
 						selectThing(candidate);
 						selectedAUnit = true;
 						// shift enabled -> selects whole stack
