@@ -341,6 +341,7 @@ public class Client {
 		}
 		if(firstUpdate) {
 			startLocalGameLoopThread(true);
+			clientGUI.worldReceived();
 		}
 		clientGUI.repaint();
 	}
