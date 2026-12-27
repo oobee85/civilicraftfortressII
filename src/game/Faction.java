@@ -492,51 +492,10 @@ public class Faction implements Externalizable {
 			inventory.addItem(type, 1);
 		
 		
-		if(Game.buildingTypeMap.get(type.getBuilding()).isUpgrading()) {
-			
-//		}
-//		if(type == ItemType.MEDICINE || type == ItemType.BETTER_WEAPONS || type == ItemType.IMPROVED_SPARRING || type == ItemType.SHIELDS || type == ItemType.BETTER_FORMATIONS || type == ItemType.FASTER_TRAINING || type == ItemType.UNDYING_ARMY || type == ItemType.BROADHEADS) {
-			
-			int costMultiplier = 1;
-			// iterate through inventory
-			for(Item item: this.inventory.getItems()) {
-				if(item == null) {
-					continue;
-				}
-				ItemType type2 = item.getType();
-				if(type2 != type) {
-					continue;
-				}
-				// if item in inventory is an upgrade
-				if(Game.buildingTypeMap.get(type2.getBuilding()).isUpgrading()) {
-//				if(type2 == ItemType.MEDICINE || type2 == ItemType.BETTER_WEAPONS || type2 == ItemType.IMPROVED_SPARRING || type2 == ItemType.SHIELDS || type2 == ItemType.BETTER_FORMATIONS || type2 == ItemType.FASTER_TRAINING || type2 == ItemType.UNDYING_ARMY || type2 == ItemType.BROADHEADS) {
-					int itemAmount = item.getAmount();
-					costMultiplier += itemAmount; // add amount to the cost
-					break;
-				}
-			}
-			// <bronze bar, 100>
-			// <copper, 10>, <silver, 10>
-			// <copper, 20>, <silver, 20>
-			// for(ItemType type : bronze.getCost().keySet())
-			// int number = type.get(type) * 2;
-			// bronze.getCost().put(<type, number>)
-			HashMap<ItemType, Integer> hashMap = type.getCost();
-			 for(ItemType itemType : hashMap.keySet()) {
-				 int cost = hashMap.get(itemType) * 2;
-				 hashMap.put(itemType, cost);
-			 }
-				 
-			 
-			
-//			cost.put(type, cost.get()*itemCount);
-			
-			if(canAfford(hashMap)) {
+			if(Game.buildingTypeMap.get(type.getBuilding()).isUpgrading()) {
 				this.updateUpgradedAttackStyle(type);
 				this.updateUpgradedCombatStats(type);
 			}
-			
-		}
 		}
 		
 		

@@ -67,7 +67,7 @@ public class ResourceView extends JPanel {
 		ItemType[][] rows = new ItemType[][] {
 			new ItemType[] {
 					FOOD, WOOD, STONE, COPPER_ORE, SILVER_ORE, IRON_ORE,
-					MITHRIL_ORE, GOLD_ORE, ADAMANTITE_ORE, RUNITE_ORE, TITANIUM_ORE, SWORD, SHIELD
+					MITHRIL_ORE, GOLD_ORE, ADAMANTITE_ORE, RUNITE_ORE, TITANIUM_ORE, SWORD, SHIELD, BREAD
 			},
 			new ItemType[] {
 					HORSE, MAGIC, CLAY, COAL, BRONZE_BAR, IRON_BAR, MITHRIL_BAR,

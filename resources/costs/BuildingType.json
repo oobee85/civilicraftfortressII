@@ -45,22 +45,6 @@
 		"effort_to_produce_item":-1
 	},
 	{
-		"name":"GRANARY",
-		"info":"Produces large amounts of food",
-		"image":"Images/buildings/granary.png",
-		"vision":1,
-		"cost":{"WOOD":200, "STONE":200, "BRONZE_BAR":5},
-		"culture":0.25,
-		"attributes":["crafting", "producing", "wood"],
-		"research":"MASONRY",
-		"inventory":{"maxstack":50},
-		"health":500,
-		"produces":{"FOOD": 1},
-		"effort_to_build":500,
-		"effort_to_produce_harvest":10,
-		"effort_to_produce_item":200
-	},
-	{
 		"name":"WINDMILL",
 		"info":"Produces enourmous amounts of food",
 		"image":"Images/buildings/ancientwindmill.gif",
@@ -196,7 +180,6 @@
 		"attributes":["smithy", "stone", "crafting"],
 		"research":"FARMING"
 	},
-	
 	{
 		"name":"SAWMILL",
 		"info":"Converts wood into more complicated items",
@@ -211,6 +194,22 @@
 		"effort_to_produce_harvest":-1,
 		"effort_to_produce_item":200
 		
+	},
+	{
+		"name":"GRANARY",
+		"info":"Produces large amounts of food",
+		"image":"Images/buildings/granary.png",
+		"vision":1,
+		"cost":{"WOOD":200, "STONE":200, "BRONZE_BAR":5},
+		"culture":0.25,
+		"attributes":["crafting", "producing", "wood"],
+		"research":"MASONRY",
+		"inventory":{"maxstack":50},
+		"health":500,
+		"produces":{"FOOD": 1},
+		"effort_to_build":500,
+		"effort_to_produce_harvest":10,
+		"effort_to_produce_item":200
 	},
 	{
 		"name":"QUARRY",

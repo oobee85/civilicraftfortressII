@@ -556,7 +556,7 @@ public class Game {
 			if(type == ItemType.MEDICINE || type == ItemType.BETTER_WEAPONS || type == ItemType.IMPROVED_SPARRING || type == ItemType.SHIELDS || type == ItemType.BETTER_FORMATIONS || type == ItemType.FASTER_TRAINING || type == ItemType.UNDYING_ARMY || type == ItemType.BROADHEADS) {
 				continue;
 			}
-			faction.getInventory().addItem(type, 1000);
+			faction.getInventory().addItem(type, 1);
 		}
 
 	}
@@ -1619,10 +1619,6 @@ public class Game {
 				};
 		final ItemType[] foodItems = new ItemType[] { ItemType.BREAD,
 		};
-//		final ItemType[] craftableItems = new ItemType[] { ItemType.BRONZE_BAR, ItemType.IRON_BAR, ItemType.GOLD_BAR,
-//				ItemType.MITHRIL_BAR, ItemType.ADAMANTITE_BAR, ItemType.RUNITE_BAR, ItemType.TITANIUM_BAR, ItemType.SWORD, 
-//				ItemType.BOW, ItemType.SHIELD, ItemType.BRICK, ItemType.BREAD,
-//		};
 		
 		List<ItemType> canCraft = new ArrayList<>();
 		Faction faction = building.getFaction();
@@ -1690,6 +1686,9 @@ public class Game {
 					SoundManager.queueSoundEffect(SoundEffect.SMITHYPRODUCE, building.getTileLocation());
 				}
 				if(building.getType() == buildingTypeMap.get("SAWMILL")) {
+					SoundManager.queueSoundEffect(SoundEffect.SMITHYPRODUCE, building.getTileLocation());
+				}
+				if(building.getType() == buildingTypeMap.get("GRANARY")) {
 					SoundManager.queueSoundEffect(SoundEffect.SMITHYPRODUCE, building.getTileLocation());
 				}
 //			}
