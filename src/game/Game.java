@@ -744,6 +744,7 @@ public class Game {
 	public void spawnStartingEnemies() {
 		spawnCyclopsFort();
 		spawnDesertRuins();
+		spawnPyramidRuins();
 		spawnLabyrinthRuins();
 		spawnForestRuins(2);
 		spawnAbandonedCastle(2);
@@ -854,9 +855,19 @@ public class Game {
 			}
 		}
 	}
+	public void spawnPyramidRuins() {
+		for (Tile t : world.getTilesRandomly()) {
+			if(t.getTerrain() != Terrain.SAND) {
+				continue;
+			}else {
+				spawnPyramidRuins(t);
+				return;
+			}
+		}
+	}
 	public void spawnLabyrinthRuins() {
 		for (Tile t : world.getTilesRandomly()) {
-			if(t.getTerrain() != Terrain.GRASS) {
+			if(t.getTerrain() != Terrain.SAND) {
 				continue;
 			}else {
 				spawnLabyrinthRuins(t, (5+((int)(Math.random()*5))));
@@ -1284,12 +1295,12 @@ public class Game {
 	    int[] dx = { 0, 1, 0, -1 }; // Up, Right, Down, Left
 	    int[] dy = { -1, 0, 1, 0 };
 
-	    int gapDirection = 0; // Start with opening on top side
+	    int gapDirection = 0;
 
 	    for (int r = 1; r <= rings; r++) {
-	        int size = r * 2; // Distance from center to wall in tiles
+	        int size = r * 2; // distance from center to wall in tiles
 
-	        // Draw the square ring
+	        // draw the square ring
 	        for (int x = -size; x <= size; x++) {
 	            for (int y = -size; y <= size; y++) {
 	                // Only draw perimeter of the square
@@ -1316,7 +1327,58 @@ public class Game {
 	    
 	}
 
+	private void spawnPyramidRuins(Tile tile) {
 
+	    Faction factionId = world.getFaction(World.NO_FACTION_ID);
+	    BuildingType chest = Game.buildingTypeMap.get("TREASURE");
+	    BuildingType type = Game.buildingTypeMap.get("WALL_STONE");
+
+	    int height = 5 + (int)(Math.random() * 3);
+
+	    int centerX = tile.getLocation().x();
+	    int startY = tile.getLocation().y();
+
+	    for (int i = 0; i < height; i++) {
+
+	        int leftX = centerX - i;
+	        int rightX = centerX + i;
+	        int y = startY + i;
+
+	        Tile wall = world.get(new TileLoc(leftX, y));
+	        if (wall != null && Math.random() > 0.1) {
+	            summonBuilding(wall, type, factionId, true, 0);
+	        }
+
+	        wall = world.get(new TileLoc(rightX, y));
+	        if (wall != null && Math.random() > 0.1) {
+	            summonBuilding(wall, type, factionId, true, 0);
+	        }
+
+	        if (i > 0) {
+	            wall = world.get(new TileLoc(leftX + 1, y - 1));
+	            if (wall != null && Math.random() > 0.1) {
+	                summonBuilding(wall, type, factionId, true, 0);
+	            }
+
+	            wall = world.get(new TileLoc(rightX - 1, y - 1));
+	            if (wall != null && Math.random() > 0.1) {
+	                summonBuilding(wall, type, factionId, true, 0);
+	            }
+	        }
+
+	        if (i == height - 1) {
+	            for (int j = leftX + 1; j < rightX; j++) {
+	                wall = world.get(new TileLoc(j, y));
+
+	                if (wall != null && Math.random() > 0.1) {
+	                    summonBuilding(wall, type, factionId, true, 0);
+	                }
+	            }
+	        }
+	    }
+	    Tile chestTile = world.get(new TileLoc(centerX, tile.getLocation().y()+height/2));
+        summonBuilding(chestTile, chest, factionId, true, 1);
+	}
 	
 	private void spawnDesertRuins(Tile tile) {
 		Faction factionId = world.getFaction(World.NO_FACTION_ID);
@@ -1326,11 +1388,11 @@ public class Game {
 		for (int i = 0; i < (4+((int)(Math.random()+0.5))); i++) {
 			
 			Tile wall;
-			if(Math.random() > 0.5) {
+			if(Math.random() > 0.1) {
 				wall = world.get(new TileLoc(tile.getLocation().x() + 3, tile.getLocation().y() - 2 + i));
 				summonBuilding(wall, type, factionId, true, 0);
 			}
-			if(Math.random() > 0.5) {
+			if(Math.random() > 0.1) {
 				wall = world.get(new TileLoc(tile.getLocation().x() - 3, tile.getLocation().y() - 2 + i));
 				summonBuilding(wall, type, factionId, true, 0);
 			}
@@ -1338,13 +1400,13 @@ public class Game {
 		for (int i = 1; i < (5+((int)(Math.random()+0.5))); i++) {
 			Tile wall;
 			int yoffset = i;
-			if (i > (3+(int)Math.random()+0.5)) {
+			if (i > (3+(int)Math.random()+0.1)) {
 				yoffset = (5 - yoffset);
 			}
 			yoffset += tile.getLocation().x() % 2;
 			yoffset /= 2;
 			
-			if(Math.random() > 0.5) {
+			if(Math.random() > 0.1) {
 				wall = world.get(new TileLoc(tile.getLocation().x() - 3 + i, tile.getLocation().y() - 2 - yoffset));
 				summonBuilding(wall, type, factionId, true, 0);
 			}

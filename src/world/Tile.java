@@ -643,9 +643,7 @@ public class Tile implements Externalizable {
 			if(!(liquidType == LiquidType.WATER && (hasBridgeOrPort() || hasDrain() || hasBuildingImmuneWaterDamage()))) {
 				damage[liquidType.getDamageType().ordinal()] += liquidAmount * liquidType.getDamage();
 			}
-			
-		}
-		else {
+		}else {
 			damage[DamageType.DRY.ordinal()] += 1;
 		}
 		if (modifier != null) {
@@ -664,22 +662,6 @@ public class Tile implements Externalizable {
 			intDamage[i] = (int) doubleDamage[i];
 		}
 		return intDamage;
-//		boolean flying = false;
-//		boolean aquatic = false;
-//		boolean fireResistant = false;
-//		boolean coldResistant = false;
-//
-//		if (thing instanceof Unit) {
-//			Unit unit = (Unit) thing;
-//			flying = unit.getType().isFlying();
-//			aquatic = unit.getType().isAquatic();
-//			fireResistant = unit.getType().isFireResist();
-//			coldResistant = unit.getType().isColdResist();
-//		}
-//		if (thing instanceof Building) {
-//			coldResistant = true;
-//		}
-		
 	}
 
 	public void setTerrain(Terrain t) {
