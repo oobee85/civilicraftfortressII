@@ -286,6 +286,7 @@ public class ClientGUI {
 	}
 	
 	public void worldReceived() {
+		makeWorldButton.setEnabled(false);
 		startGameButton.setEnabled(true);
 	}
 	
@@ -457,23 +458,15 @@ public class ClientGUI {
 		
 		researchView = new ResearchView(gameView);
 		RESEARCH_TAB = tabbedPane.getTabCount();
-		tabbedPane.addTab(null, RESEARCH_TAB_ICON, researchView.getRootPanel(), "Research new technologies");
+		tabbedPane.insertTab(null, RESEARCH_TAB_ICON, researchView.getRootPanel(), "Research new technologies", RESEARCH_TAB);
 
-		workerView = new WorkerView(gameView);
 		ACTIONS_TAB = tabbedPane.getTabCount();
 		tabbedPane.insertTab(null, WORKER_TAB_ICON, actionsView.getRootPanel(), "Actions", ACTIONS_TAB);
 
+		workerView = new WorkerView(gameView);
 		produceUnitView = new ProduceUnitView(gameView);
-//		PRODUCE_UNIT_TAB = tabbedPane.getTabCount();
-//		tabbedPane.insertTab(null, PRODUCE_UNIT_TAB_ICON, produceUnitView.getRootPanel(), "Make units from castles, barracks, workshops, or stables", PRODUCE_UNIT_TAB);
-
 		craftingView = new CraftingView(gameView);
-//		CRAFTING_TAB = tabbedPane.getTabCount();
-//		tabbedPane.insertTab(null, BLACKSMITH_TAB_ICON, craftingView.getRootPanel(), "Craft items", CRAFTING_TAB);
-		
 		craftingFocusView = new CraftingFocusView(gameView);
-//		CRAFTING_FOCUS_TAB = tabbedPane.getTabCount();
-//		tabbedPane.insertTab(null, CRAFTING_FOCUS_TAB_ICON, craftingFocusView.getRootPanel(), "Select Items to focus", CRAFTING_FOCUS_TAB);
 		
 		InGameSettingsView settings = new InGameSettingsView();
 		int SETTINGS_TAB = tabbedPane.getTabCount();

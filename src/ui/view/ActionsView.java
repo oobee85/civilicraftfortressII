@@ -234,6 +234,7 @@ public class ActionsView {
 		if (workerView.getRootPanel().isVisible()) {
 			totalHeight += workerView.getRootPanel().getPreferredSize().height;
 		}
+		System.out.println("Setting actionsView height: " + totalHeight);
 		scrollingPanel.setPreferredSize(new Dimension(ClientGUI.GUIWIDTH, totalHeight));
 	}
 
