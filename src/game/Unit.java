@@ -896,20 +896,24 @@ public class Unit extends Thing implements Serializable {
 				
 			}
 		}
-		if (getType().isHealer()) {
-//			if(!readyToHarvest()) {
-//				return;
-//			}
+		if (getType().isHealer() && readyToHarvest()) {
 			//priest healing
+			Unit lowestHealthNeighbor = null;
 			for(Tile t: this.getTile().getNeighbors()) {
 				for(Unit u: t.getUnits()) {
-					if(u.getFaction() == this.getFaction()) {
-						u.heal(1, true);
-						
+					if (u.getFaction() != this.getFaction()) {
+						continue;
+					}
+					if (lowestHealthNeighbor == null
+							|| u.getHealth() < lowestHealthNeighbor.getHealth()) {
+						lowestHealthNeighbor = u;
 					}
 				}
 			}
-			resetTimeToHarvest(1);
+			if (lowestHealthNeighbor != null) {
+				lowestHealthNeighbor.heal(66, true);
+				resetTimeToHarvest(3);
+			}
 		}
 	}
 	public void resetTimeToAttack(int cooldown) {
