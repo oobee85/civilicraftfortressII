@@ -13,7 +13,7 @@ import ui.infopanels.*;
 import utils.*;
 
 public class WorkerView {
-	private static final Dimension BUILDING_BUTTON_SIZE = new Dimension(150, 35);
+	private static final Dimension BUILDING_BUTTON_SIZE = new Dimension(110, 35);
 	private static final int BUILDING_ICON_SIZE = 25;
 	
 	private class Pair {

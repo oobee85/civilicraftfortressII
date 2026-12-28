@@ -2,7 +2,7 @@
 "researches": [
 	{
 		"name": "FARMING",
-		"points": 300, "tier": 1,
+		"points": 300, "tier": 0,
 		"cost": {"WOOD": 200, "FOOD": 200},
 		"image": "Images/research/farming.png"},
 	{	
@@ -13,19 +13,19 @@
 		"image": "Images/research/bronze_working.png"},
 	{
 		"name": "IRON_WORKING", 
-		"points": 600, "tier": 2,
+		"points": 600, "tier": 1,
 		"cost": {"IRON_BAR":8}, 
 		"requirements": ["BRONZE_WORKING"],
 		"image": "Images/research/iron_working.png"},
 	{
 		"name": "ARMORING", 
-		"points": 600, "tier": 3,
+		"points": 600, "tier": 1,
 		"cost": {"MITHRIL_BAR":8}, 
 		"requirements": ["IRON_WORKING"],
 		"image": "Images/research/armoring.png"},
 	{
 		"name": "TRAPPING", 
-		"points": 300, "tier": 1,
+		"points": 300, "tier": 2,
 		"cost": {"WOOD": 200}, 
 		"requirements": ["FARMING"],
 		"image": "Images/research/trapping.png"},
@@ -37,19 +37,19 @@
 		"image": "Images/research/animal_husbandry.png"},
 	{
 		"name": "DOMESTICATION", 
-		"points": 600, "tier": 3,
+		"points": 600, "tier": 2,
 		"cost": {"WOLF": 100}, 
 		"requirements": ["ANIMAL_HUSBANDRY"],
 		"image": "Images/research/domestication.png"},
 	{
 		"name": "MASONRY", 
-		"points": 300, "tier": 1,
+		"points": 300, "tier": 3,
 		"cost": {"STONE": 100}, 
 		"requirements": ["FARMING"],
 		"image": "Images/research/masonry.png"},
 	{
 		"name": "MATHEMATICS",
-		"points": 600, "tier": 2,
+		"points": 600, "tier": 3,
 		"cost": {"BRICK": 100},
 		"requirements": ["MASONRY"],
 		"image": "Images/research/mathematics.png"},
@@ -61,26 +61,26 @@
 		"image": "Images/research/engineering.png"},
 	{
 		"name": "MYSTICISM", 
-		"points": 300, "tier": 1,
+		"points": 300, "tier": 4,
 		"cost": {"GOLD_BAR": 5},
 		"requirements": ["FARMING"],
 		"image": "Images/research/mysticism.png"},
 	{
 		"name": "WITCHCRAFT", 
-		"points": 600, "tier": 2,
+		"points": 600, "tier": 4,
 		"cost": {"MAGIC": 100},
 		"requirements": ["MYSTICISM"],
 		"image": "Images/research/witchcraft.png"},
 	{
 		"name": "NECROMANCY", 
-		"points": 600, "tier": 3,
+		"points": 600, "tier": 4,
 		"cost": {"MAGIC": 500},
 		"requirements": ["WITCHCRAFT"],
 		"image": "Images/research/shadowwordpain.png"},
 	{
 		"name": "CIVILIZATION", 
-		"points": 1200, "tier": 4,
-		"cost": {"BRICK": 500, "ADAMANTITE_BAR": 10},
+		"points": 1200, "tier": 5,
+		"cost": {"BRICK": 1000, "ADAMANTITE_BAR": 10, "MAGIC": 1000, "WOLF": 100},
 		"requirements": ["DOMESTICATION", "ENGINEERING", "ARMORING", "NECROMANCY"],
 		"image": "Images/research/monarchy.png"}
 	

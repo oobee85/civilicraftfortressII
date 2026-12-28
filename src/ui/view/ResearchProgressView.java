@@ -24,6 +24,8 @@ public class ResearchProgressView extends JPanel {
 		}
 		Research target = gameView.getFaction().getResearchTarget();
 		if (target == null || target.isCompleted()) {
+			g.setFont(KUIConstants.infoFont);
+			g.drawString("Research is idle", 5, getHeight()/2 + KUIConstants.infoFont.getSize()/2);
 			return;
 		}
 		g.setFont(KUIConstants.infoFont);

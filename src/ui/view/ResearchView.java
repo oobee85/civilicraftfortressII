@@ -32,8 +32,8 @@ public class ResearchView {
 	private JPanel buttonsPanel;
 	private GameView gameView;
 
-	private HashMap<JButton, ResearchType> researchButtons = new HashMap<>();
-	private HashMap<ResearchType, JButton> researchButtons2 = new HashMap<>();
+	private HashMap<ResearchType, JButton> researchButtons = new HashMap<>();
+	private ResearchType[][] layout;
 	
 	public ResearchView(GameView gameView) {
 		this.gameView = gameView;
@@ -55,17 +55,15 @@ public class ResearchView {
 		setup();
 	}
 	private void setup() {
-		int maxY = 0;
-		
 		for (int i = 0; i < Game.researchTypeList.size(); i++) {
 			ResearchType researchType = Game.researchTypeList.get(i);
 			KButton button = KUIConstants.setupButton(researchType.toString(),
 					Utils.resizeImageIcon(researchType.getMipMap().getImageIcon(0), RESEARCH_ICON_SIZE, RESEARCH_ICON_SIZE), null);
 			button.setEnabled(false);
-			button.addActionListener(ignored -> {
+			button.addActionListener(_ -> {
 				gameView.getGameInstance().getGUIController().research(researchType);
 			});
-			button.addRightClickActionListener(ignored -> {
+			button.addRightClickActionListener(_ -> {
 				gameView.getGameInstance().getGUIController().switchInfoPanel(new ResearchInfoPanel(gameView.getFaction().getResearch(researchType), gameView.getFaction()));
 			});
 			button.addMouseListener(new MouseAdapter() {
@@ -78,91 +76,80 @@ public class ResearchView {
 					gameView.getGameInstance().getGUIController().popInfoPanel();
 				}
 			});
-			researchButtons.put(button, researchType);
-			researchButtons2.put(researchType, button);
+			researchButtons.put(researchType, button);
 			buttonsPanel.add(button);
 		}
-		arrangeButtons();
+		layout = new ResearchType[][] {
+			new ResearchType[] {Game.researchTypeMap.get("FARMING")},
+			new ResearchType[] {Game.researchTypeMap.get("BRONZE_WORKING"),
+					Game.researchTypeMap.get("IRON_WORKING"),
+					Game.researchTypeMap.get("ARMORING")},
+			new ResearchType[] {Game.researchTypeMap.get("TRAPPING"),
+					Game.researchTypeMap.get("ANIMAL_HUSBANDRY"),
+					Game.researchTypeMap.get("DOMESTICATION")},
+			new ResearchType[] {Game.researchTypeMap.get("MASONRY"),
+					Game.researchTypeMap.get("MATHEMATICS"),
+					Game.researchTypeMap.get("ENGINEERING")},
+			new ResearchType[] {Game.researchTypeMap.get("MYSTICISM"),
+					Game.researchTypeMap.get("WITCHCRAFT"),
+					Game.researchTypeMap.get("NECROMANCY")},
+			new ResearchType[] {Game.researchTypeMap.get("CIVILIZATION")},
+		};
 	}
 	
 	public void updateButtons() {
+		final int BUTTON_HEIGHT = 35;
+		final int Y_PADDING = 10;
+		final int X_PADDING = 10;
 		int maxY = 0;
-		for(Entry<JButton, ResearchType> entry : researchButtons.entrySet()) {
-			JButton button = entry.getKey();
-			Research research = gameView.getFaction().getResearch(entry.getValue());
-			ResearchRequirement req = research.getRequirement();
-			if (research.isCompleted()) {
-				button.setEnabled(false);
-				button.setVisible(true);
-			}
-			else if (req.areRequirementsMet()) {
-				button.setEnabled(true);
-				button.setVisible(true);
-			}
-			else {
-				button.setEnabled(false);
-				button.setVisible(false);
-			}
-			
-			if (button.isVisible()) {
-				maxY = Math.max(maxY, button.getBounds().y + button.getBounds().height);
+		int numButtonsProcessed = 0;
+		for (int buttonRow = 0; buttonRow < layout.length; buttonRow++) {
+			int xoffset = 0;
+			for (int buttonCol = 0; buttonCol < layout[buttonRow].length; buttonCol++) {
+				Research research = gameView.getFaction().getResearch(layout[buttonRow][buttonCol]);
+				JButton button = researchButtons.get(layout[buttonRow][buttonCol]);
+				numButtonsProcessed++;
+
+				int w;
+				if (research.isCompleted()) {
+					button.setEnabled(false);
+					button.setVisible(true);
+					w = 35;
+				}
+				else if (research.getRequirement().areRequirementsMet()) {
+					button.setEnabled(true);
+					button.setVisible(true);
+					w = 150;
+				}
+				else {
+					button.setEnabled(false);
+					if (xoffset > 0) {
+						button.setVisible(true);
+						w = 35;
+					}
+					else {
+						button.setVisible(false);
+						continue;
+					}
+				}
+
+				int x = xoffset;
+				xoffset = x + w + X_PADDING;
+				int y = buttonRow * (BUTTON_HEIGHT + Y_PADDING);
+				
+				if (button.isVisible()) {
+					button.setBounds(x, y, w, BUTTON_HEIGHT);
+					maxY = Math.max(maxY, button.getBounds().y + button.getBounds().height);
+				}
 			}
 		}
 		buttonsPanel.setPreferredSize(new Dimension(ClientGUI.GUIWIDTH, maxY + 50));
 		int totalHeight = progressPanel.getPreferredSize().height + buttonsPanel.getPreferredSize().height;
 		scrollingPanel.setPreferredSize(new Dimension(ClientGUI.GUIWIDTH, totalHeight));
-	}
-	
-	private int arrangeButtons() {
-		int maxY = 0;
-		int numUnassigned = 0;
-		for(Entry<JButton, ResearchType> entry : researchButtons.entrySet()) {
-			int w = 150;
-			int h = 30;
-			int col = 0;
-			int row = 0;
-			switch(entry.getValue().name) {
-			case "FARMING":
-				col = 0; row = 0; break;
-			case "BRONZE_WORKING":
-				col = 0; row = 1; break;
-			case "IRON_WORKING":
-				col = 1; row = 1; break;
-			case "ARMORING":
-				col = 2; row = 1; break;
-			case "TRAPPING":
-				col = 0; row = 2; break;
-			case "ANIMAL_HUSBANDRY":
-				col = 1; row = 2; break;
-			case "DOMESTICATION":
-				col = 2; row = 2; break;
-			case "MASONRY":
-				col = 0; row = 3; break;
-			case "MATHEMATICS":
-				col = 1; row = 3; break;
-			case "ENGINEERING":
-				col = 2; row = 3; break;
-			case "MYSTICISM":
-				col = 0; row = 4; break;
-			case "WITCHCRAFT":
-				col = 1; row = 4; break;
-			case "NECROMANCY":
-				col = 2; row = 4; break;
-			case "CIVILIZATION":
-				col = 0; row = 5; break;
-			default:
-				col = 4;
-				row = numUnassigned;
-				numUnassigned++;
-				break;
-			}
-			int x = 0 + col*(w/2 + 10);
-			int additionalHeight = (row > 1) ? (row-1)*h: 0;
-			int y = 10 + row*(h + 10) + additionalHeight + (col*h);
-			maxY = (y+h > maxY) ? (y+h) : maxY;
-			entry.getKey().setBounds(x, y, w, h);
+		
+		if (numButtonsProcessed != Game.researchTypeList.size()) {
+			throw new RuntimeException("RESEARCH TYPE WITHOUT ASSIGNED POSITION");
 		}
-		return maxY;
 	}
 	
 	public JPanel getRootPanel() {

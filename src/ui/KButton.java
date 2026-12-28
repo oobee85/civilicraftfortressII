@@ -80,7 +80,7 @@ public class KButton extends JButton {
 			g.setColor(KUIConstants.NORMAL_COLOR);
 		}
 		else {
-			g.setColor(KUIConstants.HOVERED_COLOR);
+			g.setColor(KUIConstants.DISABLED_COLOR);
 		}
 		g.fillRect(0, 0, getWidth(), getHeight());
 

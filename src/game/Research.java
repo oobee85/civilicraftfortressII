@@ -34,10 +34,6 @@ public class Research implements Externalizable {
 		this.type = type;
 	}
 
-	public int getTier() {
-		return type.tier;
-	}
-
 	public int getRequiredPoints() {
 		return type.requiredResearchPoints;
 	}
