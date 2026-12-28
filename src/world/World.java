@@ -88,6 +88,15 @@ public class World {
 			tile.setNeighbors(getNeighbors(tile));
 		}
 	}
+	
+	public static boolean isGameStarted() {
+		return ticks == 0;
+	}
+	
+	public void eraseFromExistance(Thing thing) {
+		worldData.eraseFromExistance(thing);
+	}
+
 	public void updateTiles(Tile[] tileInfos) {
 		for(Tile info : tileInfos) {
 			Tile tile = get(info.getLocation());
@@ -510,12 +519,10 @@ public class World {
 		}
 		
 		if(tile.getBuilding() != null && !buildingType.isRoad()) {
-			tile.getBuilding().setDead(true);
-			tile.getBuilding().setRemoved(true);
+			worldData.eraseFromExistance(tile.getBuilding());
 		}
 		if(tile.getPlant() != null) {
-			tile.getPlant().setDead(true);
-			tile.getPlant().setRemoved(true);
+			worldData.eraseFromExistance(tile.getPlant());
 		}
 		Building building = new Building(buildingType, tile, faction);
 		building.setRemainingEffort(0);

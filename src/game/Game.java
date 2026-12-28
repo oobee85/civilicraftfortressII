@@ -748,6 +748,7 @@ public class Game {
 //		meteorStrike();
 		makeStartingCastleAndUnits(easymode, players, world.worldRNG);
 		spawnStartingEnemies();
+		world.clearDeadAndAddNewThings();
 		
 	}
 
@@ -1957,11 +1958,9 @@ public class Game {
 					t.setRoad(road);
 //					road.setImmuneToLiquidDamage(true);
 					world.addBuilding(road);
-					// This way of removing the plant doesnt work with networking
-//					if(t.getPlant() != null) {
-//						t.getPlant().setDead(true);
-//						t.getPlant().setRemoved(true);
-//					}
+					if(t.getPlant() != null) {
+						world.eraseFromExistance(t.getPlant());
+					}
 				}
 			}
 		}
@@ -2145,8 +2144,7 @@ public class Game {
 						summonBuilding(current, type, newFaction, false, 0);
 						thingType = null;
 						if (current.getPlant() != null) {
-							current.getPlant().setRemoved(true);
-							current.getPlant().setDead(true);
+							world.eraseFromExistance(current.getPlant());
 						}
 
 					}
@@ -2259,8 +2257,7 @@ public class Game {
 			return null;
 		}
 		if (tile.getPlant() != null) {
-			tile.getPlant().setRemoved(true);
-			tile.getPlant().setDead(true);
+			world.eraseFromExistance(tile.getPlant());
 		}
 		Plant plant = new Plant(plantType, tile, faction);
 		world.addPlant(plant);

@@ -25,6 +25,38 @@ public class WorldData {
 	// Stuff server keeps track of to send to clients
 	private LinkedList<Projectile> projectilesToSend = new LinkedList<>();
 	private LinkedList<Thing> deadThings = new LinkedList<>();
+	
+	public void eraseFromExistance(Thing thing) {
+		if (World.isGameStarted()) {
+			thing.setDead(true);
+			thing.setRemoved(true);
+		}
+		else {
+			if (thing instanceof Plant) {
+				plants.remove(thing);
+				newPlants.remove(thing);
+				thing.getTile().setHasPlant(null);
+			}
+			else if (thing instanceof Building) {
+				buildings.remove(thing);
+				newBuildings.remove(thing);
+				thing.getFaction().removeBuilding((Building)thing);
+				if(thing == thing.getTile().getRoad()) {
+					thing.getTile().setRoad(null);
+				}
+				if(thing == thing.getTile().getBuilding()) {
+					thing.getTile().setBuilding(null);
+				}
+			}
+			else if (thing instanceof Unit) {
+				units.remove(thing);
+				newUnits.remove(thing);
+				thing.getFaction().removeUnit((Unit)thing);
+				thing.getTile().removeUnit((Unit)thing);
+			}
+			ThingMapper.removed(thing);
+		}
+	}
 
 	public void addBuilding(Building newBuilding) {
 		synchronized(newBuildings) {
@@ -59,15 +91,11 @@ public class WorldData {
 				
 				building.getFaction().removeBuilding(building);
 				ThingMapper.removed(building);
-				if(building == building.getTile().getRoad()) {
-					if(building.getTile().getRoad() == building) {
-						building.getTile().setRoad(null);
-					}
+				if(building.getTile().getRoad() == building) {
+					building.getTile().setRoad(null);
 				}
-				else {
-					if(building.getTile().getBuilding() == building) {
-						building.getTile().setBuilding(null);
-					}
+				if(building.getTile().getBuilding() == building) {
+					building.getTile().setBuilding(null);
 				}
 				addDeadThing(building);
 				
@@ -82,13 +110,9 @@ public class WorldData {
 						SoundManager.queueSoundEffect(SoundEffect.BUILDING_WOOD_DEATH, building.getTileLocation());
 					}
 				}
-				
-				
-				
 			} else {
 				buildingsNew.add(building);
 			}
-			
 		}
 		synchronized(newBuildings) {
 			buildingsNew.addAll(newBuildings);
