@@ -153,9 +153,9 @@ public class BuildingType implements Serializable {
 		return attributes.contains("upgrade");
 	}
 
-	public boolean isHarvestable() {
-		return attributes.contains("harvestable");
-	}
+//	public boolean isHarvestable() {
+//		return attributes.contains("harvestable");
+//	}
 
 	public boolean isProducing() {
 		return attributes.contains("producing");

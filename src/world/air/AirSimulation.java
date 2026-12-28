@@ -282,7 +282,7 @@ public class AirSimulation {
 				tile.getAir().setVolumeLiquid(0);
 			}
 			//does raining
-			if(tile.getAir().canRain() && tile.liquidType != LiquidType.LAVA) {
+			if(tile.getAir().canRain() && tile.liquidType != LiquidType.LAVA && tile.liquidAmount <= 10) {
 				if(tile.liquidType != LiquidType.ICE && tile.liquidType != LiquidType.SNOW && tile.getTemperature() >= Constants.FREEZETEMP) {
 					tile.liquidType = LiquidType.WATER;
 				}else if(tile.liquidType != LiquidType.WATER && tile.liquidType != LiquidType.ICE && tile.getTemperature() < Constants.FREEZETEMP && tile.getAir().getTemperature() < Constants.FREEZETEMP) {

@@ -791,8 +791,7 @@ public class Game {
 				}
 			}
 			if (!tooclose) {
-				Thing mine = world.summonBuilding(tile, Game.buildingTypeMap.get("QUARRY"),
-						world.getFaction(World.NO_FACTION_ID));
+				Thing mine = world.summonBuilding(tile, Game.buildingTypeMap.get("QUARRY"), world.getFaction(World.NO_FACTION_ID));
 				if (mine != null) {
 					mines.add(tile);
 				}
@@ -802,14 +801,12 @@ public class Game {
 		for (Tile mine : mines) {
 			LinkedList<Tile> candidateTiles = new LinkedList<>();
 			for (Tile tile : Utils.getTilesInRadius(mine, world, 7)) {
-				if (tile != mine && tile.getResource() != null && tile.getResource().isOre()
-						&& tile.getResource().isRare()) {
+				if (tile != mine && tile.getResource() != null && tile.getResource().isOre() && tile.getResource().isRare()) {
 					candidateTiles.add(tile);
 				}
 			}
 			for (int i = 0; i < 4 && !candidateTiles.isEmpty(); i++) {
-				Animal dwarf = world.spawnAnimal(Game.unitTypeMap.get("DWARF"), mine,
-						world.getFaction(World.NO_FACTION_ID), null);
+				Animal dwarf = world.spawnAnimal(Game.unitTypeMap.get("DWARF"), mine, world.getFaction(World.NO_FACTION_ID), null);
 				Tile tile = candidateTiles.remove((int) (Math.random() * candidateTiles.size()));
 				dwarf.prequeuePlannedAction(PlannedAction.harvestTile(tile));
 			}
@@ -1163,7 +1160,6 @@ public class Game {
 	}
 	    
 	private void spawnLabyrinthRuins(Tile origin, int size) {
-		origin.getInventory().addItem(ItemType.ADAMANTITE_BAR, 1000);
 	    Faction factionId = world.getFaction(World.NO_FACTION_ID);
 
 	    BuildingType wallType = Game.buildingTypeMap.get("WALL_STONE");
@@ -1388,8 +1384,10 @@ public class Game {
 	private void generateAbandonedCastle(Tile center, int rings) {
 	    Faction factionId = world.getFaction(World.NO_FACTION_ID);
 	    BuildingType wallType = Game.buildingTypeMap.get("WALL_STONE");
+	    BuildingType woodGate = Game.buildingTypeMap.get("GATE_WOOD");
 	    BuildingType chestType = Game.buildingTypeMap.get("TREASURE");
 
+	    
 	    int cx = center.getLocation().x();
 	    int cy = center.getLocation().y();
 
@@ -1405,17 +1403,19 @@ public class Game {
 	        // draw the square ring
 	        for (int x = -size; x <= size; x++) {
 	            for (int y = -size; y <= size; y++) {
-	                // Only draw perimeter of the square
+	                // only draw perimeter of the square
 	                if (Math.abs(x) == size || Math.abs(y) == size) {
-	                    // Leave a gap for the path
+	                    // leave a gap for the path
 	                    if (!(x == dx[gapDirection] * size && y == dy[gapDirection] * size)) {
 	                        Tile wallTile = world.get(new TileLoc(cx + x, cy + y));
 	                        if (wallTile == null) {
-	                        	// out of bounds
 	                        	continue;
 	                        }
 	                        summonBuilding(wallTile, wallType, factionId, true, 0);
 	                    }
+//	                    else {
+//	                    	summonBuilding(wallTile, woodGate, factionId, true, 0);
+//	                    }
 	                }
 	            }
 	        }
@@ -1522,12 +1522,12 @@ public class Game {
 		
 	}
 	private void generateSpineWithRibs(Tile start, int spineLength, int ribLength) {
-	    int startX = start.getLocation().x();
+	    int startX = start.getLocation().x()-spineLength/2;
 	    int startY = start.getLocation().y();
 	    Faction factionId = world.getFaction(World.NO_FACTION_ID);
 	    BuildingType wallType = Game.buildingTypeMap.get("WALL_STONE");
 	    BuildingType chest = Game.buildingTypeMap.get("TREASURE");
-
+	    
 //	    Tile previousWallTile = null;
 
 	    // Loop along the spine
@@ -2237,6 +2237,10 @@ public class Game {
 
 	public Building summonBuilding(Tile tile, BuildingType buildingType, Faction faction, boolean immuneToWater, int lootLevel) {
 		if(tile != null) {
+//			if(tile.getPlant() != null) {
+//				tile.getPlant().setDead(true);
+//				tile.setHasPlant(null);
+//			}
 			Building b = world.summonBuilding(tile, buildingType, faction);
 			if(lootLevel != 0) {
 				addLootItemsToBuilding(b, lootLevel);

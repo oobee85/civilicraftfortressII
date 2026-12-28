@@ -462,25 +462,25 @@ public class Unit extends Thing implements Serializable {
 		return target;
 	}
 	
-	public void doHarvestBuilding(Building building, PlannedAction action) {
-		if (building.isDead() || !building.getType().isHarvestable()) {
-			action.setDone(true);
-			return;
-		}
-		
-		// If try to harvest from unfinished building, build it instead
-		if (!building.isBuilt()) {
-			action.setFollowUp(PlannedAction.buildOnTile(
-					building.getTile(), 
-					false, 
-					PlannedAction.harvest(building)));
-			action.setDone(true);
-			return;
-		}
-		
-		if (!readyToHarvest() || !hasInventory() || !building.readyToProduce()) {
-			return;
-		}
+//	public void doHarvestBuilding(Building building, PlannedAction action) {
+//		if (building.isDead() || !building.getType().isHarvestable()) {
+//			action.setDone(true);
+//			return;
+//		}
+//		
+//		// If try to harvest from unfinished building, build it instead
+//		if (!building.isBuilt()) {
+//			action.setFollowUp(PlannedAction.buildOnTile(
+//					building.getTile(), 
+//					false, 
+//					PlannedAction.harvest(building)));
+//			action.setDone(true);
+//			return;
+//		}
+//		
+//		if (!readyToHarvest() || !hasInventory() || !building.readyToProduce()) {
+//			return;
+//		}
 		
 		// harvest from farm
 //		if (building.getType() == BasicAI.FARM) {
@@ -532,7 +532,7 @@ public class Unit extends Thing implements Serializable {
 //		if (getInventory().isFull()) {
 //			action.setDone(true);
 //		}
-	}
+//	}
 	
 	public void doHarvest(Plant plant, PlannedAction action) {
 		if(readyToHarvest() && isBuilder() && hasInventory()) {
@@ -576,6 +576,7 @@ public class Unit extends Thing implements Serializable {
 		}
 		action.setDone(true);
 	}
+	
 	public void doDelivery(PlannedAction action, Thing target) {
 		if(target instanceof Building) {
 			Building building = (Building) target;
@@ -724,18 +725,10 @@ public class Unit extends Thing implements Serializable {
 			this.doHarvest(plan.targetTile, plan);
 			didSomething = true;
 		}
-		// harvest building
-		else if(plan.isHarvestAction() && 
-				isBuilder() && 
-				plan.target != null && 
-				plan.target instanceof Building && 
-				((Building)plan.target).getType().isHarvestable()) {
-			this.doHarvestBuilding((Building)plan.target, plan);
-			didSomething = true;
-		}
-		else if(plan.isTakeItemsAction() && (unitType.isCaravan() || isBuilder()) && plan.target instanceof Building
-				&& ((Building)plan.target).hasInventory() == true) {
-//				&& ((Building)plan.target).getType().isColony() == true) {
+		// take items from building
+		else if(plan.isTakeItemsAction() && (unitType.isCaravan()) && plan.target instanceof Building
+				&& ((Building)plan.target).hasInventory() == true
+				&& ((Building)plan.target).getType().isColony() == true) {
 			this.doTake(plan, plan.target);
 			didSomething = true;
 		}

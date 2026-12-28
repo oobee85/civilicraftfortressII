@@ -137,12 +137,12 @@ public class Building extends Thing implements Serializable {
 						
 						if(plant != null && plant.getItem() != null) {// PLANT CASE
 							whatToDo = PlannedAction.harvest(plant);
-						}// BUILDING CASE
-						else if(building != null && building.getFactionID() == unit.getFactionID() && building.getType().isHarvestable()) {
-							// if building is harvestable
-							whatToDo = PlannedAction.harvest(building);
-						}else if(building != null && building.getFactionID() == unit.getFactionID() && !building.getType().isHarvestable()) {
-							// if building is not harvestable
+//						}// BUILDING CASE
+//						else if(building != null && building.getFactionID() == unit.getFactionID() && building.getType().isHarvestable()) {
+//							// if building is harvestable
+//							whatToDo = PlannedAction.harvest(building);
+//						}else if(building != null && building.getFactionID() == unit.getFactionID()) {
+//							// if building is not harvestable
 						}
 						
 					}

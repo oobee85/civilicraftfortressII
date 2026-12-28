@@ -7,7 +7,7 @@ public class Constants {
 	public static final double DESERT_HUMIDITY = 1;
 	public static final int DAY_DURATION = 1200;
 	public static final int NIGHT_DURATION = 1200;
-	public static final int SEASON_DURATION = (DAY_DURATION+NIGHT_DURATION)*10;
+	public static final int SEASON_DURATION = (DAY_DURATION+NIGHT_DURATION)*5;
 	public static final int TRANSITION_PERIOD = 100;
 	public static final double CHANCE_TO_SWITCH_TERRAIN = 0.1;
 	public static final int MIN_TIME_TO_SWITCH_TERRAIN = 100;
