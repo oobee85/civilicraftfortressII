@@ -60,10 +60,10 @@ public class ResearchView {
 			KButton button = KUIConstants.setupButton(researchType.toString(),
 					Utils.resizeImageIcon(researchType.getMipMap().getImageIcon(0), RESEARCH_ICON_SIZE, RESEARCH_ICON_SIZE), null);
 			button.setEnabled(false);
-			button.addActionListener(_ -> {
+			button.addActionListener(ignored -> {
 				gameView.getGameInstance().getGUIController().research(researchType);
 			});
-			button.addRightClickActionListener(_ -> {
+			button.addRightClickActionListener(ignored -> {
 				gameView.getGameInstance().getGUIController().switchInfoPanel(new ResearchInfoPanel(gameView.getFaction().getResearch(researchType), gameView.getFaction()));
 			});
 			button.addMouseListener(new MouseAdapter() {

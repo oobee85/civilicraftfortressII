@@ -41,8 +41,8 @@ public class RenderingPipeline {
 			pipeline.steps.add(sunShadows);
 			pipeline.steps.add(bridges);
 			pipeline.steps.add(modifiers);
-			pipeline.steps.add(tileInventory);
 			pipeline.steps.add(plants);
+			pipeline.steps.add(tileInventory);
 			pipeline.steps.add(buildings);
 			pipeline.steps.add(units);
 			
