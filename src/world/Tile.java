@@ -128,6 +128,9 @@ public class Tile implements Externalizable {
 			return true;
 		}
 		
+		if (remainingResourceAmount != latestSentInfo.remainingResourceAmount) {
+			return true;
+		}
 		
 		if (inventory.isDifferent(latestSentInfo.inventory)) {
 			return true;
@@ -172,8 +175,9 @@ public class Tile implements Externalizable {
 	public int getRemainingResourceAmount() {
 		return remainingResourceAmount;
 	}
-	public void subtractRemainingResourceAmount(int amount) {
+	public boolean subtractRemainingResourceAmount(int amount) {
 		remainingResourceAmount -= amount;
+		return remainingResourceAmount <= 0;
 	}
 	public void setEnergy(double energy) {
 		this.energy = energy;
