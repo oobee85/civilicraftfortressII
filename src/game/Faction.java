@@ -76,6 +76,8 @@ public class Faction implements Externalizable {
 		researchTarget = (Research)in.readObject();
 		latestCompletedResearch = (Research)in.readObject();
 		inventory = (Inventory)in.readObject();
+		upgradedCombatStats = (CombatStats)in.readObject();
+		upgradedAttackStyle = (AttackStyle)in.readObject();
 	}
 	@Override
 	public void writeExternal(ObjectOutput out) throws IOException {
@@ -89,6 +91,8 @@ public class Faction implements Externalizable {
 		out.writeObject(researchTarget);
 		out.writeObject(latestCompletedResearch);
 		out.writeObject(inventory);
+		out.writeObject(upgradedCombatStats);
+		out.writeObject(upgradedAttackStyle);
 	}
 	
 	public Faction() { }

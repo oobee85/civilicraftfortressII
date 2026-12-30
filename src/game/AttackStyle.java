@@ -1,6 +1,8 @@
 package game;
 
-public class AttackStyle {
+import java.io.Serializable;
+
+public class AttackStyle implements Serializable{
 	
 	private int damage;
 	private int range;
@@ -13,7 +15,7 @@ public class AttackStyle {
 //	private String projectileGroundModifier;
 //	private int explosionRadius;
 //	private int projectileSpeed;
-	private ProjectileType projectile;
+	private transient ProjectileType projectile;
 	
 	public AttackStyle(int damage, int range, int minRange, boolean lifesteal, int cooldown, ProjectileType projectile) {
 		this.damage = damage;

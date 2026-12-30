@@ -318,121 +318,121 @@ public class World {
 	public void eruptVolcano() {
 		System.out.println("eruption");
 		eruptingUntil = ticks + (int)(Math.random()*100 + 50);
-		spawnAnimal(Game.unitTypeMap.get("BALROG"), get(volcano), getFaction(NO_FACTION_ID), null);
+		spawnAnimal(Game.unitTypeMap.get("BALROG"), get(volcano), getFaction(NO_FACTION_ID), null, null);
 	}
 	
-	public void spawnOgre(Tile target) {
-		Optional<Tile> tile = getTilesRandomly().stream().filter(e -> 
+//	public void spawnOgre(Tile target) {
+//		Optional<Tile> tile = getTilesRandomly().stream().filter(e -> 
+////		e.getTerrain() == Terrain.ROCK 
+//		e.getLocation().distanceTo(target.getLocation()) < Game.howFarAwayStuffSpawn
+//		&& e.getFaction() == getFaction(NO_FACTION_ID)).findFirst();
+//		if(tile.isPresent()) {
+//			spawnAnimal(Game.unitTypeMap.get("OGRE"), tile.get(), getFaction(NO_FACTION_ID), target);
+//		}
+//	}
+//	
+//	public void spawnWerewolf(Tile target) {
+//		List<Unit> wolves = worldData.getUnits()
+//				.stream()
+//				.filter(e -> e.getType() == Game.unitTypeMap.get("WOLF"))
+//				.collect(Collectors.toList());
+//		if(wolves.size() == 0) {
+//			return;
+//		}
+//		Unit wolf = wolves.get((int)(Math.random()*wolves.size()));
+//		wolf.setDead(true);
+//		Tile t = wolf.getTile();
+////		System.out.println("Werewolf at: "+t);
+//		spawnAnimal(Game.unitTypeMap.get("WEREWOLF"), t, getFaction(NO_FACTION_ID), target);
+//	}
+//	
+//	public void spawnLavaGolem(Tile target) {
+//		Optional<Tile> tile = getTilesRandomly()
+//				.stream()
+//				.filter(e -> 
+////				e.getTerrain() == Terrain.VOLCANO 
+//				e.getLocation().distanceTo(target.getLocation()) < Game.howFarAwayStuffSpawn
+//				&& e.getFaction() == getFaction(NO_FACTION_ID))
+//				.findFirst();
+//		if(tile.isPresent()) {
+//			spawnAnimal(Game.unitTypeMap.get("LAVAGOLEM"), tile.get(), getFaction(NO_FACTION_ID), target);
+//		}
+//	}
+//	
+//	public void spawnEnt(Tile target) {
+//		Optional<Tile> tile = getTilesRandomly().stream().filter(
+//				e -> e.getTerrain() == Terrain.GRASS 
+//				&& e.getLocation().distanceTo(target.getLocation()) < Game.howFarAwayStuffSpawn 
+//				&& e.getFaction() == getFaction(NO_FACTION_ID)).findFirst();
+//		if(tile.isPresent()) {
+//			spawnAnimal(Game.unitTypeMap.get("ENT"), tile.get(), getFaction(NO_FACTION_ID), target);
+//		}
+//	}
+//	public void spawnIceGiant(Tile target) {
+//		Optional<Tile> tile = getTilesRandomly().stream().filter(e -> 
+////		e.liquidType == LiquidType.SNOW
+//		e.getLocation().distanceTo(target.getLocation()) < Game.howFarAwayStuffSpawn
+//		&& e.getFaction() == getFaction(NO_FACTION_ID)).findFirst();
+//		if(tile.isPresent()) {
+//			spawnAnimal(Game.unitTypeMap.get("ICE_GIANT"), tile.get(), getFaction(NO_FACTION_ID), target);
+//		}
+//	}
+//	public void spawnDragon(Tile target) {
+//		Optional<Tile> tile = getTilesRandomly().stream().filter(e -> 
+//					e.getTerrain() == Terrain.VOLCANO 
+//					&& e.getFaction() == getFaction(NO_FACTION_ID)).findFirst();
+//		if(tile.isPresent()) {
+//			spawnAnimal(Game.unitTypeMap.get("DRAGON"), tile.get(), getFaction(NO_FACTION_ID), target);
+//		}
+//	}
+//	public void spawnStoneGolem(Tile target) {
+//		Optional<Tile> potential = getTilesRandomly().stream().filter(e -> 
 //		e.getTerrain() == Terrain.ROCK 
-		e.getLocation().distanceTo(target.getLocation()) < Game.howFarAwayStuffSpawn
-		&& e.getFaction() == getFaction(NO_FACTION_ID)).findFirst();
-		if(tile.isPresent()) {
-			spawnAnimal(Game.unitTypeMap.get("OGRE"), tile.get(), getFaction(NO_FACTION_ID), target);
-		}
-	}
-	
-	public void spawnWerewolf(Tile target) {
-		List<Unit> wolves = worldData.getUnits()
-				.stream()
-				.filter(e -> e.getType() == Game.unitTypeMap.get("WOLF"))
-				.collect(Collectors.toList());
-		if(wolves.size() == 0) {
-			return;
-		}
-		Unit wolf = wolves.get((int)(Math.random()*wolves.size()));
-		wolf.setDead(true);
-		Tile t = wolf.getTile();
-//		System.out.println("Werewolf at: "+t);
-		spawnAnimal(Game.unitTypeMap.get("WEREWOLF"), t, getFaction(NO_FACTION_ID), target);
-	}
-	
-	public void spawnLavaGolem(Tile target) {
-		Optional<Tile> tile = getTilesRandomly()
-				.stream()
-				.filter(e -> 
-//				e.getTerrain() == Terrain.VOLCANO 
-				e.getLocation().distanceTo(target.getLocation()) < Game.howFarAwayStuffSpawn
-				&& e.getFaction() == getFaction(NO_FACTION_ID))
-				.findFirst();
-		if(tile.isPresent()) {
-			spawnAnimal(Game.unitTypeMap.get("LAVAGOLEM"), tile.get(), getFaction(NO_FACTION_ID), target);
-		}
-	}
-	
-	public void spawnEnt(Tile target) {
-		Optional<Tile> tile = getTilesRandomly().stream().filter(
-				e -> e.getTerrain() == Terrain.GRASS 
-				&& e.getLocation().distanceTo(target.getLocation()) < Game.howFarAwayStuffSpawn 
-				&& e.getFaction() == getFaction(NO_FACTION_ID)).findFirst();
-		if(tile.isPresent()) {
-			spawnAnimal(Game.unitTypeMap.get("ENT"), tile.get(), getFaction(NO_FACTION_ID), target);
-		}
-	}
-	public void spawnIceGiant(Tile target) {
-		Optional<Tile> tile = getTilesRandomly().stream().filter(e -> 
-//		e.liquidType == LiquidType.SNOW
-		e.getLocation().distanceTo(target.getLocation()) < Game.howFarAwayStuffSpawn
-		&& e.getFaction() == getFaction(NO_FACTION_ID)).findFirst();
-		if(tile.isPresent()) {
-			spawnAnimal(Game.unitTypeMap.get("ICE_GIANT"), tile.get(), getFaction(NO_FACTION_ID), target);
-		}
-	}
-	public void spawnDragon(Tile target) {
-		Optional<Tile> tile = getTilesRandomly().stream().filter(e -> 
-					e.getTerrain() == Terrain.VOLCANO 
-					&& e.getFaction() == getFaction(NO_FACTION_ID)).findFirst();
-		if(tile.isPresent()) {
-			spawnAnimal(Game.unitTypeMap.get("DRAGON"), tile.get(), getFaction(NO_FACTION_ID), target);
-		}
-	}
-	public void spawnStoneGolem(Tile target) {
-		Optional<Tile> potential = getTilesRandomly().stream().filter(e -> 
-		e.getTerrain() == Terrain.ROCK 
-		&& e.getLocation().distanceTo(target.getLocation()) < Game.howFarAwayStuffSpawn
-		&& e.getFaction() == getFaction(NO_FACTION_ID)).findFirst();
-		if(potential.isPresent()) {
-			Tile t = potential.get();
-			spawnAnimal(Game.unitTypeMap.get("STONE_GOLEM"), t, getFaction(NO_FACTION_ID), target);
-		}
-	}
-	public void spawnRoc(Tile target) {
-		Optional<Tile> potential = getTilesRandomly().stream().filter(e -> 
-		e.getTerrain() == Terrain.ROCK 
-		&& e.getLocation().distanceTo(target.getLocation()) < Game.howFarAwayStuffSpawn
-		&& e.getFaction() == getFaction(NO_FACTION_ID)).findFirst();
-		if(potential.isPresent()) {
-			Tile t = potential.get();
-			spawnAnimal(Game.unitTypeMap.get("ROC"), t, getFaction(CYCLOPS_FACTION_ID), target);
-		}
-	}
-	public void spawnTermite(Tile target) {
-		Optional<Tile> potential = getTilesRandomly().stream().filter(e -> 
-		e.getLocation().distanceTo(target.getLocation()) < Game.howFarAwayStuffSpawn
-		&& e.getFaction() == getFaction(NO_FACTION_ID)).findFirst();
-		if(potential.isPresent()) {
-			Tile t = potential.get();
-			spawnAnimal(Game.unitTypeMap.get("TERMITE"), t, getFaction(NO_FACTION_ID), target);
-		}
-	}
-	public void spawnBomb(Tile target) {
-		Optional<Tile> potential = getTilesRandomly().stream().filter(e -> 
-		e.getLocation().distanceTo(target.getLocation()) < Game.howFarAwayStuffSpawn
-		&& e.getFaction() == getFaction(NO_FACTION_ID)).findFirst();
-		if(potential.isPresent()) {
-			Tile t = potential.get();
-			spawnAnimal(Game.unitTypeMap.get("BOMB"), t, getFaction(NO_FACTION_ID), target);
-		}
-	}
-	public void spawnVampire(Tile target) {
-		Optional<Tile> potential = getTilesRandomly().stream().filter(e -> 
-				e.getTerrain() == Terrain.ROCK 
-				&& e.getLocation().distanceTo(target.getLocation()) < Game.howFarAwayStuffSpawn
-				&& e.getFaction() == getFaction(NO_FACTION_ID)).findFirst();
-		if(potential.isPresent()) {
-			Tile t = potential.get();
-			spawnAnimal(Game.unitTypeMap.get("VAMPIRE"), t, getFaction(UNDEAD_FACTION_ID), target);
-		}
-	}
+//		&& e.getLocation().distanceTo(target.getLocation()) < Game.howFarAwayStuffSpawn
+//		&& e.getFaction() == getFaction(NO_FACTION_ID)).findFirst();
+//		if(potential.isPresent()) {
+//			Tile t = potential.get();
+//			spawnAnimal(Game.unitTypeMap.get("STONE_GOLEM"), t, getFaction(NO_FACTION_ID), target);
+//		}
+//	}
+//	public void spawnRoc(Tile target) {
+//		Optional<Tile> potential = getTilesRandomly().stream().filter(e -> 
+//		e.getTerrain() == Terrain.ROCK 
+//		&& e.getLocation().distanceTo(target.getLocation()) < Game.howFarAwayStuffSpawn
+//		&& e.getFaction() == getFaction(NO_FACTION_ID)).findFirst();
+//		if(potential.isPresent()) {
+//			Tile t = potential.get();
+//			spawnAnimal(Game.unitTypeMap.get("ROC"), t, getFaction(CYCLOPS_FACTION_ID), target);
+//		}
+//	}
+//	public void spawnTermite(Tile target) {
+//		Optional<Tile> potential = getTilesRandomly().stream().filter(e -> 
+//		e.getLocation().distanceTo(target.getLocation()) < Game.howFarAwayStuffSpawn
+//		&& e.getFaction() == getFaction(NO_FACTION_ID)).findFirst();
+//		if(potential.isPresent()) {
+//			Tile t = potential.get();
+//			spawnAnimal(Game.unitTypeMap.get("TERMITE"), t, getFaction(NO_FACTION_ID), target);
+//		}
+//	}
+//	public void spawnBomb(Tile target) {
+//		Optional<Tile> potential = getTilesRandomly().stream().filter(e -> 
+//		e.getLocation().distanceTo(target.getLocation()) < Game.howFarAwayStuffSpawn
+//		&& e.getFaction() == getFaction(NO_FACTION_ID)).findFirst();
+//		if(potential.isPresent()) {
+//			Tile t = potential.get();
+//			spawnAnimal(Game.unitTypeMap.get("BOMB"), t, getFaction(NO_FACTION_ID), target);
+//		}
+//	}
+//	public void spawnVampire(Tile target) {
+//		Optional<Tile> potential = getTilesRandomly().stream().filter(e -> 
+//				e.getTerrain() == Terrain.ROCK 
+//				&& e.getLocation().distanceTo(target.getLocation()) < Game.howFarAwayStuffSpawn
+//				&& e.getFaction() == getFaction(NO_FACTION_ID)).findFirst();
+//		if(potential.isPresent()) {
+//			Tile t = potential.get();
+//			spawnAnimal(Game.unitTypeMap.get("VAMPIRE"), t, getFaction(UNDEAD_FACTION_ID), target);
+//		}
+//	}
 	public void spawnScorpionDen() {
 		Optional<Tile> potential = getTilesRandomly().stream().filter(e -> 
 				e.getTerrain() == Terrain.SAND 
@@ -458,22 +458,36 @@ public class World {
 			Tile t = potential.get();
 			for(Tile tile : t.getNeighbors()) {
 				for(int i = 0; i < 3; i++) {
-					spawnAnimal(Game.unitTypeMap.get("SKELETON"), tile, getFaction(UNDEAD_FACTION_ID), target);
+					spawnAnimal(Game.unitTypeMap.get("SKELETON"), tile, getFaction(UNDEAD_FACTION_ID), target, null);
 				}
 			}
 		}
 	}
+	
 	public Animal spawnAnimal(UnitType type, Tile tile, Faction faction, Tile target) {
-		Animal animal = makeAnimal(type, tile, faction);
+		return spawnAnimal(type, tile, faction, target, null);
+	}
+	public Animal spawnAnimal(UnitType type, Tile tile, Faction faction, Tile target, Faction targetFaction) {
+		Animal animal = makeAnimalInstance(type, tile, faction, targetFaction);
 		tile.addUnit(animal);
 		worldData.addUnit(animal);
-		if(target != null) {
-			animal.queuePlannedAction(PlannedAction.moveTo(target));
+		if(targetFaction != null) {
+			Unit u = targetFaction.getUnits().toArray(new Unit[0])[(int) (Math.random()*targetFaction.getUnits().size())];
+			Tile t = null;
+			if(u != null) {
+				t = u.getTile();
+			}
+			
+			if(t != null) {
+//				animal.queuePlannedAction(PlannedAction.moveTo(t));
+				animal.queuePlannedAction(PlannedAction.guardTile(t));
+			}
 		}
+		
 		return animal;
 	}
 
-	public Animal makeAnimal(UnitType type, Tile tile, Faction faction) {
+	public Animal makeAnimalInstance(UnitType type, Tile tile, Faction faction, Faction targetFaction) {
 		if(type == Game.unitTypeMap.get("FLAMELET")) {
 			return new Flamelet(tile, faction);
 		}
@@ -499,7 +513,7 @@ public class World {
 			return new Bomb(tile, faction, this);
 		}
 		else {
-			return new Animal(type, tile, faction);
+			return new Animal(type, tile, faction, targetFaction);
 		}
 	}
 	
@@ -507,7 +521,7 @@ public class World {
 		if(!animalType.isAquatic() && world.get(loc).liquidAmount > world.get(loc).liquidType.getMinimumDamageAmount()/2 ) {
 			return;
 		}
-		Animal animal = new Animal(animalType, world.get(loc), getFaction(NO_FACTION_ID));
+		Animal animal = new Animal(animalType, world.get(loc), getFaction(NO_FACTION_ID), null);
 		animal.setTile(world.get(loc));
 		worldData.addUnit(animal);
 		world.get(loc).addUnit(animal);
@@ -1076,7 +1090,7 @@ public class World {
 				if(projectile.getType() == ProjectileType.METEOR) {
 					// meteor leaves a lil dent
 					projectile.getTile().setHeight(projectile.getTile().getHeight() - 10);
-					spawnAnimal(Game.unitTypeMap.get("INFERNAL"), projectile.getTile(), getFaction(World.NO_FACTION_ID), null);
+					spawnAnimal(Game.unitTypeMap.get("INFERNAL"), projectile.getTile(), getFaction(World.NO_FACTION_ID), null, null);
 				}
 				if(projectile.getType() == ProjectileType.LAVA_BALL) {
 					projectile.getTile().liquidType = LiquidType.LAVA;

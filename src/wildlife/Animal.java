@@ -58,10 +58,12 @@ public class Animal extends Unit {
 
     public Animal(UnitType type, Tile tile, Faction faction) {
         super(type, tile, faction);
-
-
         this.starting = tile;
-
+    }
+    
+    public Animal(UnitType type, Tile tile, Faction faction, Faction targetFaction) {
+        super(type, tile, faction);
+        this.starting = tile;
     }
     
     @Override public void updateState() { 
@@ -247,15 +249,15 @@ public class Animal extends Unit {
     
     private void wander(World world){
     	
-        if(wanderTarget == null || wanderTarget == getTile() || wanderTarget.isBlocked(this)){ 
-        	
-        	List<Tile> temp = Utils.getTilesInRadius(getTile(), world, VISION_RANGE);
-        	wanderTarget = (Tile) temp.get((int) (temp.size()*Math.random()));
-        }
-
-        queuePlannedAction(
-            PlannedAction.moveTo(wanderTarget)
-        );
+//        if(wanderTarget == null || wanderTarget == getTile() || wanderTarget.isBlocked(this)){ 
+//        	
+//        	List<Tile> temp = Utils.getTilesInRadius(getTile(), world, VISION_RANGE);
+//        	wanderTarget = (Tile) temp.get((int) (temp.size()*Math.random()));
+//        }
+//
+//        queuePlannedAction(
+//            PlannedAction.moveTo(wanderTarget)
+//        );
     }
     
     private void seekWater(World world){

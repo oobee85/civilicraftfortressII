@@ -348,10 +348,10 @@ public class Game {
 		}
 	}
 
-	private void makeAnimal(Tile tile, UnitType unitType, int number) {
+	private void makeAnimal(Tile tile, UnitType unitType, int number, Faction targetFaction) {
 		for (Tile t : Utils.getTilesInRadius(tile, world, Math.max(1, (int) (Math.sqrt(number)) - 1))) {
 			if (number > 0) {
-				world.spawnAnimal(unitType, t, world.getFaction(World.NO_FACTION_ID), null);
+				world.spawnAnimal(unitType, t, world.getFaction(World.NO_FACTION_ID), t, targetFaction);
 				number--;
 			} else {
 				break;
@@ -428,19 +428,19 @@ public class Game {
 			Tile targetTile = getTargetTileForSpawns(faction);
 			while (targetTile != null && influence > 20000) {
 				UnitType hard = EnemySpawns.getRandomHardType();
-				makeAnimal(targetTile, hard, 1);
+				makeAnimal(targetTile, hard, 1, faction);
 				influence -= hard.getCombatStats().getHealth() * 50;
 			}
 			targetTile = getTargetTileForSpawns(faction);
 			while (targetTile != null && influence > 12000) {
 				UnitType medium = EnemySpawns.getRandomMediumType();
-				makeAnimal(targetTile, medium, 1);
+				makeAnimal(targetTile, medium, 1, faction);
 				influence -= medium.getCombatStats().getHealth() * 20;
 			}
 			targetTile = getTargetTileForSpawns(faction);
 			while (targetTile != null && influence > 3500) {
 				UnitType easy = EnemySpawns.getRandomEasyType();
-				makeAnimal(targetTile, easy, 1);
+				makeAnimal(targetTile, easy, 1, faction);
 				influence -= easy.getCombatStats().getHealth() * 10;
 			}
 		}
@@ -566,7 +566,7 @@ public class Game {
 			if(type == ItemType.MEDICINE || type == ItemType.BETTER_WEAPONS || type == ItemType.IMPROVED_SPARRING || type == ItemType.SHIELDS || type == ItemType.BETTER_FORMATIONS || type == ItemType.FASTER_TRAINING || type == ItemType.UNDYING_ARMY || type == ItemType.BROADHEADS) {
 				continue;
 			}
-			faction.getInventory().addItem(type, 1);
+			faction.getInventory().addItem(type, 1000);
 		}
 
 	}
@@ -1256,13 +1256,13 @@ public class Game {
 		}
 		if(lootLevel == 3) {
 			if(variant == 1) {
-				b.getInventory().addItem(ItemType.BETTER_WEAPONS, itemAmount/2);
-				b.getInventory().addItem(ItemType.BROADHEADS, 1);
+				b.getInventory().addItem(ItemType.SWORD, itemAmount);
+				b.getInventory().addItem(ItemType.FOOD, itemAmount);
 			}else if(variant == 2) {
-				b.getInventory().addItem(ItemType.IMPROVED_SPARRING, itemAmount/2);
-				b.getInventory().addItem(ItemType.BETTER_FORMATIONS, itemAmount/2);
+				b.getInventory().addItem(ItemType.SHIELD, itemAmount);
+				b.getInventory().addItem(ItemType.FOOD, itemAmount);
 			}else {
-				b.getInventory().addItem(ItemType.MEDICINE, itemAmount/2);
+				b.getInventory().addItem(ItemType.WOOD, itemAmount*20);
 				b.getInventory().addItem(ItemType.BRICK, itemAmount*20);
 			}
 			
@@ -2059,20 +2059,15 @@ public class Game {
 			newFaction.getInventory().addItem(ItemType.WOOD, 100);
 //			newFaction.getInventory().addItem(ItemType.STONE, 200);
 			newFaction.getInventory().addItem(ItemType.FOOD, 200);
+			newFaction.getInventory().addItem(ItemType.BETTER_WEAPONS, 4);
 			world.addFaction(newFaction);
 
 			LinkedList<Object> thingsToPlace = new LinkedList<>();
 			thingsToPlace.add(Game.buildingTypeMap.get("CASTLE"));
 			thingsToPlace.add(Game.unitTypeMap.get("WORKER"));
-			thingsToPlace.add(Game.plantTypeMap.get("BERRY"));
-			thingsToPlace.add(Game.plantTypeMap.get("BERRY"));
-			thingsToPlace.add(Game.plantTypeMap.get("TREE"));
-			thingsToPlace.add(Game.plantTypeMap.get("TREE"));
-			thingsToPlace.add(Game.plantTypeMap.get("TREE"));
-			thingsToPlace.add(Game.plantTypeMap.get("TREE"));
-			thingsToPlace.add(Game.plantTypeMap.get("STARTINGOREPLANT"));
 			if (easymode || Settings.SPAWN_EXTRA) {
 				addResources(newFaction);
+				newFaction.getResearch(Game.researchTypeMap.get("BRONZE_WORKING")).spendResearch(1000);;
 				thingsToPlace.add(Game.buildingTypeMap.get("BARRACKS"));
 				thingsToPlace.add(Game.buildingTypeMap.get("WORKSHOP"));
 				thingsToPlace.add(Game.buildingTypeMap.get("SMITHY"));
@@ -2086,6 +2081,13 @@ public class Game {
 			if (Settings.SPAWN_EXTRA) {
 				thingsToPlace.add(Game.buildingTypeMap.get("WINDMILL"));
 			}
+			thingsToPlace.add(Game.plantTypeMap.get("BERRY"));
+			thingsToPlace.add(Game.plantTypeMap.get("BERRY"));
+			thingsToPlace.add(Game.plantTypeMap.get("TREE"));
+			thingsToPlace.add(Game.plantTypeMap.get("TREE"));
+			thingsToPlace.add(Game.plantTypeMap.get("TREE"));
+			thingsToPlace.add(Game.plantTypeMap.get("TREE"));
+			thingsToPlace.add(Game.plantTypeMap.get("STARTINGOREPLANT"));
 
 			Tile spawnTile = null;
 
@@ -2127,7 +2129,7 @@ public class Game {
 			visited.add(spawnTile);
 
 			while (!thingsToPlace.isEmpty()) {
-				if (tovisit.size() > 50) {
+				if (tovisit.size() > 100) {
 					System.err.println(
 							"FAILSAFE, could not find tiles to place " + thingsToPlace.size() + " more things");
 					break;
