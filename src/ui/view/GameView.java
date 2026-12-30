@@ -569,49 +569,38 @@ public class GameView {
 				}
 				
 				else if (unit.isBuilder()) {
-					System.out.println("right clicked with worker");
-					Building targetBuilding = targetTile.getBuilding();
-					if (targetBuilding == null) {
-						targetBuilding = targetTile.getRoad();
-					}
-					if (targetBuilding != null && 
-							targetBuilding.getFactionID() == unit.getFactionID() && 
-							targetBuilding.isBuilt() && 
-							targetBuilding.getType().isProducing()) {
-						commandInterface.planAction(unit, PlannedAction.harvest(targetBuilding), !shiftDown);
-					}
-					else if (targetBuilding != null
-							&& (targetBuilding.getFactionID() == unit.getFactionID() || targetBuilding.getType().isRoad())
-							&& !targetBuilding.isBuilt()) {
-						PlannedAction plan;
-						if (targetBuilding.getType().isProducing()) {
-							plan = PlannedAction.buildOnTile(
-									targetBuilding.getTile(),
-									targetBuilding.getType().isRoad(),
-									PlannedAction.harvest(targetBuilding));
-						}
-						else {
-							plan = PlannedAction.buildOnTile(
-									targetBuilding.getTile(),
-									targetBuilding.getType().isRoad());
-						}
+					Building targetBuilding = (targetTile.getBuilding() != null)
+							? targetTile.getBuilding() : targetTile.getRoad();
+
+					if (targetBuilding != null
+							&& !targetBuilding.isBuilt()
+							&& (targetBuilding.getFactionID() == unit.getFactionID() 
+								|| targetBuilding.getType().isRoad())) {
 						commandInterface.planAction(unit, 
-						                            plan,
+								PlannedAction.buildOnTile(
+										targetBuilding.getTile(),
+										targetBuilding.getType().isRoad()),
 						                            !shiftDown);
 					}
-					else if(targetBuilding != null && targetBuilding.getFaction() == unit.getFaction() 
+					else if(targetBuilding != null
+							&& targetBuilding.getFaction() == unit.getFaction() 
 							&& targetBuilding.getType().isCastle() && unit.hasInventory()) {
 						commandInterface.planAction(unit, PlannedAction.deliver(targetBuilding), !shiftDown);
 					}
-					else if (targetBuilding != null && targetBuilding.getFaction() == unit.getFaction()
-							&& targetBuilding.isBuilt() && targetBuilding.hasInventory() && !targetBuilding.getType().isCastle()) {
+					else if (targetBuilding != null
+							&& targetBuilding.getFaction() == unit.getFaction()
+							&& targetBuilding.isBuilt()
+							&& targetBuilding.hasInventory()
+							&& !targetBuilding.getType().isCastle()) {
 //						System.out.println("taking items, builder");
 						commandInterface.planAction(unit, PlannedAction.takeItemsFrom(targetBuilding), !shiftDown);
 					}
-					else if (targetTile.getPlant() != null && targetTile.getPlant().isDead() == false) {
+					else if (targetTile.getPlant() != null
+							&& targetTile.getPlant().isDead() == false) {
 						commandInterface.planAction(unit, PlannedAction.harvest(targetTile.getPlant()), !shiftDown);
 					}
-					else if(targetTile.getResource() != null && unit.getFaction().inRangeColony(unit, targetTile)) {
+					else if(targetTile.getResource() != null
+							&& unit.getFaction().inRangeColony(unit, targetTile)) {
 						commandInterface.planAction(unit, PlannedAction.harvestTile(targetTile), !shiftDown);
 					}
 					else {
@@ -619,7 +608,8 @@ public class GameView {
 						commandInterface.planAction(unit, PlannedAction.moveTo(targetTile), !shiftDown);
 					}
 
-				} else {
+				}
+				else {
 //					Thing targetThing = null;
 					Unit targetUnit = null;
 					Building targetBuilding = null;
