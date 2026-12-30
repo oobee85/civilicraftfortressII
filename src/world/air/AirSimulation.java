@@ -161,7 +161,7 @@ public class AirSimulation {
 		// o = 5.670374419 � 10^-8 W*m-2*K-4
 		double end = 0;
 		double deltaT = (tile.getTemperature() - Constants.KELVINOFFSET) - (air.getTemperature() - Constants.KELVINOFFSET);
-		end = Constants.BOLTZMANNMODIFIED * Constants.VOLUMEPERTILE * deltaT * 750;
+		end = Constants.BOLTZMANNMODIFIED * Constants.VOLUMEPERTILE * deltaT * 1000;
 		air.addEnergy(end);
 		tile.addEnergy(-1*end);
 	}
@@ -282,10 +282,10 @@ public class AirSimulation {
 				tile.getAir().setVolumeLiquid(0);
 			}
 			//does raining
-			if(tile.getAir().canRain() && tile.liquidType != LiquidType.LAVA && tile.liquidAmount <= 10) {
-				if(tile.liquidType != LiquidType.ICE && tile.liquidType != LiquidType.SNOW && tile.getTemperature() >= Constants.FREEZETEMP) {
+			if(tile.getAir().canRain() && tile.liquidType != LiquidType.LAVA && tile.liquidAmount <= 8) {
+				if(tile.liquidType != LiquidType.ICE && tile.liquidType != LiquidType.SNOW && tile.getTemperature() > Constants.FREEZETEMP) {
 					tile.liquidType = LiquidType.WATER;
-				}else if(tile.liquidType != LiquidType.WATER && tile.liquidType != LiquidType.ICE && tile.getTemperature() < Constants.FREEZETEMP && tile.getAir().getTemperature() < Constants.FREEZETEMP) {
+				}else if(tile.liquidType != LiquidType.WATER && tile.liquidType != LiquidType.ICE && tile.getTemperature() <= Constants.FREEZETEMP && tile.getAir().getTemperature() <= Constants.FREEZETEMP) {
 					tile.liquidType = LiquidType.SNOW;
 					isSnow = true;
 				}

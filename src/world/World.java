@@ -479,7 +479,6 @@ public class World {
 			}
 			
 			if(t != null) {
-//				animal.queuePlannedAction(PlannedAction.moveTo(t));
 				animal.queuePlannedAction(PlannedAction.guardTile(t));
 			}
 		}

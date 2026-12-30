@@ -261,11 +261,16 @@ public class Faction implements Externalizable {
 	public void recomputeInfluence() {
 		double influence = 0;
 		for (Building building : getBuildings()) {
+			if(!building.isBuilt()) {
+				continue;
+			}
 			if (building.getType().isRoad()) {
-				influence += building.getMaxHealth() / 20;
+				continue;
+//				influence += building.getMaxHealth() / 20;
 			}
 			else if (building.getType().blocksMovement()) {
-				influence += building.getMaxHealth() / 15;
+				continue;
+//				influence += building.getMaxHealth() / 15;
 			}
 			else {
 				influence += building.getMaxHealth() / 4;

@@ -219,7 +219,7 @@
 	},
 	{
 		"image":"Images/units/priest.png",
-		"stats":{"movespeed":15,"buildtime":500,"health":100,"healspeed":200},
+		"stats":{"movespeed":20,"buildtime":500,"health":100,"healspeed":200},
 		"cost":{"FOOD":200, "GOLD_BAR": 5},
 		"name":"PRIEST",
 		"attackstyles":[

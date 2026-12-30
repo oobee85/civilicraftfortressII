@@ -3,8 +3,8 @@ package world;
 public class Seasons {
 	
 	public static float getRateEnergy() {
-		float day = (float) (3*Math.sin(Math.PI*World.ticks/Constants.NIGHT_DURATION));
-		float season = (float) (-0.5*Math.sin(Math.PI*World.ticks/Constants.SEASON_DURATION) + 0.01);
+		float day = (float) (1*Math.sin(Math.PI*World.ticks/Constants.NIGHT_DURATION));
+		float season = (float) (-0.75*Math.sin(Math.PI*World.ticks/Constants.SEASON_DURATION) + 0.01);
 		float main = day + season;
 		return main;
 	}
