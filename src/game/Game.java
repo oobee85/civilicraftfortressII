@@ -2059,7 +2059,7 @@ public class Game {
 			newFaction.getInventory().addItem(ItemType.WOOD, 100);
 //			newFaction.getInventory().addItem(ItemType.STONE, 200);
 			newFaction.getInventory().addItem(ItemType.FOOD, 200);
-			newFaction.getInventory().addItem(ItemType.BETTER_WEAPONS, 4);
+//			newFaction.getInventory().addItem(ItemType.BETTER_WEAPONS, 4);
 			world.addFaction(newFaction);
 
 			LinkedList<Object> thingsToPlace = new LinkedList<>();

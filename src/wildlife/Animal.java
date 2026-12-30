@@ -252,15 +252,15 @@ public class Animal extends Unit {
     
     private void wander(World world){
     	
-//        if(wanderTarget == null || wanderTarget == getTile() || wanderTarget.isBlocked(this)){ 
-//        	
-//        	List<Tile> temp = Utils.getTilesInRadius(getTile(), world, VISION_RANGE);
-//        	wanderTarget = (Tile) temp.get((int) (temp.size()*Math.random()));
-//        }
-//
-//        queuePlannedAction(
-//            PlannedAction.moveTo(wanderTarget)
-//        );
+        if(wanderTarget == null || wanderTarget == getTile() || wanderTarget.isBlocked(this)){ 
+        	
+        	List<Tile> temp = Utils.getTilesInRadius(getTile(), world, VISION_RANGE);
+        	wanderTarget = (Tile) temp.get((int) (temp.size()*Math.random()));
+        }
+
+        queuePlannedAction(
+            PlannedAction.moveTo(wanderTarget)
+        );
     }
     
     private void seekWater(World world){
