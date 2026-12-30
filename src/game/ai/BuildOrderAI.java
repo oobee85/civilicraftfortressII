@@ -267,7 +267,6 @@ public class BuildOrderAI extends AIInterface {
 		}
 		
 		if (!result) {
-			System.out.println(worker + "Failed to do task: " + task);
 			unitManager.unassign(worker.id());
 		}
 	}

@@ -1784,11 +1784,11 @@ public class Game {
 		if (!canCraft.isEmpty()) {
 			
 			ItemType crafting = canCraft.get((int) (Math.random() * canCraft.size()));
-//			if(faction.canAfford(crafting, 1)) {
 				
-				faction.craftItem(crafting, 1);
+			faction.craftItem(crafting, 1);
+			if (building.readyToCraft()) {
+				guiController.tryToCraftItem(crafting, 1);
 				building.resetTimeToCraft();
-//				System.out.println("crafting item: " + crafting.name());
 				
 				// decide what sound to play
 				if(building.getType() == buildingTypeMap.get("SMITHY")) {
@@ -1803,7 +1803,7 @@ public class Game {
 				if(building.getType() == buildingTypeMap.get("GRANARY")) {
 					SoundManager.queueSoundEffect(SoundEffect.SMITHYPRODUCE, building.getTileLocation());
 				}
-//			}
+			}
 			
 		}
 		

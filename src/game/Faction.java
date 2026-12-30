@@ -489,21 +489,16 @@ public class Faction implements Externalizable {
 	
 	public void craftItem(ItemType type, int amount) {
 		
-		
 		// buy the item
 		for(int i = 0; i < amount && canAfford(type.getCost()); i++) {
 			payCost(type.getCost());
 			inventory.addItem(type, 1);
-		
 		
 			if(Game.buildingTypeMap.get(type.getBuilding()).isUpgrading()) {
 				this.updateUpgradedAttackStyle(type);
 				this.updateUpgradedCombatStats(type);
 			}
 		}
-		
-		
-		return;
 	}
 	
 	public boolean usesItems() {
