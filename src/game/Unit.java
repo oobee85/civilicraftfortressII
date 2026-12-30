@@ -356,9 +356,14 @@ public class Unit extends Thing implements Serializable {
 			}
 			//does cleave damage
 			if(this.getType().hasCleave()) {
+				target.takeDamage(damage, DamageType.PHYSICAL);
+				SoundManager.queueSoundEffect(SoundEffect.ATTACK_MELEE_HEAVY, this.getTile().getLocation());
+				// also hits all other units on the tile
 				for(Unit unit : target.getTile().getUnits()) {
+					if (unit == target) {
+						continue;
+					}
 					unit.takeDamage(damage, DamageType.PHYSICAL);
-					SoundManager.queueSoundEffect(SoundEffect.ATTACK_MELEE_HEAVY, this.getTile().getLocation());
 				}
 			} 
 			else {
@@ -555,7 +560,9 @@ public class Unit extends Thing implements Serializable {
 			if(tile.getResource() != null && getFaction().areRequirementsMet(tile.getResource())) {
 				itemType = tile.getResource().getItemType();
 //				System.out.println("Remaining Amount: "+ tile.getRemainingResourceAmount());
-				tile.subtractRemainingResourceAmount(1);
+				if (tile.subtractRemainingResourceAmount(1)) {
+					action.setDone(true);
+				}
 			}
 //			else if(tile.getTerrain() == Terrain.ROCK) {
 //				itemType = ItemType.STONE;
