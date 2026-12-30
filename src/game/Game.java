@@ -429,19 +429,19 @@ public class Game {
 			while (targetTile != null && influence > 20000) {
 				UnitType hard = EnemySpawns.getRandomHardType();
 				makeAnimal(targetTile, hard, 1);
-				influence -= hard.getCombatStats().getHealth() * 5;
+				influence -= hard.getCombatStats().getHealth() * 50;
 			}
 			targetTile = getTargetTileForSpawns(faction);
 			while (targetTile != null && influence > 12000) {
 				UnitType medium = EnemySpawns.getRandomMediumType();
 				makeAnimal(targetTile, medium, 1);
-				influence -= medium.getCombatStats().getHealth() * 5;
+				influence -= medium.getCombatStats().getHealth() * 20;
 			}
 			targetTile = getTargetTileForSpawns(faction);
 			while (targetTile != null && influence > 3500) {
 				UnitType easy = EnemySpawns.getRandomEasyType();
 				makeAnimal(targetTile, easy, 1);
-				influence -= easy.getCombatStats().getHealth() * 5;
+				influence -= easy.getCombatStats().getHealth() * 10;
 			}
 		}
 		return;

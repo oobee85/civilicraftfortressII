@@ -26,7 +26,6 @@ public class EnemySpawns {
 			Game.unitTypeMap.get("WEREWOLF"),
 			Game.unitTypeMap.get("LAVAGOLEM"),
 			Game.unitTypeMap.get("ICE_GIANT"),
-			
 	};
 	
 	public static UnitType getRandomEasyType() {

@@ -32,7 +32,6 @@ public class BuildingType implements Serializable {
 	private transient final int inventoryStackSize;
 	private transient final String[] canProduce;
 	private transient final HashSet<UnitType> canProduceSet = new HashSet<>();
-//	private transient HashMap<String, Image> roadImages;
 	private transient final Set<GameComponent> components = new HashSet<>();
 
 	public BuildingType(String name, String info, int hp, double buildingEffort, String texturePath,
@@ -59,11 +58,6 @@ public class BuildingType implements Serializable {
 		this.inventoryStackSize = inventoryStackSize;
 		this.base_effort_to_produce_item = 100;
 		this.base_effort_to_produce_harvest = 20;
-
-//		if(isRoad()) {
-//			roadImages = ImageCreation.createRoadImages(texturePath);
-//		}
-
 		this.tiledMipmap = tiledImageFolder == null ? null : new TiledMipmap(tiledImageFolder);
 	}
 
@@ -152,10 +146,6 @@ public class BuildingType implements Serializable {
 	public boolean isUpgrading() {
 		return attributes.contains("upgrade");
 	}
-
-//	public boolean isHarvestable() {
-//		return attributes.contains("harvestable");
-//	}
 
 	public boolean isProducing() {
 		return attributes.contains("producing");

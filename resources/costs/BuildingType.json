@@ -38,7 +38,7 @@
 		"attributes":["producing", "wood"],
 		"produces":{"MAGIC": 1},
 		"research":"MYSTICISM",
-		"culture":0.1,
+		"culture":0,
 		"health":50,
 		"effort_to_build":200,
 		"effort_to_produce_harvest":20,
