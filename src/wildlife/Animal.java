@@ -78,7 +78,10 @@ public class Animal extends Unit {
     
     @Override
     public void planActions(World world) {
-
+    	if(this.getTile().getBuilding() != null && this.getTile().getBuilding().getType().isTrap()) {
+    		this.clearPlannedActions();
+    		return;
+    	}
         if (!isIdle())
             return;
 
