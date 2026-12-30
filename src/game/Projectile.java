@@ -29,6 +29,7 @@ public class Projectile implements Externalizable {
 		tile = new Tile(TileLoc.readFromExternal(in), Terrain.DIRT);
 		damage = in.readInt();
 		fromGround = in.readBoolean();
+		ticksUntilLanding = in.readInt();
 	}
 
 	@Override
@@ -38,6 +39,7 @@ public class Projectile implements Externalizable {
 		tile.getLocation().writeExternal(out);
 		out.writeInt(damage);
 		out.writeBoolean(fromGround);
+		out.writeInt(ticksUntilLanding);
 	}
 	
 	/** used by Externalizable interface */
