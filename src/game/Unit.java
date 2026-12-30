@@ -735,7 +735,7 @@ public class Unit extends Thing implements Serializable {
 		// take items from building
 		else if(plan.isTakeItemsAction() && (unitType.isCaravan()) && plan.target instanceof Building
 				&& ((Building)plan.target).hasInventory() == true
-				&& ((Building)plan.target).getType().isColony() == true) {
+				&& (((Building)plan.target).getType().isColony() == true || ((Building)plan.target).getType().isTrap())) {
 			this.doTake(plan, plan.target);
 			didSomething = true;
 		}
