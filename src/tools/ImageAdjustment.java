@@ -5,6 +5,7 @@ import java.awt.image.BufferedImage;
 import java.awt.image.WritableRaster;
 import java.io.File;
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.HashMap;
 
 import javax.imageio.ImageIO;
@@ -28,8 +29,75 @@ public class ImageAdjustment {
         return pixelCounts;
 	}
 	
+	public static HashMap<Color, Color> makeConversionHashmap(BufferedImage subject, BufferedImage map) {
+		if((subject.getWidth() != map.getWidth()) && (subject.getHeight() != map.getHeight())) {
+			throw new UncheckedIOException("Size didnt match", null);
+		}
+		HashMap<Color, Color> pixelTranslation = new HashMap<>();
+        
+		for (int y = 0; y < subject.getHeight(); y++) {
+        	for (int x = 0; x < subject.getWidth(); x++) {
+        		Color colorSubject = new Color(subject.getRGB(x, y));
+        		Color colorMap = new Color(map.getRGB(x, y));
+        		pixelTranslation.put(colorSubject, colorMap);
+        	}
+        }
+		return pixelTranslation;
+	}
+	
+	public static void replaceExistingColors(File inputFile, File outputFile, HashMap<Color, Color> conversion) throws IOException {
+        BufferedImage original = ImageIO.read(inputFile);
+        int numPixels = original.getWidth() * original.getHeight();
+        WritableRaster raster = original.getRaster();
+        
+        int[] pixels = raster.getPixels(0, 0, original.getWidth(), original.getHeight(), (int[])null);
+        
+        int numColorComponents = pixels.length / numPixels;
+        
+        for (int i = 0; i < pixels.length; i += numColorComponents) {
+        	int red = pixels[i];
+        	int green = pixels[i+1];
+        	int blue = pixels[i+2];
+        	Color color = new Color(red, green, blue);
+        	
+        	if (!conversion.containsKey(color)) {
+        		System.err.println("Missing color!");
+        		continue;
+        	}
+        	Color converted = conversion.get(color);
+        	
+        	pixels[i] = converted.getRed();
+        	pixels[i+1] = converted.getGreen();
+        	pixels[i+2] = converted.getBlue();
+        }
+        
+        raster.setPixels(0, 0, original.getWidth(), original.getHeight(), pixels);
+        
+        
+        ImageIO.write(original, "png", outputFile);
+    }
+	
+	public static void convertPixelsFullHog(String originalImage, String targetImage, String inputFolder, File outputFolder) throws IOException {
+		BufferedImage original = ImageIO.read(new File(originalImage));
+		BufferedImage target = ImageIO.read(new File(targetImage));
+		HashMap<Color, Color> map = makeConversionHashmap(original, target);
+		
+		
+		File folder = new File(inputFolder);
+    	if (!folder.exists()) {
+    		return;
+    	}
+    	for (File file : folder.listFiles()) {
+    		if (!file.isFile()) {
+    			continue;
+    		}
+    		System.out.println("Found file " + file.getName());
+    		replaceExistingColors(file, new File(outputFolder.getAbsolutePath() + "/" + file.getName()), map);
+    	}
+    	
+	}
+	
     public static void reduceContrast(String inputFile, String outputFile) throws IOException {
-
     	HashMap<Color, Color> conversion = new HashMap<>();
         BufferedImage original = ImageIO.read(new File(inputFile));
         HashMap<Color, Integer> pixelCounts = getColorHistogram(original);
@@ -158,14 +226,15 @@ public class ImageAdjustment {
     		}
     	}
     	try {
-//    	reduceContrast("resources\\Images\\terrain\\rock16.png", "rock16_lowcontrast.png");
+    		convertPixelsFullHog("resources\\Images\\buildings\\wallStoneTileset\\wall_stone.png", "resources\\Images\\buildings\\wallStoneTileset\\stoneSampleLowContrast.png", "resources\\Images\\buildings\\wallStoneTileset", outputDir);
+//    	    reduceContrast("resources\\Images\\buildings\\wallStoneTileset\\wall_stone.png", "stoneSampleLowContrast.png");
 //    	reduceContrast("resources\\Images\\terrain\\grass16.png", "grass16_lowcontrast.png");
 //    	reduceContrast("resources\\Images\\terrain\\dirt16.png", "dirt16_lowcontrast.png");
     	
-			replaceColors("resources\\Images\\buildings\\gateWoodTileset", new Color[][]{
-				{new Color(0xFF808080, true), new Color(0xFF333333, true)},
-//				{new Color(0xFF0F5223, true), new Color(0xFF135D25, true)},
-			}, outputDir);
+//			replaceColors("resources\\Images\\buildings\\gateWoodTileset", new Color[][]{
+//				{new Color(0xFF808080, true), new Color(0xFF333333, true)},
+////				{new Color(0xFF0F5223, true), new Color(0xFF135D25, true)},
+//			}, outputDir);
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
