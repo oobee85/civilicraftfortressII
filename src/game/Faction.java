@@ -3,14 +3,11 @@ package game;
 import java.awt.*;
 import java.io.*;
 import java.util.*;
-import java.util.List;
 import java.util.Map.*;
 import java.util.concurrent.*;
 
-import game.components.*;
 import sounds.SoundEffect;
 import sounds.SoundManager;
-import ui.view.CraftingFocusView;
 import utils.*;
 import world.*;
 
@@ -58,7 +55,6 @@ public class Faction implements Externalizable {
 	
 	private final int craftItemFocusList[] = new int[ItemType.values().length]; 
 	
-	private int tickOfLastDamageTaken = 0;
 	private CombatStats upgradedCombatStats = new CombatStats(0, 0, 0, 0);
 	private AttackStyle upgradedAttackStyle = new AttackStyle(0, 0, 0, false, 0, null);
 	private int upgradedProjectileDamage = 0;
@@ -121,9 +117,9 @@ public class Faction implements Externalizable {
 		}
 	}
 	
-	public boolean inRangeColony(Unit unit, Tile targetTile) {
+	public boolean inRangeStorehouse(Unit unit, Tile targetTile) {
 		for(Building building: buildings) {
-			if(building.getType().isColony() || building.getType().isCastle()) {
+			if(building.getType().isStorehouse() || building.getType().isCastle()) {
 				int radius = building.getType().getVisionRadius();
 				if(targetTile.getLocation().distanceTo(building.getTile().getLocation()) <= radius) {
 					return true;

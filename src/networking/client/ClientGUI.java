@@ -77,6 +77,7 @@ public class ClientGUI {
 	private int SPAWN_UNITS_TAB;
 	private int DEBUG_TAB;
 	private ResearchView researchView;
+	private UpgradesView upgradesView;
 	private WorkerView workerView;
 	private ProduceUnitView produceUnitView;
 	private CraftingView craftingView;

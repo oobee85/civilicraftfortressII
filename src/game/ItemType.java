@@ -40,19 +40,19 @@ public enum ItemType {
 	RUNITE_BAR 	   ("SMITHY",  makeCosts(COAL,50, 	RUNITE_ORE,50),		"Images/itemicons/runite_bar.png"),
 	TITANIUM_BAR   ("SMITHY",  makeCosts(COAL,50, 	TITANIUM_ORE,50),	"Images/itemicons/titanium_bar.png"),
 	
-	SWORD  	 ("SAWMILL",  makeCosts(BRONZE_BAR, 5),	"Images/itemicons/sword.png"),
-	SHIELD   ("SAWMILL",  makeCosts(WOOD,200),	"Images/itemicons/shield.png"),
-	BOW		 ("SAWMILL",  makeCosts(WOOD,200, BRONZE_BAR, 2),	"Images/itemicons/bow.png"),
-	BREAD	 ("GRANARY",  makeCosts(FOOD,500),	"Images/itemicons/farming.png"),
+//	SWORD  	 ("SAWMILL",  makeCosts(BRONZE_BAR, 5),	"Images/itemicons/sword.png"),
+//	SHIELD   ("SAWMILL",  makeCosts(WOOD,200),	"Images/itemicons/shield.png"),
+//	BOW		 ("SAWMILL",  makeCosts(WOOD,200, BRONZE_BAR, 2),	"Images/itemicons/bow.png"),
+//	BREAD	 ("GRANARY",  makeCosts(FOOD,500),	"Images/itemicons/farming.png"),
 	
-	BETTER_WEAPONS   	("RESEARCH_LAB",  makeCosts(SWORD,10),	"Images/interfaces/upgrades/better_weapons.png", "Increases attack damage of all units by : 10"),
-	IMPROVED_SPARRING   ("RESEARCH_LAB",  makeCosts(SWORD,10),	"Images/interfaces/upgrades/improved_sparring.png", "Decreases attack delay of all units by : 5"),
-	SHIELDS   			("RESEARCH_LAB",  makeCosts(SHIELD,10),	"Images/interfaces/upgrades/shields.png", "Increases health of all units by : 50"),
-	MEDICINE   			("RESEARCH_LAB",  makeCosts(BREAD,15),	"Images/interfaces/upgrades/medicine.png", "Decreases ticks to heal of all units by : 10"),
-	BETTER_FORMATIONS   ("RESEARCH_LAB",  makeCosts(SHIELD,10, BREAD,10),	"Images/interfaces/upgrades/better_formations.png", "Decreases ticks to move of all units by : 5"),
-	FASTER_TRAINING   	("RESEARCH_LAB",  makeCosts(BREAD,10),	"Images/interfaces/upgrades/faster_training.png", "Decreases the ticks to produce units by : 50"),
-	UNDYING_ARMY   		("RESEARCH_LAB",  makeCosts(BREAD,500),"Images/interfaces/upgrades/undying_army.png", "Gives all units lifesteal"),
-	BROADHEADS   		("RESEARCH_LAB",  makeCosts(BOW, 10),	"Images/interfaces/upgrades/broadheads.png", "Increases damage of all projectiles by : 15"),
+	BETTER_WEAPONS   	("RESEARCH_LAB",  makeCosts(BRONZE_BAR,50),	"Images/interfaces/upgrades/better_weapons.png", "Increases attack damage of all units by : 10"),
+	IMPROVED_SPARRING   ("RESEARCH_LAB",  makeCosts(BRONZE_BAR,50),	"Images/interfaces/upgrades/improved_sparring.png", "Decreases attack delay of all units by : 5"),
+	SHIELDS   			("RESEARCH_LAB",  makeCosts(WOOD,2000),	"Images/interfaces/upgrades/shields.png", "Increases health of all units by : 50"),
+	MEDICINE   			("RESEARCH_LAB",  makeCosts(FOOD,7500),	"Images/interfaces/upgrades/medicine.png", "Decreases ticks to heal of all units by : 10"),
+	BETTER_FORMATIONS   ("RESEARCH_LAB",  makeCosts(WOOD,2000, FOOD,5000),	"Images/interfaces/upgrades/better_formations.png", "Decreases ticks to move of all units by : 5"),
+	FASTER_TRAINING   	("RESEARCH_LAB",  makeCosts(FOOD,5000),	"Images/interfaces/upgrades/faster_training.png", "Decreases the ticks to produce units by : 50"),
+	UNDYING_ARMY   		("RESEARCH_LAB",  makeCosts(FOOD,250000),"Images/interfaces/upgrades/undying_army.png", "Gives all units lifesteal"),
+	BROADHEADS   		("RESEARCH_LAB",  makeCosts(WOOD,2000, BRONZE_BAR, 20),	"Images/interfaces/upgrades/broadheads.png", "Increases damage of all projectiles by : 15"),
 	;
 	
 	private MipMap mipmap;

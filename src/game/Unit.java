@@ -412,7 +412,7 @@ public class Unit extends Thing implements Serializable {
 			if(!building.isBuilt()) {
 				continue;
 			}
-			if ((building.getType().isColony() || building.getType().isCastle())) {
+			if ((building.getType().isStorehouse() || building.getType().isCastle())) {
 				if(bestBuilding == null) {
 					bestBuilding = building;
 				}
@@ -735,7 +735,7 @@ public class Unit extends Thing implements Serializable {
 		// take items from building
 		else if(plan.isTakeItemsAction() && (unitType.isCaravan()) && plan.target instanceof Building
 				&& ((Building)plan.target).hasInventory() == true
-				&& (((Building)plan.target).getType().isColony() == true || ((Building)plan.target).getType().isTrap())) {
+				&& (((Building)plan.target).getType().isStorehouse() == true || ((Building)plan.target).getType().isTrap())) {
 			this.doTake(plan, plan.target);
 			didSomething = true;
 		}

@@ -123,8 +123,8 @@ public class BuildingType implements Serializable {
 		return attributes.contains("gate");
 	}
 
-	public boolean isColony() {
-		return attributes.contains("colony");
+	public boolean isStorehouse() {
+		return attributes.contains("storehouse");
 	}
 
 	public boolean isCastle() {
