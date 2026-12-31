@@ -123,7 +123,7 @@ public class Building extends Thing implements Serializable {
 			currentProducingUnit = producingUnitList.peek();
 			remainingEffortToProduceUnit =
 					currentProducingUnit.getCombatStats().getTicksToBuild()
-					+ getFaction().getUpgradedCombatStats().getTicksToBuild();
+					+ getFaction().getUpgrades().trainingSpeed * Upgrades.TRAINING_SPEED_SCALE;
 		}
 		if (currentProducingUnit != null) {
 			remainingEffortToProduceUnit -= 1;

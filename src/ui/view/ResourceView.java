@@ -54,25 +54,25 @@ public class ResourceView extends JPanel {
 			resourceIndicators[i] = label;
 		}
 		
-		for (int i = 0; i < upgradeIndicators.length; i++) {
-			ItemType type = ItemType.BETTER_WEAPONS;
-			KLabel label = KUIConstants.setupLabel("",
-					Utils.resizeImageIcon(type.getMipMap().getImageIcon(0), RESOURCE_ICON_SIZE, RESOURCE_ICON_SIZE),
-					RESOURCE_BUTTON_SIZE);
-			label.setVisible(true);
-			label.setFont(KUIConstants.buttonFontMini);
-			label.addMouseListener(new MouseAdapter() {
-				@Override
-				public void mouseEntered(MouseEvent e) {
-					guiController.pushInfoPanel(new ItemTypeInfoPanel(type, faction));
-				}
-				@Override
-				public void mouseExited(MouseEvent e) {
-					guiController.popInfoPanel();
-				}
-			});
-			upgradeIndicators[i] = label;
-		}
+//		for (int i = 0; i < upgradeIndicators.length; i++) {
+//			ItemType type = ItemType.BETTER_WEAPONS;
+//			KLabel label = KUIConstants.setupLabel("",
+//					Utils.resizeImageIcon(type.getMipMap().getImageIcon(0), RESOURCE_ICON_SIZE, RESOURCE_ICON_SIZE),
+//					RESOURCE_BUTTON_SIZE);
+//			label.setVisible(true);
+//			label.setFont(KUIConstants.buttonFontMini);
+//			label.addMouseListener(new MouseAdapter() {
+//				@Override
+//				public void mouseEntered(MouseEvent e) {
+//					guiController.pushInfoPanel(new ItemTypeInfoPanel(type, faction));
+//				}
+//				@Override
+//				public void mouseExited(MouseEvent e) {
+//					guiController.popInfoPanel();
+//				}
+//			});
+//			upgradeIndicators[i] = label;
+//		}
 		
 		// inventory rows
 		ItemType[][] rows = new ItemType[][] {
@@ -97,26 +97,26 @@ public class ResourceView extends JPanel {
 			}
 		}
 		
-		// upgrade rows
-		ItemType[][] upgradeRows = new ItemType[][] {
-			new ItemType[] {
-					BETTER_WEAPONS, IMPROVED_SPARRING, SHIELDS, MEDICINE,
-			},
-			new ItemType[] {
-					BETTER_FORMATIONS, FASTER_TRAINING, UNDYING_ARMY, BROADHEADS,
-			},
-		};
-		GridBagConstraints c = new GridBagConstraints();
-		c.gridx = maxCol + 1; c.gridy = 0;
-		c.weightx = 1;
-		this.add(new JLabel(), c);
-		for(int row = 0; row < upgradeRows.length; row++) {
-			for(int column = 0; column < upgradeRows[row].length; column++) {
-				c = new GridBagConstraints();
-				c.gridx = column + maxCol + 2; c.gridy = row;
-				this.add(upgradeIndicators[0], c);
-			}
-		}
+//		// upgrade rows
+//		ItemType[][] upgradeRows = new ItemType[][] {
+//			new ItemType[] {
+//					BETTER_WEAPONS, IMPROVED_SPARRING, SHIELDS, MEDICINE,
+//			},
+//			new ItemType[] {
+//					BETTER_FORMATIONS, FASTER_TRAINING, UNDYING_ARMY, BROADHEADS,
+//			},
+//		};
+//		GridBagConstraints c = new GridBagConstraints();
+//		c.gridx = maxCol + 1; c.gridy = 0;
+//		c.weightx = 1;
+//		this.add(new JLabel(), c);
+//		for(int row = 0; row < upgradeRows.length; row++) {
+//			for(int column = 0; column < upgradeRows[row].length; column++) {
+//				c = new GridBagConstraints();
+//				c.gridx = column + maxCol + 2; c.gridy = row;
+//				this.add(upgradeIndicators[0], c);
+//			}
+//		}
 	}
 	
 	public void updateItems() {

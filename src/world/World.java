@@ -972,10 +972,10 @@ public class World {
 			}
 			if(!simulated && projectile.reachedTarget()) {
 				int updatedDamage = projectile.getDamage();
-				if(projectile.getSource() != null && projectile.getSource().getFaction() != null) {
-					updatedDamage += projectile.getSource().getFaction().getUpgradedProjectileDamage();
-					
-				}
+//				if(projectile.getSource() != null && projectile.getSource().getFaction() != null) {
+//					updatedDamage += projectile.getSource().getFaction().getUpgradedProjectileDamage();
+//					
+//				}
 				
 				if(projectile.getType().isExplosive()) {
 //					if(projectile.getType().getRadius() <= 2) {

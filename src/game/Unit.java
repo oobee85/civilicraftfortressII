@@ -41,10 +41,10 @@ public class Unit extends Thing implements Serializable {
 	private transient int starving;
 	
 	public Unit(UnitType unitType, Tile tile, Faction faction) {
-		super(unitType.getCombatStats().getHealth(), unitType.getMipMap(), faction, tile, unitType.getInventoryStackSize());
+		super(unitType.getCombatStats().getHealth() + faction.getUpgrades().maxHealth * Upgrades.MAX_HEALTH_SCALE,
+				unitType.getMipMap(), faction, tile, unitType.getInventoryStackSize());
 		this.unitType = unitType;
 		this.combatStats = unitType.getCombatStats();
-		this.timeToHeal = unitType.getCombatStats().getTicksToHeal();
 		this.isIdle = false;
 //		this.attackStyle = this.getType().getAttackStyles()
 		for(GameComponent c : unitType.getComponents()) {
@@ -122,9 +122,10 @@ public class Unit extends Thing implements Serializable {
 	}
 
 	public double movePenaltyTo(Tile from, Tile to) {
-		double unitPenalty = combatStats.getMoveSpeed();
+		double unitPenalty = combatStats.getMoveSpeed()
+				+ getFaction().getUpgrades().movementSpeed * Upgrades.MOVEMENT_SPEED_SCALE;
 		if (getUnitType().isFlying()) {
-			return unitPenalty;
+			return unitPenalty < 1 ? 1 : unitPenalty;
 		}
 		double terrainPenalty = to.getTerrain().moveSpeed();
 		if(to.getPlant() != null && to.getPlant().getType() == Game.plantTypeMap.get("TREE")) {
@@ -154,7 +155,8 @@ public class Unit extends Thing implements Serializable {
 			}
 			
 		}
-		return terrainPenalty + unitPenalty + elevationPenalty + liquidPenalty;
+		double combinedPenalty = terrainPenalty + unitPenalty + elevationPenalty + liquidPenalty;
+		return combinedPenalty < 1 ? 1 : combinedPenalty;
 	}
 
 	public boolean moveTo(Tile t) {
@@ -169,8 +171,7 @@ public class Unit extends Thing implements Serializable {
 		if (t.isBlocked(this) == true) {
 			return false;
 		}
-		double penalty = movePenaltyTo(this.getTile(), t);
-		timeToMove += penalty;
+		timeToMove += movePenaltyTo(this.getTile(), t);
 		// workers dont play walking sound, gets annoying when theres tons going around
 //		if(this.getType() == Game.unitTypeMap.get("WORKER")) {
 //			
@@ -343,16 +344,16 @@ public class Unit extends Thing implements Serializable {
 		if(style == null) {
 			return false;
 		}
-		int attackCooldown = style.getCooldown() + this.getFaction().getUpgradedAttackStyle().getCooldown();
-		boolean unitHasLifesteal = style.isLifesteal() || this.getFaction().getUpgradedAttackStyle().isLifesteal();
+		int attackCooldown = style.getCooldown()
+				+ this.getFaction().getUpgrades().attackSpeed * Upgrades.ATTACK_SPEED_SCALE;
+		boolean unitHasLifesteal = style.isLifesteal()
+				|| this.getFaction().getUpgrades().lifesteal > 0;
 		// actually do the attack
 		if(style.getProjectile() == null) {
 			double initialHP = target.getHealth();
 			int damage = style.getDamage();
-			if(this.getType() == Game.unitTypeMap.get("WORKER")) {
-				// dont add buffed attack style if its a worker
-			}else {
-				damage += + this.getFaction().getUpgradedAttackStyle().getDamage(); // merge attack styles
+			if (!this.getType().isBuilder()) {
+				damage += getFaction().getUpgrades().meleeAttackDamage * Upgrades.MELEE_ATTACK_DAMAGE_SCALE;
 			}
 			//does cleave damage
 			if(this.getType().hasCleave()) {
@@ -967,7 +968,8 @@ public class Unit extends Thing implements Serializable {
 	}
 
 	public void resetTimeToHeal() {
-		timeToHeal = combatStats.getTicksToHeal();
+		timeToHeal = combatStats.getTicksToHeal()
+				+ getFaction().getUpgrades().healingSpeed * Upgrades.HEALING_SPEED_SCALE;
 	}
 
 	public boolean isIdle() {
