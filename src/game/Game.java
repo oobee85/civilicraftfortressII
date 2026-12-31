@@ -202,11 +202,50 @@ public class Game {
 			existingBuilding.setCulture(buildingUpdate.getCulture());
 			existingBuilding.setPlanned(buildingUpdate.isPlanned());
 			existingBuilding.setRemainingEffortToProduceUnit(buildingUpdate.getRemainingEffortToProduceUnit());
-			existingBuilding.getProducingUnit().clear();
-			for(Unit u : buildingUpdate.getProducingUnit()) {
-				u.setType(Game.unitTypeMap.get(u.getType().name()));
+			if (buildingUpdate.getProducingUnit().size() > 0) {
+				ArrayList<UnitType> localTypes = new ArrayList<>(buildingUpdate.getProducingUnit().size());
+				for(UnitType u : buildingUpdate.getProducingUnit()) {
+					localTypes.add(Game.unitTypeMap.get(u.name()));
+				}
+				if (existingBuilding.getProducingUnit().size() > localTypes.size()) {
+					// The existing building queue has an extra entry compared with the same building on the server
+					// this likely means the first entry has finished producing and has been popped
+					// check if the server update matches the rest of the local queue ignoring the first entry
+					int index = 0;
+					boolean match = true;
+					for (UnitType type : existingBuilding.getProducingUnit()) {
+						if (index == 0) {
+							index++;
+							continue;
+						}
+						if (index - 1 > localTypes.size()) {
+							match = false;
+							break;
+						}
+						if (type != localTypes.get(index - 1)) {
+							match = false;
+							break;
+						}
+						index++;
+					}
+					if (match) {
+						existingBuilding.getProducingUnit().remove();
+						System.err.println("queues matched! removed front entry from local queue");
+					}
+					else {
+						existingBuilding.getProducingUnit().clear();
+						existingBuilding.getProducingUnit().addAll(localTypes);
+					}
+				}
+				else if (existingBuilding.getProducingUnit().size() == localTypes.size()) {
+					// likely OK? server and client queues are the same size
+				}
+				else {
+					// existing building has fewer entries than the server building, need to resync
+					existingBuilding.getProducingUnit().clear();
+					existingBuilding.getProducingUnit().addAll(localTypes);
+				}
 			}
-			existingBuilding.getProducingUnit().addAll(buildingUpdate.getProducingUnit());
 		}
 		else if(update instanceof Unit) {
 			Unit existingUnit = (Unit)existing;
