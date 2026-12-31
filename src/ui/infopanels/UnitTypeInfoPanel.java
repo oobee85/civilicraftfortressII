@@ -36,8 +36,8 @@ public class UnitTypeInfoPanel extends InfoPanel {
 		
 		if(faction != null) {
 			upgrades = faction.getUpgrades();
-			moveSpeed += upgrades.movementSpeed * Upgrades.MOVEMENT_SPEED_SCALE;
-			health += upgrades.maxHealth * Upgrades.MAX_HEALTH_SCALE;
+			moveSpeed = upgrades.applyMovementSpeedUpgrade(moveSpeed);
+			health = upgrades.applyMaxHealthUpgrade(health);
 		}
 		
 		
@@ -64,13 +64,12 @@ public class UnitTypeInfoPanel extends InfoPanel {
 			
 			if(upgrades != null) {
 				if (range > 1) {
-					damage += upgrades.projectileDamage * Upgrades.PROJECTILE_DAMAGE_SCALE;
+					damage = upgrades.applyProjectileDamageUpgrade(damage);
 				}
 				else {
-					damage += upgrades.meleeAttackDamage * Upgrades.MELEE_ATTACK_DAMAGE_SCALE;
+					damage = upgrades.applyMeleeAttackDamageUpgrade(damage);
 				}
-				cooldown += upgrades.attackSpeed * Upgrades.ATTACK_SPEED_SCALE;
-				cooldown = cooldown < 0 ? 0 : cooldown;
+				cooldown = upgrades.applyAttackSpeedUpgrade(cooldown);
 			}
 			
 			y += iconSize + gap;

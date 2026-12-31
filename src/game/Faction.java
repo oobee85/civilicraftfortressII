@@ -208,35 +208,33 @@ public class Faction implements Externalizable {
 		return null;
 	}
 	
-	public void updateUpgradedCombatStats(ItemType itemType) {
-		if(itemType == ItemType.SHIELDS) {
-			upgrades.maxHealth += 1;
-		}
-		if(itemType == ItemType.MEDICINE) {
-			upgrades.healingSpeed += 1;
-		}
-		if(itemType == ItemType.BETTER_FORMATIONS) {
-			upgrades.movementSpeed += 1;
-		}
-		if(itemType == ItemType.FASTER_TRAINING) {
-			upgrades.trainingSpeed += 1;
-		}
-	}
 	public Upgrades getUpgrades() {
 		return upgrades;
 	}
-	public void updateUpgradedAttackStyle(ItemType itemType) {
+	public void upgradeComplete(ItemType itemType) {
 		if(itemType == ItemType.BETTER_WEAPONS) {
-			upgrades.meleeAttackDamage += 1;
+			upgrades.upgradeMeleeAttackDamage();
 		}
 		if(itemType == ItemType.IMPROVED_SPARRING) {
-			upgrades.attackSpeed += 1;
+			upgrades.upgradeAttackSpeed();
 		}
 		if(itemType == ItemType.UNDYING_ARMY) {
-			upgrades.lifesteal += 1;
+			upgrades.upgradeLifesteal();
 		}
 		if(itemType == ItemType.BROADHEADS) {
-			upgrades.projectileDamage += 1;
+			upgrades.upgradeProjectileDamage();
+		}
+		if(itemType == ItemType.SHIELDS) {
+			upgrades.upgradeMaxHealth();
+		}
+		if(itemType == ItemType.MEDICINE) {
+			upgrades.upgradeHealingSpeed();
+		}
+		if(itemType == ItemType.BETTER_FORMATIONS) {
+			upgrades.upgradeMovementSpeed();
+		}
+		if(itemType == ItemType.FASTER_TRAINING) {
+			upgrades.upgradeTrainingSpeed();
 		}
 	}
 	
@@ -482,8 +480,7 @@ public class Faction implements Externalizable {
 			inventory.addItem(type, 1);
 		
 			if(Game.buildingTypeMap.get(type.getBuilding()).isUpgrading()) {
-				this.updateUpgradedAttackStyle(type);
-				this.updateUpgradedCombatStats(type);
+				this.upgradeComplete(type);
 			}
 		}
 	}
