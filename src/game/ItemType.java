@@ -51,7 +51,7 @@ public enum ItemType {
 	MEDICINE   			("RESEARCH_LAB",  makeCosts(FOOD,7500),	"Images/interfaces/upgrades/medicine.png", "Decreases ticks to heal of all units by : 10"),
 	BETTER_FORMATIONS   ("RESEARCH_LAB",  makeCosts(WOOD,2000, FOOD,5000),	"Images/interfaces/upgrades/better_formations.png", "Decreases ticks to move of all units by : 5"),
 	FASTER_TRAINING   	("RESEARCH_LAB",  makeCosts(FOOD,5000),	"Images/interfaces/upgrades/faster_training.png", "Decreases the ticks to produce units by : 50"),
-	UNDYING_ARMY   		("RESEARCH_LAB",  makeCosts(FOOD,250000),"Images/interfaces/upgrades/undying_army.png", "Gives all units lifesteal"),
+	UNDYING_ARMY   		("RESEARCH_LAB",  makeCosts(FOOD,25000),"Images/interfaces/upgrades/undying_army.png", "Gives all units lifesteal"),
 	BROADHEADS   		("RESEARCH_LAB",  makeCosts(WOOD,2000, BRONZE_BAR, 20),	"Images/interfaces/upgrades/broadheads.png", "Increases damage of all projectiles by : 15"),
 	;
 	
