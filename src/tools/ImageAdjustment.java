@@ -162,9 +162,9 @@ public class ImageAdjustment {
 //    	reduceContrast("resources\\Images\\terrain\\grass16.png", "grass16_lowcontrast.png");
 //    	reduceContrast("resources\\Images\\terrain\\dirt16.png", "dirt16_lowcontrast.png");
     	
-			replaceColors("resources\\Images\\plants\\treeTilesetCustom", new Color[][]{
-				{new Color(0xFF105926, true), new Color(0xFF16762E, true)},
-				{new Color(0xFF0F5223, true), new Color(0xFF135D25, true)},
+			replaceColors("resources\\Images\\buildings\\gateWoodTileset", new Color[][]{
+				{new Color(0xFF808080, true), new Color(0xFF333333, true)},
+//				{new Color(0xFF0F5223, true), new Color(0xFF135D25, true)},
 			}, outputDir);
 		} catch (IOException e) {
 			e.printStackTrace();
