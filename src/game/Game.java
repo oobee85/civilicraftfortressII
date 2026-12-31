@@ -807,6 +807,7 @@ public class Game {
 		spawnRoundRoom(8);
 		spawnUndead();
 		spawnCyclopsFort();
+		spawnAbandonedMine();
 		makeDwarves(world);
 		// ent grove
 		// orc town?
@@ -944,7 +945,7 @@ public class Game {
 				b.getInventory().addItem(ItemType.WOOD, itemAmount*10);
 				
 			}else {
-				unitType = Game.unitTypeMap.get("SPEARMAN");
+				unitType = Game.unitTypeMap.get("SCORPION");
 				b.getInventory().addItem(ItemType.IRON_BAR, itemAmount*2);
 			}
 			Animal animal = world.spawnAnimal(unitType, tile, factionId, null);
@@ -956,7 +957,7 @@ public class Game {
 				unitType = Game.unitTypeMap.get("SWORDSMAN");
 				b.getInventory().addItem(ItemType.IRON_BAR, itemAmount*2);
 			}else if(variant == 2) {
-				unitType = Game.unitTypeMap.get("ARCHER");
+				unitType = Game.unitTypeMap.get("LONGBOWMAN");
 				b.getInventory().addItem(ItemType.GOLD_BAR, itemAmount*2);
 				b.getInventory().addItem(ItemType.WOOD, itemAmount*20);
 				b.getInventory().addItem(ItemType.STONE, itemAmount*15);
@@ -986,6 +987,39 @@ public class Game {
 			animal.queuePlannedAction(PlannedAction.guardTile(tile));
 		}
 		
+	}
+	public void spawnAbandonedMine() {
+		
+		List<Terrain> terrainList = Arrays.asList(Terrain.ROCK);
+		boolean isSpawned = false;
+		while(isSpawned == false) {
+			for (Tile t : world.getTiles()) {
+//				if(t.getResource() == ResourceType.COPPER || t.getResource() == ResourceType.IRON || t.getResource() == ResourceType.SILVER || t.getResource() == ResourceType.COAL) {
+//					continue;
+//				}
+				int numBad = 0;
+				Tile badTile = null;
+				int size = (int) (2 + Math.random()*5);
+				for(Tile p : t.getNeighbors()) {
+					if(p.getTerrain() != Terrain.ROCK) {
+						badTile = p;
+						numBad ++;
+					}
+				}
+				if(numBad > 1) {
+					continue;
+				}
+				if(badTile != null && badTile.getTerrain() != Terrain.DIRT) {
+					continue;
+				}
+				if(validateStructureSpawn(t, size, terrainList)) {
+					spawnAbandonedMineOnTile(t, size);
+					isSpawned = true;
+					return;
+				}
+				
+			}
+		}
 	}
 
 	public void spawnCyclopsFort() {
@@ -1500,13 +1534,6 @@ public class Game {
 	    	// Loop along the spine Horizontally
 		    for (int i = 0; i <= spineLength; i++) {
 		        int x = startX + i;
-//		        if(i == spineLength) {
-//		        	Tile endOfSpine = world.get(new TileLoc(x, startY));
-//		        	summonBuilding(endOfSpine, woodWallType, factionId, true, 0);
-//		        }else if(i == 0){
-//		        	Tile startOfSpine = world.get(new TileLoc(startX, startY));
-//		        	summonBuilding(startOfSpine, woodWallType, factionId, true, 0);
-//		        }
 		        
 		        // wall at the end of rib path
 		        if(i % 2 == 1) {
@@ -1541,15 +1568,7 @@ public class Game {
 	    }else {
 	    	// Loop along the spine vertically
 		    for (int i = 0; i <= spineLength; i++) {
-		        int y = startY + i;
-//		        if(i == spineLength) {
-//		        	Tile endOfSpine = world.get(new TileLoc(startX, y));
-//		        	summonBuilding(endOfSpine, woodWallType, factionId, true, 0);
-//		        }else if(i == 0){
-//		        	Tile startOfSpine = world.get(new TileLoc(startX, startY));
-//		        	summonBuilding(startOfSpine, woodWallType, factionId, true, 0);
-//		        }
-		        
+		    	int y = startY + i;
 		        // wall at the end of rib path
 		        if(i % 2 == 1) {
 		        	Tile ribWallAbove = world.get(new TileLoc(startX - ribLength, y));
@@ -1580,8 +1599,29 @@ public class Game {
 		        } 
 		    }
 	    }
-	    
-	    
+	}
+	
+	private void spawnAbandonedMineOnTile(Tile tile, int size) {
+	    Faction factionId = world.getFaction(World.NO_FACTION_ID);
+	    BuildingType wallType = Game.buildingTypeMap.get("WALL_STONE");
+	    BuildingType woodWallType = Game.buildingTypeMap.get("GATE_WOOD");
+	    BuildingType chest = Game.buildingTypeMap.get("TREASURE");
+	    Tile lowest = null;
+	    int lowestHeight = 1000;
+	    for(Tile t : Utils.getTilesInRadius(tile, world, size)) {
+	    	if(t.getHeight() < lowestHeight) {
+	    		lowest = t;
+	    		lowestHeight = (int) t.getHeight();
+	    	}
+	    }
+	    if(lowest != null) {
+	    	for(Tile t : Utils.getTilesInRadius(tile, world, size)) {
+		    	t.setHeight((float)(lowestHeight+Math.random()*5));
+		    }
+	    }else {
+	    	return;
+	    }
+	    spawnRoundRoomOnTile(tile, size+1, wallType);
 	}
 	
 	private void spawnCyclopsFortOnTile(Tile tile, int size) {
