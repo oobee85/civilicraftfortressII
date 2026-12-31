@@ -3,14 +3,11 @@ package game;
 import java.awt.*;
 import java.io.*;
 import java.util.*;
-import java.util.List;
 import java.util.Map.*;
 import java.util.concurrent.*;
 
-import game.components.*;
 import sounds.SoundEffect;
 import sounds.SoundManager;
-import ui.view.CraftingFocusView;
 import utils.*;
 import world.*;
 
@@ -58,10 +55,11 @@ public class Faction implements Externalizable {
 	
 	private final int craftItemFocusList[] = new int[ItemType.values().length]; 
 	
-	private int tickOfLastDamageTaken = 0;
-	private CombatStats upgradedCombatStats = new CombatStats(0, 0, 0, 0);
-	private AttackStyle upgradedAttackStyle = new AttackStyle(0, 0, 0, false, 0, null);
-	private int upgradedProjectileDamage = 0;
+//	private CombatStats upgradedCombatStats = new CombatStats(0, 0, 0, 0);
+//	private AttackStyle upgradedAttackStyle = new AttackStyle(0, 0, 0, false, 0, null);
+//	private int upgradedProjectileDamage = 0;
+	
+	private Upgrades upgrades = new Upgrades();
 	
 
 	@Override
@@ -76,8 +74,7 @@ public class Faction implements Externalizable {
 		researchTarget = (Research)in.readObject();
 		latestCompletedResearch = (Research)in.readObject();
 		inventory = (Inventory)in.readObject();
-		upgradedCombatStats = (CombatStats)in.readObject();
-		upgradedAttackStyle = (AttackStyle)in.readObject();
+		upgrades = (Upgrades)in.readObject();
 	}
 	@Override
 	public void writeExternal(ObjectOutput out) throws IOException {
@@ -91,8 +88,7 @@ public class Faction implements Externalizable {
 		out.writeObject(researchTarget);
 		out.writeObject(latestCompletedResearch);
 		out.writeObject(inventory);
-		out.writeObject(upgradedCombatStats);
-		out.writeObject(upgradedAttackStyle);
+		out.writeObject(upgrades);
 	}
 	
 	public Faction() { }
@@ -121,9 +117,9 @@ public class Faction implements Externalizable {
 		}
 	}
 	
-	public boolean inRangeColony(Unit unit, Tile targetTile) {
+	public boolean inRangeStorehouse(Unit unit, Tile targetTile) {
 		for(Building building: buildings) {
-			if(building.getType().isColony() || building.getType().isCastle()) {
+			if(building.getType().isStorehouse() || building.getType().isCastle()) {
 				int radius = building.getType().getVisionRadius();
 				if(targetTile.getLocation().distanceTo(building.getTile().getLocation()) <= radius) {
 					return true;
@@ -214,48 +210,34 @@ public class Faction implements Externalizable {
 	
 	public void updateUpgradedCombatStats(ItemType itemType) {
 		if(itemType == ItemType.SHIELDS) {
-			this.upgradedCombatStats.addHealth(50);
+			upgrades.maxHealth += 1;
 		}
 		if(itemType == ItemType.MEDICINE) {
-			this.upgradedCombatStats.addTicksToHeal(-10);
-			
+			upgrades.healingSpeed += 1;
 		}
 		if(itemType == ItemType.BETTER_FORMATIONS) {
-			this.upgradedCombatStats.addMoveSpeed(-5);
-			
+			upgrades.movementSpeed += 1;
 		}
 		if(itemType == ItemType.FASTER_TRAINING) {
-			this.upgradedCombatStats.addTicksToBuild(-50);
-			
+			upgrades.trainingSpeed += 1;
 		}
-		for(Unit unit: this.getUnits()) {
-			unit.getType().getCombatStats().mergeCombatStats(this.upgradedCombatStats);
-		}
+	}
+	public Upgrades getUpgrades() {
+		return upgrades;
 	}
 	public void updateUpgradedAttackStyle(ItemType itemType) {
 		if(itemType == ItemType.BETTER_WEAPONS) {
-			this.upgradedAttackStyle.addDamage(10);
+			upgrades.meleeAttackDamage += 1;
 		}
 		if(itemType == ItemType.IMPROVED_SPARRING) {
-			this.upgradedAttackStyle.addCooldown(-5);
-			
+			upgrades.attackSpeed += 1;
 		}
 		if(itemType == ItemType.UNDYING_ARMY) {
-			this.upgradedAttackStyle.setLifesteal(true);;
+			upgrades.lifesteal += 1;
 		}
 		if(itemType == ItemType.BROADHEADS) {
-			this.upgradedProjectileDamage += 15;
+			upgrades.projectileDamage += 1;
 		}
-		
-	}
-	public CombatStats getUpgradedCombatStats() {
-		return upgradedCombatStats;
-	}
-	public AttackStyle getUpgradedAttackStyle() {
-		return upgradedAttackStyle;
-	}
-	public int getUpgradedProjectileDamage() {
-		return upgradedProjectileDamage;
 	}
 	
 	public void recomputeInfluence() {

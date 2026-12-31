@@ -32,13 +32,12 @@ public class UnitTypeInfoPanel extends InfoPanel {
 		CombatStats stats = unitType.getCombatStats();
 		int moveSpeed = stats.getMoveSpeed();
 		int health = stats.getHealth();
-		AttackStyle styleUpgrades = null;
+		Upgrades upgrades = null;
 		
 		if(faction != null) {
-			CombatStats upgrades = faction.getUpgradedCombatStats();
-			styleUpgrades = faction.getUpgradedAttackStyle();
-			moveSpeed += upgrades.getMoveSpeed();
-			health += upgrades.getHealth();
+			upgrades = faction.getUpgrades();
+			moveSpeed += upgrades.movementSpeed * Upgrades.MOVEMENT_SPEED_SCALE;
+			health += upgrades.maxHealth * Upgrades.MAX_HEALTH_SCALE;
 		}
 		
 		
@@ -63,11 +62,15 @@ public class UnitTypeInfoPanel extends InfoPanel {
 			int range = style.getRange();
 			int minRange = style.getMinRange();
 			
-			if(styleUpgrades != null) {
-				damage +=  styleUpgrades.getDamage();
-				cooldown +=  styleUpgrades.getCooldown();
-				range += styleUpgrades.getRange();
-				minRange += styleUpgrades.getMinRange();
+			if(upgrades != null) {
+				if (range > 1) {
+					damage += upgrades.projectileDamage * Upgrades.PROJECTILE_DAMAGE_SCALE;
+				}
+				else {
+					damage += upgrades.meleeAttackDamage * Upgrades.MELEE_ATTACK_DAMAGE_SCALE;
+				}
+				cooldown += upgrades.attackSpeed * Upgrades.ATTACK_SPEED_SCALE;
+				cooldown = cooldown < 0 ? 0 : cooldown;
 			}
 			
 			y += iconSize + gap;

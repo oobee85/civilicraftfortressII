@@ -5,6 +5,7 @@ import static game.ItemType.*;
 import java.awt.*;
 import java.awt.event.*;
 
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import game.*;
@@ -18,8 +19,11 @@ public class ResourceView extends JPanel {
 	private static final Dimension RESOURCE_BUTTON_SIZE = new Dimension(70, 21);
 
 	private Faction faction;
-	private KButton[] resourceIndicators = new KButton[ItemType.values().length];
+	private KLabel[] resourceIndicators = new KLabel[ItemType.values().length];
 	private boolean[] resourceIndicatorsDiscovered = new boolean[ItemType.values().length];
+	
+	private KLabel[] upgradeIndicators = new KLabel[1];
+	private boolean[] upgradesDiscovered = new boolean[upgradeIndicators.length];
 	
 	private GUIController guiController;
 	public ResourceView(GUIController guiController) {
@@ -32,25 +36,12 @@ public class ResourceView extends JPanel {
 	public void setupButtons() {
 		for (int i = 0; i < ItemType.values().length; i++) {
 			ItemType type = ItemType.values()[i];
-			KButton button = KUIConstants.setupButton("",
+			KLabel label = KUIConstants.setupLabel("",
 					Utils.resizeImageIcon(type.getMipMap().getImageIcon(0), RESOURCE_ICON_SIZE, RESOURCE_ICON_SIZE),
 					RESOURCE_BUTTON_SIZE);
-			button.setEnabled(false);
-			button.setVisible(false);
-			button.setFont(KUIConstants.buttonFontMini);
-			if(type.getCost() != null) {
-				button.addActionListener(e -> {
-					int amount = 1;
-					if((e.getModifiers() & ActionEvent.SHIFT_MASK) == ActionEvent.SHIFT_MASK) {
-						amount = 10;
-					}
-					guiController.tryToCraftItem(type, amount);
-				});
-			}
-			button.addRightClickActionListener(e -> {
-				guiController.switchInfoPanel(new ItemTypeInfoPanel(type, faction));
-			});
-			button.addMouseListener(new MouseAdapter() {
+			label.setVisible(false);
+			label.setFont(KUIConstants.buttonFontMini);
+			label.addMouseListener(new MouseAdapter() {
 				@Override
 				public void mouseEntered(MouseEvent e) {
 					guiController.pushInfoPanel(new ItemTypeInfoPanel(type, faction));
@@ -60,20 +51,44 @@ public class ResourceView extends JPanel {
 					guiController.popInfoPanel();
 				}
 			});
-			resourceIndicators[i] = button;
+			resourceIndicators[i] = label;
 		}
+		
+//		for (int i = 0; i < upgradeIndicators.length; i++) {
+//			ItemType type = ItemType.BETTER_WEAPONS;
+//			KLabel label = KUIConstants.setupLabel("",
+//					Utils.resizeImageIcon(type.getMipMap().getImageIcon(0), RESOURCE_ICON_SIZE, RESOURCE_ICON_SIZE),
+//					RESOURCE_BUTTON_SIZE);
+//			label.setVisible(true);
+//			label.setFont(KUIConstants.buttonFontMini);
+//			label.addMouseListener(new MouseAdapter() {
+//				@Override
+//				public void mouseEntered(MouseEvent e) {
+//					guiController.pushInfoPanel(new ItemTypeInfoPanel(type, faction));
+//				}
+//				@Override
+//				public void mouseExited(MouseEvent e) {
+//					guiController.popInfoPanel();
+//				}
+//			});
+//			upgradeIndicators[i] = label;
+//		}
 		
 		// inventory rows
 		ItemType[][] rows = new ItemType[][] {
 			new ItemType[] {
-					FOOD, WOOD, STONE, COPPER_ORE, SILVER_ORE, IRON_ORE,
-					MITHRIL_ORE, GOLD_ORE, ADAMANTITE_ORE, RUNITE_ORE, TITANIUM_ORE, SWORD, SHIELD, BREAD
+					FOOD, WOOD, CLAY, COPPER_ORE, SILVER_ORE, IRON_ORE,
+					MITHRIL_ORE, GOLD_ORE, ADAMANTITE_ORE, RUNITE_ORE, TITANIUM_ORE
 			},
 			new ItemType[] {
-					HORSE, MAGIC, CLAY, COAL, BRONZE_BAR, IRON_BAR, MITHRIL_BAR,
-					GOLD_BAR, ADAMANTITE_BAR, RUNITE_BAR, TITANIUM_BAR, BOW, BRICK
+					MAGIC, STONE, BRICK, COAL, BRONZE_BAR, IRON_BAR, MITHRIL_BAR,
+					GOLD_BAR, ADAMANTITE_BAR, RUNITE_BAR, TITANIUM_BAR, HORSE
 			},
 		};
+		int maxCol = 0;
+		for(int row = 0; row < rows.length; row++) {
+			maxCol = Math.max(maxCol, rows[row].length);
+		}
 		for(int row = 0; row < rows.length; row++) {
 			for(int column = 0; column < rows[row].length; column++) {
 				GridBagConstraints c = new GridBagConstraints();
@@ -81,6 +96,27 @@ public class ResourceView extends JPanel {
 				this.add(resourceIndicators[rows[row][column].ordinal()], c);
 			}
 		}
+		
+//		// upgrade rows
+//		ItemType[][] upgradeRows = new ItemType[][] {
+//			new ItemType[] {
+//					BETTER_WEAPONS, IMPROVED_SPARRING, SHIELDS, MEDICINE,
+//			},
+//			new ItemType[] {
+//					BETTER_FORMATIONS, FASTER_TRAINING, UNDYING_ARMY, BROADHEADS,
+//			},
+//		};
+//		GridBagConstraints c = new GridBagConstraints();
+//		c.gridx = maxCol + 1; c.gridy = 0;
+//		c.weightx = 1;
+//		this.add(new JLabel(), c);
+//		for(int row = 0; row < upgradeRows.length; row++) {
+//			for(int column = 0; column < upgradeRows[row].length; column++) {
+//				c = new GridBagConstraints();
+//				c.gridx = column + maxCol + 2; c.gridy = row;
+//				this.add(upgradeIndicators[0], c);
+//			}
+//		}
 	}
 	
 	public void updateItems() {

@@ -971,11 +971,11 @@ public class Game {
 			UnitType unitType = null;
 			if(variant == 1) {
 				unitType = Game.unitTypeMap.get("WEREWOLF");
-				b.getInventory().addItem(ItemType.SWORD, itemAmount);
+				b.getInventory().addItem(ItemType.BRONZE_BAR, itemAmount*10);
 				b.getInventory().addItem(ItemType.FOOD, itemAmount);
 			}else if(variant == 2) {
 				unitType = Game.unitTypeMap.get("ICE_GIANT");
-				b.getInventory().addItem(ItemType.SHIELD, itemAmount);
+				b.getInventory().addItem(ItemType.WOOD, itemAmount*20);
 				b.getInventory().addItem(ItemType.FOOD, itemAmount);
 			}else {
 				unitType = Game.unitTypeMap.get("LAVAGOLEM");
@@ -1848,12 +1848,12 @@ public class Game {
 		final ItemType[] forgeItems = new ItemType[] { ItemType.BRONZE_BAR, ItemType.IRON_BAR, ItemType.GOLD_BAR,
 				ItemType.MITHRIL_BAR, ItemType.ADAMANTITE_BAR, ItemType.RUNITE_BAR, ItemType.TITANIUM_BAR
 				};
-		final ItemType[] lumberItems = new ItemType[] { ItemType.SWORD, ItemType.BOW, ItemType.SHIELD,
-				};
+//		final ItemType[] lumberItems = new ItemType[] { ItemType.SWORD, ItemType.BOW, ItemType.SHIELD,
+//				};
 		final ItemType[] stoneItems = new ItemType[] { ItemType.BRICK,
 				};
-		final ItemType[] foodItems = new ItemType[] { ItemType.BREAD,
-		};
+//		final ItemType[] foodItems = new ItemType[] { ItemType.BREAD,
+//		};
 		
 		List<ItemType> canCraft = new ArrayList<>();
 		Faction faction = building.getFaction();
@@ -1869,17 +1869,17 @@ public class Game {
 				}
 			}
 		}
-		if(building.getType() == buildingTypeMap.get("SAWMILL")) {
-			// go through craftable bars and add affordable ones to a new list
-			for (ItemType item : lumberItems) {
-				if (!faction.wantsMore(item)) {
-					continue;
-				}
-				if (faction.canAfford(item.getCost()) == true) {
-					canCraft.add(item);
-				}
-			}
-		}
+//		if(building.getType() == buildingTypeMap.get("SAWMILL")) {
+//			// go through craftable bars and add affordable ones to a new list
+//			for (ItemType item : lumberItems) {
+//				if (!faction.wantsMore(item)) {
+//					continue;
+//				}
+//				if (faction.canAfford(item.getCost()) == true) {
+//					canCraft.add(item);
+//				}
+//			}
+//		}
 		if(building.getType() == buildingTypeMap.get("QUARRY")) {
 			// go through craftable bars and add affordable ones to a new list
 			for (ItemType item : stoneItems) {
@@ -1891,45 +1891,36 @@ public class Game {
 				}
 			}
 		}
-		if(building.getType() == buildingTypeMap.get("GRANARY")) {
-			// go through craftable bars and add affordable ones to a new list
-			for (ItemType item : foodItems) {
-				if (!faction.wantsMore(item)) {
-					continue;
-				}
-				if (faction.canAfford(item.getCost()) == true) {
-					canCraft.add(item);
-				}
-			}
-		}
+//		if(building.getType() == buildingTypeMap.get("GRANARY")) {
+//			// go through craftable bars and add affordable ones to a new list
+//			for (ItemType item : foodItems) {
+//				if (!faction.wantsMore(item)) {
+//					continue;
+//				}
+//				if (faction.canAfford(item.getCost()) == true) {
+//					canCraft.add(item);
+//				}
+//			}
+//		}
 		
 		// randomly select item from crafting list to craft
 		if (!canCraft.isEmpty()) {
 			
 			ItemType crafting = canCraft.get((int) (Math.random() * canCraft.size()));
 				
-			faction.craftItem(crafting, 1);
 			if (building.readyToCraft()) {
 				guiController.tryToCraftItem(crafting, 1);
+				faction.craftItem(crafting, 1);
 				building.resetTimeToCraft();
 				
 				// decide what sound to play
-				if(building.getType() == buildingTypeMap.get("SMITHY")) {
-					SoundManager.queueSoundEffect(SoundEffect.SMITHYPRODUCE, building.getTileLocation());
-				}
-				if(building.getType() == buildingTypeMap.get("QUARRY")) {
-					SoundManager.queueSoundEffect(SoundEffect.SMITHYPRODUCE, building.getTileLocation());
-				}
-				if(building.getType() == buildingTypeMap.get("SAWMILL")) {
-					SoundManager.queueSoundEffect(SoundEffect.SMITHYPRODUCE, building.getTileLocation());
-				}
-				if(building.getType() == buildingTypeMap.get("GRANARY")) {
+				if(building.getType() == buildingTypeMap.get("SMITHY")
+						|| building.getType() == buildingTypeMap.get("QUARRY")
+						|| building.getType() == buildingTypeMap.get("GRANARY")) {
 					SoundManager.queueSoundEffect(SoundEffect.SMITHYPRODUCE, building.getTileLocation());
 				}
 			}
-			
 		}
-		
 	}
 	
 //	private void haveSmithyProduceBar(Building building) {

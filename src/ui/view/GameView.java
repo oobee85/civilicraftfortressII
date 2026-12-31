@@ -600,7 +600,7 @@ public class GameView {
 						commandInterface.planAction(unit, PlannedAction.harvest(targetTile.getPlant()), !shiftDown);
 					}
 					else if(targetTile.getResource() != null
-							&& unit.getFaction().inRangeColony(unit, targetTile)) {
+							&& unit.getFaction().inRangeStorehouse(unit, targetTile)) {
 						commandInterface.planAction(unit, PlannedAction.harvestTile(targetTile), !shiftDown);
 					}
 					else {
