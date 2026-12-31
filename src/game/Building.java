@@ -18,7 +18,7 @@ public class Building extends Thing implements Serializable {
 	private BuildingType buildingType;
 	private double remainingEffort;
 	private double totalEffort;
-	private LinkedList<Unit> producingUnitList = new LinkedList<Unit>(); // TODO need to review if this works over network
+	private LinkedList<UnitType> producingUnitList = new LinkedList<UnitType>(); // TODO need to review if this works over network
 	private LinkedList<Item> producingItemList = new LinkedList<Item>();
 	private double culture;
 	private transient Tile spawnLocation;
@@ -30,7 +30,7 @@ public class Building extends Thing implements Serializable {
 	private boolean isImmuneToLiquidDamage = false;
 	
 	private int remainingEffortToProduceUnit;
-	private transient Unit currentProducingUnit;
+	private transient UnitType currentProducingUnit;
 	
 	private boolean isMoria = false;
 	private int amountHarvested = 0;
@@ -121,14 +121,16 @@ public class Building extends Thing implements Serializable {
 		// building produces units
 		if(currentProducingUnit == null && !producingUnitList.isEmpty()) {
 			currentProducingUnit = producingUnitList.peek();
-			remainingEffortToProduceUnit = currentProducingUnit.getCombatStats().getTicksToBuild();
+			remainingEffortToProduceUnit =
+					currentProducingUnit.getCombatStats().getTicksToBuild()
+					+ getFaction().getUpgradedCombatStats().getTicksToBuild();
 		}
 		if (currentProducingUnit != null) {
 			remainingEffortToProduceUnit -= 1;
 			if(remainingEffortToProduceUnit <= 0) {
+				UnitType type = getProducingUnit().remove();
 				if (!simulated) {
-					
-					Unit unit = getProducingUnit().remove();
+					Unit unit = new Unit(type, getTile(), getFaction());
 					PlannedAction whatToDo = null;
 					
 					if(unit.isBuilder()) {
@@ -137,14 +139,7 @@ public class Building extends Thing implements Serializable {
 						
 						if(plant != null && plant.getItem() != null) {// PLANT CASE
 							whatToDo = PlannedAction.harvest(plant);
-//						}// BUILDING CASE
-//						else if(building != null && building.getFactionID() == unit.getFactionID() && building.getType().isHarvestable()) {
-//							// if building is harvestable
-//							whatToDo = PlannedAction.harvest(building);
-//						}else if(building != null && building.getFactionID() == unit.getFactionID()) {
-//							// if building is not harvestable
 						}
-						
 					}
 					if(whatToDo == null) {
 						whatToDo = PlannedAction.moveTo(getSpawnLocation());
@@ -154,7 +149,6 @@ public class Building extends Thing implements Serializable {
 					world.addUnit(unit);
 					
 					SoundManager.queueSoundEffect(SoundEffect.UNITCREATION, this.getTile().getLocation());
-					
 				}
 				currentProducingUnit = null;
 			}
@@ -251,7 +245,7 @@ public class Building extends Thing implements Serializable {
 			spawnLocation = tile;
 		}
 	}
-	public void setProducingUnit(Unit producingUnit) {
+	public void setProducingUnit(UnitType producingUnit) {
 		this.producingUnitList.add(producingUnit);
 	}
 	public int getRemainingEffortToProduceUnit() {
@@ -267,7 +261,7 @@ public class Building extends Thing implements Serializable {
 		}
 	}
 	
-	public LinkedList<Unit> getProducingUnit() {
+	public LinkedList<UnitType> getProducingUnit() {
 		return producingUnitList;
 	}
 //	public void addProducingItem(Item producingItem) {

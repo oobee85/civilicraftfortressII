@@ -30,7 +30,7 @@ public class BuildingInfoPanel extends InfoPanel {
 		
 		
 		if(showing.getProducingUnit().peek() != null) {
-			Unit inProgress = showing.getProducingUnit().peek();
+			UnitType inProgress = showing.getProducingUnit().peek();
 			y += lineHeight/2;
 			int x = getImageSize();
 			int progressBarHeight = 30;
@@ -39,10 +39,10 @@ public class BuildingInfoPanel extends InfoPanel {
 			g.drawImage(inProgress.getMipMap().getImage(imageSize), x + buffer, y + buffer, imageSize, imageSize, null);
 			
 			
-			int totalEffort = inProgress.getType().getCombatStats().getTicksToBuild();
+			int totalEffort = inProgress.getCombatStats().getTicksToBuild();
 			int expendedEffort = totalEffort - showing.getRemainingEffortToProduceUnit();
 			double completedRatio = 1.0 * expendedEffort / totalEffort;
-			String progressString = String.format("%s %d/%d", inProgress.getUnitType(), expendedEffort, totalEffort);
+			String progressString = String.format("%s %d/%d", inProgress, expendedEffort, totalEffort);
 			KUIConstants.drawProgressBar(g, Color.blue, Color.gray, Color.white, completedRatio, progressString, x + progressBarHeight, y, getWidth() - x - progressBarHeight - 10, progressBarHeight);
 			
 			y += progressBarHeight;
@@ -50,7 +50,7 @@ public class BuildingInfoPanel extends InfoPanel {
 			boolean first = true;
 			if(showing.getProducingUnit().size() > 1) {
 				y += lineHeight/4;
-				for(Unit unit : showing.getProducingUnit()) {
+				for(UnitType unit : showing.getProducingUnit()) {
 					if(first) {
 						first = false;
 						continue;

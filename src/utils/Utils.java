@@ -873,14 +873,8 @@ public final class Utils {
 					return;
 				}
 				if(building.getFaction().canAfford(unitType.getCost())) {
-					Unit unit = new Unit(unitType, building.getTile(), building.getFaction());
-					if (building.getTile().isBlocked(unit)) {
-						return;
-					}
-//					unit.getCombatStats().mergeCombatStats(building.getFaction().getUpgradedCombatStats());
-					unit.getCombatStats().addTicksToBuild(building.getFaction().getUpgradedCombatStats().getTicksToBuild());
 					building.getFaction().payCost(unitType.getCost());
-					building.setProducingUnit(unit);
+					building.setProducingUnit(unitType);
 				}
 			}
 			@Override
