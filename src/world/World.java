@@ -662,95 +662,6 @@ public class World {
 //	}
 	
 	
-	// UNUSED
-	public void updateDesertChange(Tile tile, boolean start) {
-		int failTiles = 0;
-		int numDesertNeighbors = 0;
-		int numGrassNeighbor = 0;
-		boolean grassNeighbor = false;
-		
-		//if it doesnt roll chance to change terrain, return
-		if(Math.random() >= Constants.CHANCE_TO_SWITCH_TERRAIN && start == false) {
-			return;
-		}
-		
-		for(Tile t : tile.getNeighbors()) {
-			//counts the tiles are too humid to be desert
-			if(t.getAir().getHumidity() > Constants.DESERT_HUMIDITY) {
-				failTiles ++;
-			}
-			//counts up how many neighbors are desert
-			if(t.getTerrain() == Terrain.SAND) {
-				numDesertNeighbors ++;
-			}
-			if(t.getTerrain() == Terrain.GRASS) {
-				numGrassNeighbor ++;
-			}
-		}
-//		
-//		
-
-		// changes terrain if it isnt in the humidity range of the terrain type
-		Terrain terrain = tile.getTerrain();
-		//if the humidity is less than the minimum terrain humidity
-		if (tile.getAir().getHumidity() < terrain.getMinMax().x) {
-			if (terrain == Terrain.GRASS) {
-				tile.setTerrain(Terrain.DIRT);
-				tile.setTickLastTerrainChange(World.ticks);
-			}
-			
-			//start variable indicates if the function was called when map was made
-			//when start == true, we allow desert to be generated anywhere possible
-			if (start == true) {
-				
-				//if there is only 1 ineligible desert tile, the dirt turns to sand
-				if (terrain == Terrain.DIRT && failTiles < 2) {
-					tile.setTerrain(Terrain.SAND);
-					tile.setTickLastTerrainChange(World.ticks);
-				}
-			//when start == false, we only allow desert to spread if nearby other desert tiles
-			}else if (start == false) {
-				if (terrain == Terrain.DIRT && failTiles < 2 && numDesertNeighbors >= 2 && numGrassNeighbor == 0) {
-					tile.setTerrain(Terrain.SAND);
-					tile.setTickLastTerrainChange(World.ticks);
-				}
-			}
-		}
-		if(tile.liquidType == LiquidType.LAVA && tile.liquidAmount >= 0.05) {
-			return;
-		}
-		//if the humidity is more than the max terrain humidity
-		if (tile.getAir().getHumidity() > terrain.getMinMax().y ) {
-			if (terrain == Terrain.DIRT && tile.canGrow() && numGrassNeighbor >= 3) {
-				tile.setTerrain(Terrain.GRASS);
-				tile.setTickLastTerrainChange(World.ticks);
-				
-			//if there are too many failed tiles to support desert
-			} else if(terrain == Terrain.SAND && failTiles >= 2) {
-				tile.setTerrain(Terrain.DIRT);
-				tile.setTickLastTerrainChange(World.ticks);
-			}
-		}
-		
-		//if there arent enough desert neighbors
-		if(terrain == Terrain.SAND && numDesertNeighbors < 2) {
-			tile.setTerrain(Terrain.DIRT);
-			tile.setTickLastTerrainChange(World.ticks);
-		}
-		
-		//if there is a neighbor that is grass
-		if(terrain == Terrain.SAND && grassNeighbor == true) {
-			tile.setTerrain(Terrain.DIRT);
-			tile.setTickLastTerrainChange(World.ticks);
-		}
-		
-		
-	}
-	
-	
-	
-
-	
 	
 	public void setTileMass() {
 		for(Tile tile : getTiles()) {
@@ -1509,7 +1420,7 @@ public class World {
 		}
 		System.out.println("desert tile :" + desertt);
 		
-		int numDesertTiles = tiles.size() * 5/80;
+		int numDesertTiles = tiles.size() * 10/80;
 		Generation.makeBiome(desertt, Terrain.SAND, numDesertTiles, 110, new Terrain[]{Terrain.GRASS, Terrain.DIRT}, worldRNG);
 		
 		Tile lowestTile = null;

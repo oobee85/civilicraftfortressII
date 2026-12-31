@@ -613,7 +613,7 @@ public class Tile implements Externalizable {
 			}
 			
 			// if its a gate
-			if (bt.isGate() && u.getFaction() == building.getFaction()) {
+			if (bt.isGate() && u.getFaction() == building.getFaction() && !building.getFaction().isNeutral()) {
 				return false;
 			}
 			return true;

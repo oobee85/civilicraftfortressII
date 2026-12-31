@@ -252,7 +252,7 @@ public class Animal extends Unit {
     
     private void wander(World world){
     	
-        if(wanderTarget == null || wanderTarget == getTile() || wanderTarget.isBlocked(this)){ 
+        if(wanderTarget == null || wanderTarget == getTile() || wanderTarget.isBlocked(this) || wanderTarget.computeTileDanger().length > 1){ 
         	
         	List<Tile> temp = Utils.getTilesInRadius(getTile(), world, VISION_RANGE);
         	wanderTarget = (Tile) temp.get((int) (temp.size()*Math.random()));
