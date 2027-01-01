@@ -290,6 +290,10 @@ public class Loader {
 			
 			String name = unitTypeObject.getString("name");
 			String image = unitTypeObject.getString("image");
+			String factionColorMask = null;
+			if(unitTypeObject.has("factionColorMask")) {
+				factionColorMask = unitTypeObject.getString("factionColorMask");
+			}
 			
 			JSONObject statsObject = unitTypeObject.getJSONObject("stats");
 			int healspeed = statsObject.getInt("healspeed");
@@ -350,7 +354,7 @@ public class Loader {
 				inventoryStackSize = maxStack;
 			}
 			Set<GameComponent> components = loadComponents(unitTypeObject);
-			UnitType unitType = new UnitType(name, image, combatStats, attributes,
+			UnitType unitType = new UnitType(name, image, factionColorMask, combatStats, attributes,
 					researchReq, cost, items, targeting, attackStyles, inventoryStackSize);
 			unitType.getComponents().addAll(components);
 			unitTypeMap.put(name, unitType);

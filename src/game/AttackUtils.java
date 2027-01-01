@@ -19,8 +19,7 @@ public class AttackUtils {
 			SoundManager.queueSoundEffect(SoundEffect.PROJECTILE_LAUNCH_FIRE, unit.getTile().getLocation());
 			return;
 		}
-		int projectileDamage = style.getDamage()
-				+ unit.getFaction().getUpgrades().projectileDamage * Upgrades.PROJECTILE_DAMAGE_SCALE;
+		int projectileDamage = unit.getFaction().getUpgrades().applyProjectileDamageUpgrade(style.getDamage());
 		Projectile p = new Projectile(style.getProjectile(), unit.getTile(), target.getTile(), unit, projectileDamage);
 		unit.getTile().addProjectile(p);
 		world.getData().addProjectile(p);

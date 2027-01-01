@@ -41,7 +41,7 @@ public class Unit extends Thing implements Serializable {
 	private transient int starving;
 	
 	public Unit(UnitType unitType, Tile tile, Faction faction) {
-		super(unitType.getCombatStats().getHealth() + faction.getUpgrades().maxHealth * Upgrades.MAX_HEALTH_SCALE,
+		super(faction.getUpgrades().applyMaxHealthUpgrade(unitType.getCombatStats().getHealth()),
 				unitType.getMipMap(), faction, tile, unitType.getInventoryStackSize());
 		this.unitType = unitType;
 		this.combatStats = unitType.getCombatStats();
@@ -122,41 +122,44 @@ public class Unit extends Thing implements Serializable {
 	}
 
 	public double movePenaltyTo(Tile from, Tile to) {
-		double unitPenalty = combatStats.getMoveSpeed()
-				+ getFaction().getUpgrades().movementSpeed * Upgrades.MOVEMENT_SPEED_SCALE;
-		if (getUnitType().isFlying()) {
-			return unitPenalty < 1 ? 1 : unitPenalty;
-		}
-		double terrainPenalty = to.getTerrain().moveSpeed();
-		if(to.getPlant() != null && to.getPlant().getType() == Game.plantTypeMap.get("TREE")) {
-			if(this.getType().isWheeled()) {
+		double unitPenalty = combatStats.getMoveSpeed();
+		double terrainPenalty = 0;
+		double liquidPenalty = 0;
+		double elevationPenalty = 0;
+
+		if (!getUnitType().isFlying()) {
+			terrainPenalty = to.getTerrain().moveSpeed();
+			if(to.getPlant() != null && to.getPlant().getType() == Game.plantTypeMap.get("TREE")) {
+				if(this.getType().isWheeled()) {
+					terrainPenalty += 15;
+				}
 				terrainPenalty += 15;
 			}
-			terrainPenalty += 15;
-		}
-		double liquidPenalty = to.liquidAmount;
-		
-		double elevationPenalty = Math.abs(to.getHeight() - from.getHeight());
-		elevationPenalty = elevationPenalty * elevationPenalty / 100;
-		if(this.getType().isWheeled()) {
-			terrainPenalty += elevationPenalty/5; // height dif of 100 is 20 delay
-		}
-		if (from.getRoad() != null && from.getRoad().isBuilt()) {
-			terrainPenalty = terrainPenalty / from.getRoad().getType().getSpeed();
-			unitPenalty = unitPenalty / from.getRoad().getType().getSpeed();
-			
-			
-			if (to.getRoad() != null && to.getRoad().isBuilt()) {
-				elevationPenalty /= (from.getRoad().getType().getSpeed() / 2); 
-				if(to.getRoad().getType().isBridge() || from.getRoad().getType().isBridge()) {
-					elevationPenalty = 0;
-					liquidPenalty = 0;
-				}
+
+			liquidPenalty = to.liquidAmount;
+
+			elevationPenalty = Math.abs(to.getHeight() - from.getHeight());
+			elevationPenalty = elevationPenalty * elevationPenalty / 100;
+			if(this.getType().isWheeled()) {
+				terrainPenalty += elevationPenalty/5; // height dif of 100 is 20 delay
 			}
-			
+			if (from.getRoad() != null && from.getRoad().isBuilt()) {
+				terrainPenalty = terrainPenalty / from.getRoad().getType().getSpeed();
+				unitPenalty = unitPenalty / from.getRoad().getType().getSpeed();
+				
+				if (to.getRoad() != null && to.getRoad().isBuilt()) {
+					elevationPenalty /= (from.getRoad().getType().getSpeed() / 2); 
+					if(to.getRoad().getType().isBridge() || from.getRoad().getType().isBridge()) {
+						elevationPenalty = 0;
+						liquidPenalty = 0;
+					}
+				}
+				
+			}
 		}
-		double combinedPenalty = terrainPenalty + unitPenalty + elevationPenalty + liquidPenalty;
-		return combinedPenalty < 1 ? 1 : combinedPenalty;
+
+		return getFaction().getUpgrades().applyMovementSpeedUpgrade(
+				terrainPenalty + unitPenalty + elevationPenalty + liquidPenalty);
 	}
 
 	public boolean moveTo(Tile t) {
@@ -344,38 +347,41 @@ public class Unit extends Thing implements Serializable {
 		if(style == null) {
 			return false;
 		}
-		int attackCooldown = style.getCooldown()
-				+ this.getFaction().getUpgrades().attackSpeed * Upgrades.ATTACK_SPEED_SCALE;
-		boolean unitHasLifesteal = style.isLifesteal()
-				|| this.getFaction().getUpgrades().lifesteal > 0;
 		// actually do the attack
 		if(style.getProjectile() == null) {
 			double initialHP = target.getHealth();
 			int damage = style.getDamage();
 			if (!this.getType().isBuilder()) {
-				damage += getFaction().getUpgrades().meleeAttackDamage * Upgrades.MELEE_ATTACK_DAMAGE_SCALE;
+				damage = getFaction().getUpgrades().applyMeleeAttackDamageUpgrade(damage);
 			}
-			//does cleave damage
-			if(this.getType().hasCleave()) {
-				target.takeDamage(damage, DamageType.PHYSICAL);
-				SoundManager.queueSoundEffect(SoundEffect.ATTACK_MELEE_HEAVY, this.getTile().getLocation());
+
+			target.takeDamage(damage, DamageType.PHYSICAL);
+
+			boolean cleaved = false;
+			if(getType().hasCleave()) {
 				// also hits all other units on the tile
 				for(Unit unit : target.getTile().getUnits()) {
 					if (unit == target) {
 						continue;
 					}
 					unit.takeDamage(damage, DamageType.PHYSICAL);
+					cleaved = true;
 				}
-			} 
-			else {
-				target.takeDamage(damage, DamageType.PHYSICAL);
-				SoundManager.queueSoundEffect(SoundEffect.ATTACK_MELEE_GENERIC, this.getTile().getLocation());
 			}
+			
+			SoundManager.queueSoundEffect(
+					cleaved ? SoundEffect.ATTACK_MELEE_HEAVY : SoundEffect.ATTACK_MELEE_GENERIC,
+					target.getTile().getLocation());
 			
 			
 			double damageDealt = initialHP - (target.getHealth() < 0 ? 0 : target.getHealth());
-			if (unitHasLifesteal && !(target instanceof Building)) {
-				this.heal(damageDealt, true);
+			if (!(target instanceof Building)) {
+				double lifestealedHealth = getFaction().getUpgrades().applyLifestealUpgrade(
+						style.isLifesteal(),
+						damageDealt);
+				if (lifestealedHealth > 0) {
+					this.heal(lifestealedHealth, true);
+				}
 			}
 			if (target instanceof Unit) {
 				((Unit) target).aggro(this);
@@ -393,6 +399,7 @@ public class Unit extends Thing implements Serializable {
 //			style.addDamage(this.getFaction().getUpgradedProjectileDamage());
 			AttackUtils.shoot(this, target, style);
 		}
+		int attackCooldown = getFaction().getUpgrades().applyAttackSpeedUpgrade(style.getCooldown());
 		resetTimeToAttack(attackCooldown);
 		return true;
 	}
@@ -968,8 +975,7 @@ public class Unit extends Thing implements Serializable {
 	}
 
 	public void resetTimeToHeal() {
-		timeToHeal = combatStats.getTicksToHeal()
-				+ getFaction().getUpgrades().healingSpeed * Upgrades.HEALING_SPEED_SCALE;
+		timeToHeal = getFaction().getUpgrades().applyHealingSpeedUpgrade(combatStats.getTicksToHeal());
 	}
 
 	public boolean isIdle() {

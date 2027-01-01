@@ -29,13 +29,18 @@ public class UnitType implements Serializable {
 	private transient final int powerLevel;
 	private transient final Set<GameComponent> components = new HashSet<>();
 
-	public UnitType(String name, String image, CombatStats cs, 
+	public UnitType(String name, String image, String maskImage, CombatStats cs, 
 	                HashSet<String> attributes, String researchNeeded, HashMap<ItemType, Integer> resourcesNeeded, 
 	                LinkedList<Item> deadItem, TargetInfo[] targeting, LinkedList<AttackStyle> attackStyles,
 	                int inventoryStackSize) {
 		id = idCounter++;
 		this.name = name;
-		this.mipmap = new MipMap(image);
+		if (maskImage == null) {
+			this.mipmap = new MipMap(image);
+		}
+		else {
+			this.mipmap = new MipMap(new String[] {image}, new String[] {maskImage});
+		}
 		this.combatStats = cs;
 		this.attributes = attributes;
 		this.cost = resourcesNeeded;
