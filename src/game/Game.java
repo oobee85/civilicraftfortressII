@@ -2318,10 +2318,12 @@ public class Game {
 							&& current.liquidAmount < current.liquidType.getMinimumDamageAmount() / 2
 							&& current.hasBuilding() == false) {
 						if(thingType == Game.plantTypeMap.get("CACTUS") && current.getTerrain() != Terrain.SAND) {
-							continue;
+//							continue;
+						}else {
+							world.makePlantVein(current, (PlantType) thingType, 2, rand);
+							thingType = null;
 						}
-						world.makePlantVein(current, (PlantType) thingType, 2, rand);
-						thingType = null;
+						
 					}
 					
 				} else if (thingType instanceof UnitType) {
