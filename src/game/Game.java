@@ -2241,6 +2241,7 @@ public class Game {
 			thingsToPlace.add(Game.plantTypeMap.get("TREE"));
 			thingsToPlace.add(Game.plantTypeMap.get("TREE"));
 			thingsToPlace.add(Game.plantTypeMap.get("TREE"));
+			thingsToPlace.add(Game.plantTypeMap.get("CACTUS"));
 			thingsToPlace.add(Game.plantTypeMap.get("STARTINGOREPLANT"));
 
 			Tile spawnTile = null;
@@ -2316,6 +2317,9 @@ public class Game {
 					if (current.getTerrain().isPlantable(current.getTerrain()) && current.getRoad() == null
 							&& current.liquidAmount < current.liquidType.getMinimumDamageAmount() / 2
 							&& current.hasBuilding() == false) {
+						if(thingType == Game.plantTypeMap.get("CACTUS") && current.getTerrain() != Terrain.SAND) {
+							continue;
+						}
 						world.makePlantVein(current, (PlantType) thingType, 2, rand);
 						thingType = null;
 					}
