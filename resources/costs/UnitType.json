@@ -45,7 +45,7 @@
 	{
 		"image":"Images/units/warrior.png",
 		"factionColorMask":"Images/units/warrior_mask.png",
-		"cost":{"WOOD":100,"FOOD":100},
+		"cost":{"WOOD":50,"FOOD":100},
 		"stats":{"movespeed":20,"buildtime":200,"health":50,"healspeed":200},
 		"name":"WARRIOR",
 		"attackstyles":[
@@ -59,7 +59,7 @@
 		"image":"Images/units/spearman.png",
 		"factionColorMask":"Images/units/spearman_mask.png",
 		"cost":{"BRONZE_BAR":4,"WOOD":100,"FOOD":100},
-		"stats":{"movespeed":20,"buildtime":200,"health":500,"healspeed":200},
+		"stats":{"movespeed":20,"buildtime":200,"health":400,"healspeed":200},
 		"name":"SPEARMAN",
 		"attackstyles":[
 			{"damage":30, "cooldown":30, "range":1}
@@ -67,6 +67,21 @@
 		"inventory":{"maxstack":100},
 		"attributes":["hostile"],
 		"research":"BRONZE_WORKING",
+		"targeting":[{"type":"game.Unit"}]
+	},
+	{
+		"image":"Images/units/swordsman.png",
+		"factionColorMask":"Images/units/swordsman_mask.png",
+		"cost":{"IRON_BAR":4,"WOOD":100,"FOOD":100},
+		"stats":{"movespeed":20,"buildtime":200,"health":500,"healspeed":200},
+		"name":"SWORDSMAN",
+		"attackstyles":[
+			{"damage":40, "cooldown":20, "range":1}
+		],
+		
+		"inventory":{"maxstack":100},
+		"attributes":["hostile"],
+		"research":"IRON_WORKING",
 		"targeting":[{"type":"game.Unit"}]
 	},
 	{
@@ -81,21 +96,6 @@
 		],
 		"inventory":{"maxstack":100},
 		"research":"MASONRY",
-		"targeting":[{"type":"game.Unit"}]
-	},
-	{
-		"image":"Images/units/swordsman.png",
-		"factionColorMask":"Images/units/swordsman_mask.png",
-		"cost":{"IRON_BAR":4,"WOOD":50,"FOOD":100},
-		"stats":{"movespeed":20,"buildtime":200,"health":500,"healspeed":200},
-		"name":"SWORDSMAN",
-		"attackstyles":[
-			{"damage":40, "cooldown":20, "range":1}
-		],
-		
-		"inventory":{"maxstack":100},
-		"attributes":["hostile"],
-		"research":"IRON_WORKING",
 		"targeting":[{"type":"game.Unit"}]
 	},
 	{
@@ -165,6 +165,36 @@
 		"targeting":[{"type":"game.Unit"}]
 	},
 	{
+		"image":"Images/units/priest.png",
+		"stats":{"movespeed":20,"buildtime":500,"health":100,"healspeed":200},
+		"cost":{"FOOD":200, "GOLD_BAR": 5},
+		"name":"PRIEST",
+		"attackstyles":[
+		],
+		"inventory":{"maxstack":5},
+		"research":"MYSTICISM",
+		"targeting":[
+			
+		],
+		"attributes":["healer"]
+	},
+	{
+		"image":"Images/units/wizard.png",
+		"stats":{"movespeed":20,"buildtime":1000,"health":200,"healspeed":200},
+		"cost":{"FOOD":200, "GOLD_BAR": 25, "MAGIC": 50},
+		"name":"WIZARD",
+		"attackstyles":[
+			{"damage":100, "cooldown":50, "range":5, "minrange":1, "projectile":"WIZARD_BALL"}
+		],
+		"inventory":{"maxstack":100},
+		"research":"WITCHCRAFT",
+		"targeting":[
+			{"type":"game.Building"},
+			{"type":"game.Unit"}
+		],
+		"attributes":["hostile"]
+	},
+	{
 		"image":"Images/units/horseman.png",
 		"cost":{"HORSE":50, "FOOD":200},
 		"stats":{"movespeed":10,"buildtime":300,"health":100,"healspeed":200},
@@ -192,20 +222,17 @@
 		"targeting":[{"type":"game.Unit"}]
 	},
 	{
-		"image":"Images/units/wizard.png",
-		"stats":{"movespeed":20,"buildtime":1000,"health":200,"healspeed":200},
-		"cost":{"FOOD":200, "GOLD_BAR": 25, "MAGIC": 50},
-		"name":"WIZARD",
+		"image":"Images/units/horsearcher.png",
+		"cost":{"ADAMANTITE_BAR":5,"HORSE":100,"FOOD":300},
+		"stats":{"movespeed":5,"buildtime":600,"health":500,"healspeed":200},
+		"name":"HORSEARCHER",
 		"attackstyles":[
-			{"damage":100, "cooldown":50, "range":5, "minrange":1, "projectile":"WIZARD_BALL"}
+			{"damage":100, "cooldown":20, "range":3, "minrange":1, "projectile":"RUNE_ARROW"}
 		],
 		"inventory":{"maxstack":100},
-		"research":"WITCHCRAFT",
-		"targeting":[
-			{"type":"game.Building"},
-			{"type":"game.Unit"}
-		],
-		"attributes":["hostile"]
+		"attributes":["hostile"],
+		"research":"DOMESTICATION",
+		"targeting":[{"type":"game.Unit"}]
 	},
 	{
 		"image":"Images/units/griffin.png",
@@ -224,33 +251,8 @@
 		"attributes":["hostile", "flying"],
 		"resistances": {"COLD": 0}
 	},
-	{
-		"image":"Images/units/priest.png",
-		"stats":{"movespeed":20,"buildtime":500,"health":100,"healspeed":200},
-		"cost":{"FOOD":200, "GOLD_BAR": 5},
-		"name":"PRIEST",
-		"attackstyles":[
-		],
-		"inventory":{"maxstack":5},
-		"research":"MYSTICISM",
-		"targeting":[
-			
-		],
-		"attributes":["healer"]
-	},
-	{
-		"image":"Images/units/horsearcher.png",
-		"cost":{"ADAMANTITE_BAR":5,"HORSE":100,"FOOD":300},
-		"stats":{"movespeed":5,"buildtime":600,"health":500,"healspeed":200},
-		"name":"HORSEARCHER",
-		"attackstyles":[
-			{"damage":100, "cooldown":20, "range":3, "minrange":1, "projectile":"RUNE_ARROW"}
-		],
-		"inventory":{"maxstack":100},
-		"attributes":["hostile"],
-		"research":"DOMESTICATION",
-		"targeting":[{"type":"game.Unit"}]
-	},
+	
+	
 	{
 		"image":"Images/units/boat.png",
 		"cost":{"RUNITE_BAR":10,"WOOD":500,"FOOD":400},
@@ -263,82 +265,54 @@
 		"resistances": {"COLD": 0, "DRY": 10000, "WATER": 0},
 		"loot":{"WOOD":250, "RUNITE_BAR":2}
 	},
+	
 	{
-		"image":"Images/units/deer.png",
-		"stats":{"movespeed":25,"buildtime":0,"health":200,"healspeed":200},
-		"name":"DEER",
+		"image":"Images/units/scorpion.png",
+		"cost":{"FOOD":200},
+		"stats":{"movespeed":20,"buildtime":300,"health":300,"healspeed":50},
+		"name":"SCORPION",
 		"attackstyles":[
-			{"damage":5, "cooldown":40, "range":1}
+			{"damage":15, "cooldown":30, "range":1}
 		],
-		"attributes":["migratory"],
-		"loot":{"FOOD":200}
+		"inventory":{"maxstack":1},
+		"attributes":["hostile", "builder"],
+		"loot":{"STONE":100, "BRONZE_BAR":1, "WOOD":100 , "FOOD":100},
+		"builds":["SCORPION_DEN"]
 	},
 	{
-		"image":"Images/units/horse.png",
-		"stats":{"movespeed":25,"buildtime":0,"health":200,"healspeed":200},
-		"name":"HORSE",
+		"image":"Images/units/wolf.png",
+		"stats":{"movespeed":30,"buildtime":300,"health":200,"healspeed":50},
+		"cost":{"FOOD":100, "WOLF": 100, "BRONZE_BAR": 1},
+		"name":"WOLF",
 		"attackstyles":[
-			{"damage":5, "cooldown":40, "range":1}
+			{"damage":40, "cooldown":20, "range":1}
 		],
-		"attributes":["migratory"],
-		"loot":{"FOOD":200}
-	},
-	{
-		"image":"Images/units/pig.png",
-		"stats":{"movespeed":30,"buildtime":0,"health":200,"healspeed":200},
-		"name":"PIG",
-		"attackstyles":[
-			{"damage":10, "cooldown":40, "range":1}
-		],
-		"attributes":["migratory"],
-		"loot":{"FOOD":400}
-	},
-	{
-		"image":"Images/units/sheep.png",
-		"stats":{"movespeed":30,"buildtime":0,"health":200,"healspeed":200},
-		"name":"SHEEP",
-		"attackstyles":[
-			{"damage":5, "cooldown":40, "range":1}
+		"research":"TRAPPING",
+		"attributes":["hostile"],
+		"targeting":[
+			{"type":"game.Unit", "faction":"PLAYER"}
 		],
 		"resistances": {"COLD": 0},
-		"loot":{"FOOD":200}
+		"loot":{"FOOD":500, "BRONZE_BAR": 5}
 	},
 	{
-		"image":"Images/units/cow.png",
-		"stats":{"movespeed":30,"buildtime":0,"health":200,"healspeed":200},
-		"name":"COW",
+		"image":"Images/units/skeleton.png",
+		"cost":{"WOOD":50},
+		"stats":{"movespeed":25,"buildtime":200,"health":200,"healspeed":50},
+		"name":"SKELETON",
 		"attackstyles":[
-			{"damage":10, "cooldown":40, "range":1}
+			{"damage":10, "cooldown":20, "range":1}
 		],
-		"attributes":["migratory"],
-		"loot":{"FOOD":500}
-	},
-	{
-		"image":"Images/units/fish2.png",
-		"stats":{"movespeed":10,"buildtime":0,"health":10,"healspeed":200},
-		"name":"FISH",
-		"attackstyles":[
-			{"damage":1, "cooldown":40, "range":1}
-		],
-		"attributes":["aquatic"],
-		"resistances": {"COLD": 0, "DRY": 100, "WATER": 0},
-		"loot":{"FOOD":100}
-	},
-	{
-		"image":"Images/units/dragon.png",
-		"stats":{"movespeed":5,"buildtime":0,"health":3000,"healspeed":200},
-		"name":"DRAGON",
-		"attackstyles":[
-			{"damage":120, "cooldown":30, "range":4, "minrange":1, "projectile":"FIREBREATH"},
-			{"damage":50, "cooldown":30, "range":1}
-		],
-		"attributes":["flying","hostile","cleave"],
-		"resistances": {"COLD": 0, "HEAT": 0},
-		"loot":{"RUNITE_BAR":20, "TITANIUM_BAR":10},
+		"research":"NECROMANCY",
+		"attributes":["hostile","delayedinvasion"],
+		"resistances": {"COLD": 0},
 		"targeting":[
-			{"type":"game.Unit"},
-			{"type":"game.Building"}
-		]
+			{"type":"game.Unit", "faction":"PLAYER"},
+			{"type":"game.Building", "faction":"PLAYER"},
+			{"type":"game.Unit", "faction":"CYCLOPS"},
+			{"type":"game.Building", "faction":"CYCLOPS"}
+		],
+		"loot":{"BRONZE_BAR":5}
 	},
 	{
 		"image":"Images/units/vampire.png",
@@ -435,22 +409,6 @@
 		"loot":{"COAL":1000, "MITHRIL_BAR":25, "IRON_BAR":25, "ADAMANTITE_BAR":25, "BRONZE_BAR":25}
 	},
 	{
-		"image":"Images/units/wolf.png",
-		"stats":{"movespeed":30,"buildtime":300,"health":200,"healspeed":50},
-		"cost":{"FOOD":100, "WOLF": 100, "BRONZE_BAR": 1},
-		"name":"WOLF",
-		"attackstyles":[
-			{"damage":40, "cooldown":20, "range":1}
-		],
-		"research":"TRAPPING",
-		"attributes":["hostile"],
-		"targeting":[
-			{"type":"game.Unit", "faction":"PLAYER"}
-		],
-		"resistances": {"COLD": 0},
-		"loot":{"FOOD":500, "BRONZE_BAR": 5}
-	},
-	{
 		"image":"Images/units/cyclops.png",
 		"stats":{"movespeed":30,"buildtime":0,"health":500,"healspeed":10},
 		"name":"CYCLOPS",
@@ -464,25 +422,7 @@
 		],
 		"loot":{"MITHRIL_BAR":10, "IRON_BAR":10, "BRONZE_BAR":10}
 	},
-	{
-		"image":"Images/units/skeleton.png",
-		"cost":{"WOOD":50},
-		"stats":{"movespeed":25,"buildtime":200,"health":200,"healspeed":50},
-		"name":"SKELETON",
-		"attackstyles":[
-			{"damage":10, "cooldown":20, "range":1}
-		],
-		"research":"NECROMANCY",
-		"attributes":["hostile","delayedinvasion"],
-		"resistances": {"COLD": 0},
-		"targeting":[
-			{"type":"game.Unit", "faction":"PLAYER"},
-			{"type":"game.Building", "faction":"PLAYER"},
-			{"type":"game.Unit", "faction":"CYCLOPS"},
-			{"type":"game.Building", "faction":"CYCLOPS"}
-		],
-		"loot":{"BRONZE_BAR":5}
-	},
+	
 	{
 		"image":"Images/units/icegiant.png",
 		"cost":{"IRON_BAR":2,"MITHRIL_BAR":2,"FOOD":300},
@@ -499,92 +439,22 @@
 		],
 		"loot":{"IRON_BAR":30, "MITHRIL_BAR":30, "BRONZE_BAR":30, "ADAMANTITE_BAR":30}
 	},
+	
 	{
-		"image":"Images/units/flamelet.png",
-		"stats":{"movespeed":30,"buildtime":0,"health":50,"healspeed":50},
-		"name":"FLAMELET",
+		"image":"Images/units/dragon.png",
+		"stats":{"movespeed":5,"buildtime":0,"health":3000,"healspeed":200},
+		"name":"DRAGON",
 		"attackstyles":[
-			{"damage":1, "cooldown":30, "range":1, "projectile":"FIREBREATH"}
+			{"damage":120, "cooldown":30, "range":4, "minrange":1, "projectile":"FIREBREATH"},
+			{"damage":50, "cooldown":30, "range":1}
 		],
-		"attributes":["hostile"],
-		"resistances": {"HEAT": 0},
-		"targeting":[
-			{"type":"FARM", "faction":"PLAYER"},
-			{"type":"game.Building", "faction":"PLAYER"},
-			{"type":"game.Building"}
-		],
-		"loot":{"COAL":50}
-	},
-	{
-		"image":"Images/units/waterspirit.png",
-		"stats":{"movespeed":25,"buildtime":0,"health":50,"healspeed":50},
-		"name":"WATER_SPIRIT",
-		"attributes":["migratory"]
-	},
-	{
-		"image":"Images/units/parasite.png",
-		"stats":{"movespeed":5,"buildtime":0,"health":1,"healspeed":50},
-		"name":"PARASITE",
-		"attackstyles":[
-			{"damage":1, "cooldown":10, "range":0}
-		],
-		"attributes":["hostile"],
-		"resistances": {"HEAT": 0},
-		"targeting":[
-			{"type":"game.Unit", "faction":"PLAYER"},
-			{"type":"game.Unit", "faction":"CYCLOPS"}
-		]
-	},
-	{
-		"image":"Images/units/firefly.png",
-		"stats":{"movespeed":50,"buildtime":0,"health":50,"healspeed":50},
-		"name":"FIREFLY",
-		"attackstyles":[
-			{"damage":5, "cooldown":20, "range":1}
-		],
-		"attributes":["flying", "hostile"],
-		"targeting":[
-			{"type":"TRAP", "faction":"PLAYER"},
-			{"type":"game.Building", "faction":"PLAYER"},
-			{"type":"game.Unit", "faction":"PLAYER"},
-			{"type":"game.Unit", "faction":"CYCLOPS"}
-		]
-	},
-	{
-		"image":"Images/units/bomb.png",
-		"stats":{"movespeed":30,"buildtime":0,"health":50,"healspeed":50},
-		"name":"BOMB",
-		"attackstyles":[
-			{"damage":1, "cooldown":10, "range":1}
-		],
-		"attributes":["hostile"],
-		"targeting":[
-			{"type":"WALL_WOOD"},
-			{"type":"WALL_STONE"},
-			{"type":"WALL_BRICK"},
-			{"type":"game.Building", "faction":"PLAYER"},
-			{"type":"game.Building", "faction":"CYCLOPS"}
-		]
-	},
-	{
-		"image":"Images/units/trader.png",
-		"stats":{"movespeed":15,"buildtime":0,"health":500,"healspeed":50},
-		"name":"TRADER",
-		"attackstyles":[
-			{"damage":40, "cooldown":20, "range":1}
-		],
-		"loot":{"GOLD_ORE":50}
-	},
-	{
-		"image":"Images/units/twig.png",
-		"stats":{"movespeed":0,"buildtime":0,"health":1000,"healspeed":0},
-		"name":"TWIG",
-		"attackstyles":[
-			{"damage":0, "cooldown":0, "range":100}
-		],
-		"attributes":["flying"],
+		"attributes":["flying","hostile","cleave"],
 		"resistances": {"COLD": 0, "HEAT": 0},
-		"targeting":[{"type":"game.Unit"}]
+		"loot":{"RUNITE_BAR":20, "TITANIUM_BAR":10},
+		"targeting":[
+			{"type":"game.Unit"},
+			{"type":"game.Building"}
+		]
 	},
 	{
 		"image":"Images/units/stonegolem.png",
@@ -603,6 +473,22 @@
 			{"type":"game.Building", "faction":"CYCLOPS"}
 		],
 		"loot":{"STONE":2000, "IRON_BAR":30, "MITHRIL_BAR":30, "BRONZE_BAR":30, "ADAMANTITE_BAR":30}
+	},
+	{
+		"image":"Images/units/bomb.png",
+		"stats":{"movespeed":30,"buildtime":0,"health":50,"healspeed":50},
+		"name":"BOMB",
+		"attackstyles":[
+			{"damage":1, "cooldown":10, "range":1}
+		],
+		"attributes":["hostile"],
+		"targeting":[
+			{"type":"WALL_WOOD"},
+			{"type":"WALL_STONE"},
+			{"type":"WALL_BRICK"},
+			{"type":"game.Building", "faction":"PLAYER"},
+			{"type":"game.Building", "faction":"CYCLOPS"}
+		]
 	},
 	{
 		"image":"Images/units/termite.png",
@@ -656,17 +542,139 @@
 		"resistances": {"HEAT": 20}
 	},
 	{
-		"image":"Images/units/scorpion.png",
-		"cost":{"FOOD":200},
-		"stats":{"movespeed":20,"buildtime":300,"health":300,"healspeed":50},
-		"name":"SCORPION",
+		"image":"Images/units/waterspirit.png",
+		"stats":{"movespeed":25,"buildtime":0,"health":50,"healspeed":50},
+		"name":"WATER_SPIRIT",
+		"attributes":["migratory"]
+	},
+	{
+		"image":"Images/units/flamelet.png",
+		"stats":{"movespeed":30,"buildtime":0,"health":50,"healspeed":50},
+		"name":"FLAMELET",
 		"attackstyles":[
-			{"damage":15, "cooldown":30, "range":1}
+			{"damage":1, "cooldown":30, "range":1, "projectile":"FIREBREATH"}
 		],
-		"inventory":{"maxstack":1},
-		"attributes":["hostile", "builder"],
-		"loot":{"STONE":100, "BRONZE_BAR":1, "WOOD":100 , "FOOD":100},
-		"builds":["SCORPION_DEN"]
+		"attributes":["hostile"],
+		"resistances": {"HEAT": 0},
+		"targeting":[
+			{"type":"FARM", "faction":"PLAYER"},
+			{"type":"game.Building", "faction":"PLAYER"},
+			{"type":"game.Building"}
+		],
+		"loot":{"COAL":50}
+	},
+	{
+		"image":"Images/units/fish2.png",
+		"stats":{"movespeed":10,"buildtime":0,"health":10,"healspeed":200},
+		"name":"FISH",
+		"attackstyles":[
+			{"damage":1, "cooldown":40, "range":1}
+		],
+		"attributes":["aquatic"],
+		"resistances": {"COLD": 0, "DRY": 100, "WATER": 0},
+		"loot":{"FOOD":100}
+	},
+	{
+		"image":"Images/units/parasite.png",
+		"stats":{"movespeed":5,"buildtime":0,"health":1,"healspeed":50},
+		"name":"PARASITE",
+		"attackstyles":[
+			{"damage":1, "cooldown":10, "range":0}
+		],
+		"attributes":["hostile"],
+		"resistances": {"HEAT": 0},
+		"targeting":[
+			{"type":"game.Unit", "faction":"PLAYER"},
+			{"type":"game.Unit", "faction":"CYCLOPS"}
+		]
+	},
+	{
+		"image":"Images/units/firefly.png",
+		"stats":{"movespeed":50,"buildtime":0,"health":50,"healspeed":50},
+		"name":"FIREFLY",
+		"attackstyles":[
+			{"damage":5, "cooldown":20, "range":1}
+		],
+		"attributes":["flying", "hostile"],
+		"targeting":[
+			{"type":"TRAP", "faction":"PLAYER"},
+			{"type":"game.Building", "faction":"PLAYER"},
+			{"type":"game.Unit", "faction":"PLAYER"},
+			{"type":"game.Unit", "faction":"CYCLOPS"}
+		]
+	},
+	
+	{
+		"image":"Images/units/trader.png",
+		"stats":{"movespeed":15,"buildtime":0,"health":500,"healspeed":50},
+		"name":"TRADER",
+		"attackstyles":[
+			{"damage":40, "cooldown":20, "range":1}
+		],
+		"loot":{"GOLD_ORE":50}
+	},
+	{
+		"image":"Images/units/twig.png",
+		"stats":{"movespeed":0,"buildtime":0,"health":1000,"healspeed":0},
+		"name":"TWIG",
+		"attackstyles":[
+			{"damage":0, "cooldown":0, "range":100}
+		],
+		"attributes":["flying"],
+		"resistances": {"COLD": 0, "HEAT": 0},
+		"targeting":[{"type":"game.Unit"}]
+	},
+	
+	{
+		"image":"Images/units/deer.png",
+		"stats":{"movespeed":25,"buildtime":0,"health":200,"healspeed":200},
+		"name":"DEER",
+		"attackstyles":[
+			{"damage":5, "cooldown":40, "range":1}
+		],
+		"attributes":["migratory"],
+		"loot":{"FOOD":200}
+	},
+	{
+		"image":"Images/units/horse.png",
+		"stats":{"movespeed":25,"buildtime":0,"health":200,"healspeed":200},
+		"name":"HORSE",
+		"attackstyles":[
+			{"damage":5, "cooldown":40, "range":1}
+		],
+		"attributes":["migratory"],
+		"loot":{"FOOD":200}
+	},
+	{
+		"image":"Images/units/pig.png",
+		"stats":{"movespeed":30,"buildtime":0,"health":200,"healspeed":200},
+		"name":"PIG",
+		"attackstyles":[
+			{"damage":10, "cooldown":40, "range":1}
+		],
+		"attributes":["migratory"],
+		"loot":{"FOOD":400}
+	},
+	{
+		"image":"Images/units/sheep.png",
+		"stats":{"movespeed":30,"buildtime":0,"health":200,"healspeed":200},
+		"name":"SHEEP",
+		"attackstyles":[
+			{"damage":5, "cooldown":40, "range":1}
+		],
+		"resistances": {"COLD": 0},
+		"loot":{"FOOD":200}
+	},
+	{
+		"image":"Images/units/cow.png",
+		"stats":{"movespeed":30,"buildtime":0,"health":200,"healspeed":200},
+		"name":"COW",
+		"attackstyles":[
+			{"damage":10, "cooldown":40, "range":1}
+		],
+		"attributes":["migratory"],
+		"loot":{"FOOD":500}
 	}
+	
 ]
 }

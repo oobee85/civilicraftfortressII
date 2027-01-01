@@ -937,17 +937,17 @@ public class Game {
 		if(lootLevel == 1) {
 			UnitType unitType = null;
 			if(variant == 1) {
-				unitType = Game.unitTypeMap.get("WOLF");
+				unitType = Game.unitTypeMap.get("SKELETON");
 				b.getInventory().addItem(ItemType.BRONZE_BAR, itemAmount*2);
 				b.getInventory().addItem(ItemType.WOOD, itemAmount*5);
 			}else if(variant == 2) {
-				unitType = Game.unitTypeMap.get("SKELETON");
+				unitType = Game.unitTypeMap.get("SCORPION");
 				b.getInventory().addItem(ItemType.STONE, itemAmount*10);
 				b.getInventory().addItem(ItemType.COAL, itemAmount*5);
 				b.getInventory().addItem(ItemType.WOOD, itemAmount*10);
 				
 			}else {
-				unitType = Game.unitTypeMap.get("SCORPION");
+				unitType = Game.unitTypeMap.get("WOLF");
 				b.getInventory().addItem(ItemType.IRON_BAR, itemAmount*2);
 			}
 			Animal animal = world.spawnAnimal(unitType, tile, factionId, null);
@@ -974,7 +974,7 @@ public class Game {
 			UnitType unitType = null;
 			if(variant == 1) {
 				unitType = Game.unitTypeMap.get("WEREWOLF");
-				b.getInventory().addItem(ItemType.BRONZE_BAR, itemAmount*10);
+				b.getInventory().addItem(ItemType.MITHRIL_BAR, itemAmount*5);
 				b.getInventory().addItem(ItemType.FOOD, itemAmount);
 			}else if(variant == 2) {
 				unitType = Game.unitTypeMap.get("ICE_GIANT");
@@ -990,8 +990,9 @@ public class Game {
 		}
 		
 	}
+	
+	
 	public void spawnAbandonedMine() {
-		
 		List<Terrain> terrainList = Arrays.asList(Terrain.ROCK);
 		boolean isSpawned = false;
 		while(isSpawned == false) {
