@@ -321,7 +321,11 @@ public class Server {
 			if(message.getFaction() >= 0 && message.getFaction() < gameInstance.world.getFactions().size()) {
 				ResearchType researchType = Game.researchTypeMap.get(message.getType());
 				if(researchType != null) {
+					System.out.println("research command for! " + message.getType());
 					gui.getCommandInterface().research(gameInstance.world.getFactions().get(message.getFaction()), researchType);
+				}
+				else {
+					System.out.println("Attempted to research invalid research! " + message.getType());
 				}
 			}
 		}

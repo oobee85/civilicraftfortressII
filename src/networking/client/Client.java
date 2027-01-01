@@ -6,6 +6,7 @@ import java.io.*;
 import java.net.*;
 import java.util.*;
 import java.util.List;
+import java.util.Map.Entry;
 
 import javax.swing.*;
 import javax.swing.Timer;
@@ -348,6 +349,14 @@ public class Client {
 	
 	private void factionUpdate(Faction factionUpdate) {
 		Faction faction = gameInstance.world.getFaction(factionUpdate.id());
+
+		for (ResearchType type : Game.researchTypeList) {
+			Research researchUpdate = factionUpdate.getResearch(type);
+			Research local = faction.getResearch(type);
+			local.setCompleted(researchUpdate.isCompleted());
+			local.setResearchPointsSpend(researchUpdate.getPointsSpent());
+			local.setPayedFor(researchUpdate.isPayedFor());
+		}
 		
 		Research latestCompletedResearch = factionUpdate.getLatestCompletedResearch();
 		if(latestCompletedResearch != null) {
