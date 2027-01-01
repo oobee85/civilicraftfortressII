@@ -2,6 +2,7 @@
 "unittypes": [
 	{
 		"image":"Images/units/worker.png",
+		"factionColorMask":"Images/units/worker_mask.png",
 		"cost":{"FOOD":50},
 		"stats":{"movespeed":20,"buildtime":100,"health":100,"healspeed":200},
 		"attackstyles":[
@@ -30,6 +31,7 @@
 	},
 	{
 		"image":"Images/units/chariot.png",
+		"factionColorMask":"Images/units/chariot_mask.png",
 		"cost":{"WOOD":100,"FOOD":100},
 		"stats":{"movespeed":10,"buildtime":200,"health":100,"healspeed":200},
 		"name":"CARAVAN",
@@ -41,6 +43,7 @@
 	},
 	{
 		"image":"Images/units/warrior.png",
+		"factionColorMask":"Images/units/warrior_mask.png",
 		"cost":{"WOOD":100,"FOOD":100},
 		"stats":{"movespeed":20,"buildtime":200,"health":50,"healspeed":200},
 		"name":"WARRIOR",
@@ -53,6 +56,7 @@
 	},
 	{
 		"image":"Images/units/spearman.png",
+		"factionColorMask":"Images/units/spearman_mask.png",
 		"cost":{"BRONZE_BAR":2,"WOOD":100,"FOOD":100},
 		"stats":{"movespeed":20,"buildtime":200,"health":500,"healspeed":200},
 		"name":"SPEARMAN",
@@ -66,6 +70,7 @@
 	},
 	{
 		"image":"Images/units/archer.png",
+		"factionColorMask":"Images/units/archer_mask.png",
 		"cost":{"BRONZE_BAR":1,"FOOD":200},
 		"stats":{"movespeed":20,"buildtime":200,"health":200,"healspeed":200},
 		"name":"ARCHER",
@@ -79,6 +84,7 @@
 	},
 	{
 		"image":"Images/units/swordsman.png",
+		"factionColorMask":"Images/units/swordsman_mask.png",
 		"cost":{"IRON_BAR":4,"WOOD":100,"FOOD":200},
 		"stats":{"movespeed":20,"buildtime":200,"health":500,"healspeed":200},
 		"name":"SWORDSMAN",

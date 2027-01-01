@@ -97,13 +97,13 @@ public class Faction implements Externalizable {
 		this(name, isPlayer, usesItems, usesResearch, null);
 	}
 	public Faction(String name, boolean isPlayer, boolean usesItems, boolean usesResearch, Color color) {
-		this.id = idCounter++;
 		if(color == null) {
 			this.setColor(idCounter < factionColors.length ? factionColors[idCounter] : factionColors[0]);
 		}
 		else {
 			this.setColor(color);
 		}
+		this.id = idCounter++;
 		this.name = name;
 		this.usesItems = usesItems;
 		this.usesResearch = usesResearch;

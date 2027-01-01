@@ -21,9 +21,7 @@ public enum GroundModifierType {
 	private MipMap mipmap;
 
 	GroundModifierType(String[] s, int damage, double brightness) {
-		this.mipmap = new MipMap(s);
-		this.damage = damage;
-		this.brightness = brightness;
+		this(s, damage, brightness, null);
 	}
 	GroundModifierType(String[] s, int damage, double brightness, Color[] colors) {
 		this.mipmap = new MipMap(s, colors);

@@ -1025,7 +1025,14 @@ public class RenderingFunctions {
 			state.g.drawImage(unit.getMipMap().getHighlight(size), drawatx, drawaty, size, size, null);
 		}
 
-		state.g.drawImage(unit.getMipMap().getImage(size), drawatx, drawaty, size, size, null);
+		Image drawnImage = unit.getMipMap().getImage(size);
+		state.g.drawImage(drawnImage, drawatx, drawaty, size, size, null);
+		if (unit.getFactionID() != World.NO_FACTION_ID) {
+			BufferedImage factionColorImage = FactionColoring.getImage(unit.getType(), unit.getFaction().color(), drawnImage, size);
+			if (factionColorImage != null) {
+				state.g.drawImage(factionColorImage, drawatx, drawaty, size, size, null);
+			}
+		}
 
 		if (unit.isGuarding() == true) {
 			state.g.drawImage(GUARD_ICON, drawatx + size / 4, drawaty + size / 4, size / 2, size / 2, null);

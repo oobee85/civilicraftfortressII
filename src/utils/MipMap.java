@@ -1,6 +1,5 @@
 package utils;
 import java.awt.*;
-import java.util.concurrent.Future;
 
 import javax.swing.*;
 
@@ -17,6 +16,7 @@ public class MipMap {
 		ImageIcon shadow;
 		ImageIcon[] sunShadows;
 		ImageIcon highlight;
+		ImageIcon factionColorMask;
 		
 		public ImageData() {
 			imageSize = 1;
@@ -28,10 +28,11 @@ public class MipMap {
 			for (int shearIndex = 0; shearIndex < sunShadows.length; shearIndex++) {
 				sunShadows[shearIndex] = Utils.getDefaultSkinImageIcon();
 			}
+			factionColorMask = Utils.getDefaultSkinImageIcon();
 		}
 	}
 
-	public ImageData makeDataFromImage(ImageIcon image) {
+	public ImageData makeDataFromImage(ImageIcon image, ImageIcon factionColorMask) {
 		ImageData data = new ImageData();
 		data.image = image;
 		data.imageSize = data.image.getIconWidth();
@@ -45,24 +46,36 @@ public class MipMap {
 			double squish = SUN_SHADOW_SQUISH_FACTOR - Math.abs(shearIndex - data.sunShadows.length/2)*2*SUN_SHADOW_SQUISH_FACTOR/data.sunShadows.length;
 			data.sunShadows[shearIndex] = Utils.sunShadowFilter(data.image, shear, squish);
 		}
+		data.factionColorMask = factionColorMask;
 		return data;
 	}
 
 	public ImageData makeDataFromImage(Image image) {
-		return makeDataFromImage(new ImageIcon(image));
+		return makeDataFromImage(new ImageIcon(image), null);
 	}
 	
 	private final ImageData[] data;
 	
 	public MipMap(Image image) {
+		// TODO add factionColorMasks here
 		data = new ImageData[1];
 		data[0] = makeDataFromImage(image);
 	}
 
+	public MipMap(String path) {
+		this(new String[] {path});
+	}
+
 	public MipMap(String[] paths) {
-		this(paths, null);
+		this(paths, null, null);
 	}
 	public MipMap(String[] paths, Color[] averageColor) {
+		this(paths, averageColor, null);
+	}
+	public MipMap(String[] paths, String[] factionColorMasks) {
+		this(paths, null, factionColorMasks);
+	}
+	public MipMap(String[] paths, Color[] averageColor, String[] factionColorMasks) {
 		int numFiles = paths.length;
 		data = new ImageData[numFiles];
 
@@ -73,27 +86,28 @@ public class MipMap {
 
 		// LOAD THE ACTUAL IMAGES IN ANOTHER THREAD
 		Utils.executorService.submit(() -> {
-			int index = 0;
-			for (String s : paths) {
+			for (int index = 0; index < paths.length; index++) {
 				final int myIndex = index;
+				String s = paths[myIndex];
 				ImageIcon image = Utils.loadImageIcon(s);
 				if(s.endsWith(".gif")) {
 					// resizing animated imageicon is different from static
 					image.setDescription(Utils.IMAGEICON_ANIMATED);
 				}
-				
-				data[myIndex] = makeDataFromImage(image);
+
+				if (factionColorMasks == null) {
+					data[myIndex] = makeDataFromImage(image, null);
+				}
+				else {
+					ImageIcon factionColorMask = Utils.loadImageIcon(factionColorMasks[myIndex]);
+					data[myIndex] = makeDataFromImage(image, factionColorMask);
+				}
 				
 				if (averageColor != null) {
 					data[myIndex].avgColor = averageColor[myIndex];
 				}
-				index++;
 			}
 		});
-	}
-	
-	public MipMap(String path) {
-		this(new String[] {path});
 	}
 	
 	private ImageData getRelevantSizeImageData(int size) {
@@ -126,5 +140,9 @@ public class MipMap {
 
 	public Color getColor(int size) {
 		return getRelevantSizeImageData(size).avgColor;
+	}
+	
+	public ImageIcon getFactionColorMask(int size) {
+		return getRelevantSizeImageData(size).factionColorMask;
 	}
 }
