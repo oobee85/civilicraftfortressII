@@ -324,7 +324,7 @@ public class Game {
 
 			unit.updateSimulatedCurrentPath();
 		}
-		world.clearDeadAndAddNewThings();
+		world.clearDeadAndAddNewThings(true);
 
 		buildingTick(true);
 //		unitTick();
@@ -366,7 +366,7 @@ public class Game {
 		// WeatherEvents have been deprecated
 		// world.doWeatherUpdate();
 
-		world.clearDeadAndAddNewThings();
+		world.clearDeadAndAddNewThings(false);
 
 		buildingTick(false);
 		unitTick();
@@ -785,11 +785,11 @@ public class Game {
 		AttackUtils.world = world;
 		world.generateWorld();
 		makeRoads(easymode);
-		world.clearDeadAndAddNewThings();
+		world.clearDeadAndAddNewThings(false);
 //		meteorStrike();
 		makeStartingCastleAndUnits(easymode, players, world.worldRNG);
 		spawnStartingEnemies();
-		world.clearDeadAndAddNewThings();
+		world.clearDeadAndAddNewThings(false);
 		
 	}
 

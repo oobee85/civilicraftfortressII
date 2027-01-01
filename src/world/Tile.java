@@ -131,6 +131,11 @@ public class Tile implements Externalizable {
 		if (remainingResourceAmount != latestSentInfo.remainingResourceAmount) {
 			return true;
 		}
+		if ((resource == null && latestSentInfo.resource != null)
+				|| (resource != null && latestSentInfo.resource == null)
+				|| (resource.getItemType() != latestSentInfo.getResource().getItemType())) {
+			return true;
+		}
 		
 		if (inventory.isDifferent(latestSentInfo.inventory)) {
 			return true;
