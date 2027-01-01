@@ -2236,6 +2236,7 @@ public class Game {
 			if (Settings.SPAWN_EXTRA) {
 				thingsToPlace.add(Game.buildingTypeMap.get("WINDMILL"));
 			}
+			thingsToPlace.add(Game.plantTypeMap.get("STARTINGOREPLANT"));
 			thingsToPlace.add(Game.plantTypeMap.get("BERRY"));
 			thingsToPlace.add(Game.plantTypeMap.get("BERRY"));
 			thingsToPlace.add(Game.plantTypeMap.get("TREE"));
@@ -2243,7 +2244,6 @@ public class Game {
 			thingsToPlace.add(Game.plantTypeMap.get("TREE"));
 			thingsToPlace.add(Game.plantTypeMap.get("TREE"));
 			thingsToPlace.add(Game.plantTypeMap.get("CACTUS"));
-			thingsToPlace.add(Game.plantTypeMap.get("STARTINGOREPLANT"));
 
 			Tile spawnTile = null;
 
@@ -2286,8 +2286,14 @@ public class Game {
 
 			while (!thingsToPlace.isEmpty()) {
 				if (tovisit.size() > 100) {
+					
 					System.err.println(
-							"FAILSAFE, could not find tiles to place " + thingsToPlace.size() + " more things");
+							"FAILSAFE, could not find tiles to place " + thingsToPlace.getFirst());
+					Tile current = tovisit.removeFirst();
+					tovisit.clear();
+					visited.clear();
+					visited.add(current);
+					thingsToPlace.remove();
 					break;
 				}
 				Collections.shuffle(tovisit);
