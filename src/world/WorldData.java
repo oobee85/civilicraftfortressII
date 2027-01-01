@@ -67,12 +67,12 @@ public class WorldData {
 	public LinkedList<Building> getBuildings() {
 		return buildings;
 	}
-	public void filterDeadBuildings() {
+	public void filterDeadBuildings(boolean simulated) {
 		LinkedList<Building> buildingsNew = new LinkedList<Building>();
 		for (Building building : buildings) {
 			if (building.isDead() == true) {
 				// check if building has inventory, and drop it
-				if(building.getInventory() != null) {
+				if(!simulated && building.getInventory() != null) {
 					for(Item item : building.getInventory().getItems()) {
 						if(item != null) {
 							building.getTile().getInventory().addItem(item);
@@ -81,12 +81,13 @@ public class WorldData {
 				}
 				
 				// iterate through buildings cost and drop resources
-				for (Entry<ItemType, Integer> entry : building.getType().getCost().entrySet()) {
-					if(!building.getType().isRoad()) {
-						Item item = new Item(entry.getValue() / Constants.RATIO_BUILDING_RESOURCE_DROP, entry.getKey()); // add 1/5 of resources to tile inventory
-						building.getTile().getInventory().addItem(item);
+				if (!simulated) {
+					for (Entry<ItemType, Integer> entry : building.getType().getCost().entrySet()) {
+						if(!building.getType().isRoad()) {
+							Item item = new Item(entry.getValue() / Constants.RATIO_BUILDING_RESOURCE_DROP, entry.getKey()); // add 1/5 of resources to tile inventory
+							building.getTile().getInventory().addItem(item);
+						}
 					}
-					
 				}
 				
 				building.getFaction().removeBuilding(building);
@@ -161,14 +162,14 @@ public class WorldData {
 		return units;
 	}
 	
-	public void filterDeadUnits() {
+	public void filterDeadUnits(boolean simulated) {
 		// UNITS
 		LinkedList<Unit> unitsNew = new LinkedList<Unit>();
 		for (Unit unit : units) { // cycle through unit list
 			if (unit.isDead() == true) { // if the unit is dead
 				
 				// check if unit has inventory, and drop it
-				if(unit.getInventory() != null) {
+				if(!simulated && unit.getInventory() != null) {
 					for(Item item : unit.getInventory().getItems()) {
 						if(item != null) {
 							unit.getTile().getInventory().addItem(item);
@@ -176,9 +177,11 @@ public class WorldData {
 					}
 				}
 				// if unit has a deadItem to drop, drop to tile
-				for (Item item : unit.getType().getDeadItem()) {
-					if(item != null) {
-						unit.getTile().getInventory().addItem(item);
+				if (!simulated) {
+					for (Item item : unit.getType().getDeadItem()) {
+						if(item != null) {
+							unit.getTile().getInventory().addItem(item);
+						}
 					}
 				}
 //				SoundManager.theSoundQueue.add(SoundEffect.DEATH);

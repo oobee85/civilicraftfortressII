@@ -1010,15 +1010,15 @@ public class World {
 		}
 	}
 	
-	public void clearDeadAndAddNewThings() {
+	public void clearDeadAndAddNewThings(boolean simulated) {
 		// FACTIONS
 		for(Faction f : factions) {
 			f.clearExpiredAttackedNotifications();
 		}
 		
-		worldData.filterDeadUnits();
+		worldData.filterDeadUnits(simulated);
 		worldData.filterDeadGroundModifiers();
-		worldData.filterDeadBuildings();
+		worldData.filterDeadBuildings(simulated);
 		worldData.filterDeadPlants();
 		worldData.filterDeadProjectiles();
 		
