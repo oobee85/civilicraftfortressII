@@ -6,7 +6,7 @@ import java.awt.image.BufferedImage;
 import java.util.HashMap;
 import javax.swing.ImageIcon;
 
-import game.UnitType;
+import utils.MipMap;
 import utils.Utils;
 
 public class FactionColoring {
@@ -14,17 +14,17 @@ public class FactionColoring {
 	public static final int ON = Color.WHITE.getRGB();
 	public static final int OFF = Color.BLACK.getRGB();
 
-	private static HashMap<Color, HashMap<UnitType, BufferedImage>> map = new HashMap<>();
+	private static HashMap<Color, HashMap<Object, BufferedImage>> map = new HashMap<>();
 	
-	public static BufferedImage getImage(UnitType type, Color factionColor, Image alreadyDrawn, int size) {
+	public static BufferedImage getImage(Object typeKey, MipMap mipmap, Color factionColor, Image alreadyDrawn, int size) {
 		
 		if (!map.containsKey(factionColor)) {
 			map.put(factionColor, new HashMap<>());
 		}
 		
-		HashMap<UnitType, BufferedImage> typeMap = map.get(factionColor);
-		if (!typeMap.containsKey(type)) {
-			ImageIcon factionColorMaskImageIcon = type.getMipMap().getFactionColorMask(size);
+		HashMap<Object, BufferedImage> typeMap = map.get(factionColor);
+		if (!typeMap.containsKey(typeKey)) {
+			ImageIcon factionColorMaskImageIcon = mipmap.getFactionColorMask(size);
 			if (factionColorMaskImageIcon == null) {
 				return null;
 			}
@@ -43,9 +43,9 @@ public class FactionColoring {
 				}
 			}
 //			colorMask.getRaster().setPixels(0, 0, mask.getWidth(), mask.getHeight(), data);
-			typeMap.put(type, colorMask);
+			typeMap.put(typeKey, colorMask);
 		}
 		
-		return typeMap.get(type);
+		return typeMap.get(typeKey);
 	}
 }

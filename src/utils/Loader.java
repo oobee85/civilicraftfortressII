@@ -157,6 +157,10 @@ public class Loader {
 			String name = buildingTypeObject.getString("name");
 			String image = buildingTypeObject.getString("image");
 			String tiledImageFolder = buildingTypeObject.has("tiledImages") ? buildingTypeObject.getString("tiledImages") : null;
+			String factionColorMask = null;
+			if(buildingTypeObject.has("factionColorMask")) {
+				factionColorMask = buildingTypeObject.getString("factionColorMask");
+			}
 			
 			double culture = buildingTypeObject.getDouble("culture");
 			int health = buildingTypeObject.getInt("health");
@@ -216,7 +220,7 @@ public class Loader {
 			}
 
 			Set<GameComponent> components = loadComponents(buildingTypeObject);
-			BuildingType buildingType = new BuildingType(name, info, health, effort, image, tiledImageFolder,
+			BuildingType buildingType = new BuildingType(name, info, health, effort, image, factionColorMask, tiledImageFolder,
 					culture, vision, researchReq, cost, itemProduced, buildsunits, movespeed, attributes, inventoryStackSize,
 					effort_to_produce_item, effort_to_produce_harvest);
 			buildingType.getComponents().addAll(components);

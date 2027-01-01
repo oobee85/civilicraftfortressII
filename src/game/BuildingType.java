@@ -34,7 +34,7 @@ public class BuildingType implements Serializable {
 	private transient final HashSet<UnitType> canProduceSet = new HashSet<>();
 	private transient final Set<GameComponent> components = new HashSet<>();
 
-	public BuildingType(String name, String info, int hp, double buildingEffort, String texturePath,
+	public BuildingType(String name, String info, int hp, double buildingEffort, String texturePath, String factionColorMaskPath,
 			String tiledImageFolder, double cultureRate, int visionRadius, String requirement,
 			HashMap<ItemType, Integer> resourcesNeeded, HashMap<ItemType, Integer> itemProduced, String[] canProduce,
 			double moveSpeedEnhancement, HashSet<String> attributes, int inventoryStackSize,
@@ -42,7 +42,12 @@ public class BuildingType implements Serializable {
 		id = idCounter++;
 		this.name = name;
 		this.info = info;
-		mipmap = new MipMap(texturePath);
+		if (factionColorMaskPath == null) {
+			this.mipmap = new MipMap(texturePath);
+		}
+		else {
+			this.mipmap = new MipMap(new String[] {texturePath}, new String[] {factionColorMaskPath});
+		}
 		this.researchRequirement = requirement;
 		this.health = hp;
 		this.cultureRate = cultureRate;

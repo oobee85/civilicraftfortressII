@@ -20,6 +20,7 @@ import javax.swing.JButton;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JToggleButton;
 
 import ui.graphics.vanilla.FactionColoring;
 
@@ -28,14 +29,17 @@ public class MaskCreator {
 	JFrame frame;
 	JPanel buttonPanel;
 	JButton openButton;
+	JButton openMaskButton;
 	JButton saveButton;
 	JButton resetMaskButton;
+	JToggleButton showHideMaskButton;
 	JPanel imageView;
 	final JFileChooser fc = new JFileChooser();
 	
 	File defaultMaskSaveTarget;
 	BufferedImage loadedImage;
 	BufferedImage maskImage;
+	boolean showMaskImage = true;
 	
 	int lastX;
 	int lastY;
@@ -61,13 +65,23 @@ public class MaskCreator {
 		frame.add(buttonPanel, BorderLayout.NORTH);
 		buttonPanel.setBackground(Color.black);
 		
-		openButton = new JButton("Choose File");
+		openButton = new JButton("Choose Image File");
 		buttonPanel.add(openButton);
 		openButton.addActionListener(e -> {
 			int returnVal = fc.showOpenDialog(frame);
 
 	        if (returnVal == JFileChooser.APPROVE_OPTION) {
 	            loadImage(fc.getSelectedFile());
+	        }
+		});
+		
+		openMaskButton = new JButton("Choose Mask File");
+		buttonPanel.add(openMaskButton);
+		openMaskButton.addActionListener(e -> {
+			int returnVal = fc.showOpenDialog(frame);
+
+	        if (returnVal == JFileChooser.APPROVE_OPTION) {
+	            loadMaskImage(fc.getSelectedFile());
 	        }
 		});
 		
@@ -93,6 +107,21 @@ public class MaskCreator {
 			imageView.repaint();
 		});
 		
+		showHideMaskButton = new JToggleButton("Hide Mask");
+		buttonPanel.add(showHideMaskButton);
+		showHideMaskButton.setEnabled(false);
+		showHideMaskButton.setSelected(!showMaskImage);
+		showHideMaskButton.addActionListener(e -> {
+			showMaskImage = !showHideMaskButton.isSelected();
+			if (showHideMaskButton.isSelected()) {
+				showHideMaskButton.setText("Show Mask");
+			}
+			else {
+				showHideMaskButton.setText("Hide Mask");
+			}
+			imageView.repaint();
+		});
+		
 		imageView = new JPanel() {
 			@Override
 			public void paintComponent(Graphics g) {
@@ -112,14 +141,16 @@ public class MaskCreator {
 					g.drawRect(x-1, y-1, imageDrawWidth + 2, imageDrawHeight + 2);
 					g.drawImage(loadedImage, x, y, imageDrawWidth, imageDrawHeight, null);
 					
-					final int maskInset = pixelSize/8;
-					for (int row = 0; row < maskImage.getHeight(); row++) {
-						for (int col = 0; col < maskImage.getWidth(); col++) {
-							int color = maskImage.getRGB(col, row);
-							if (color != FactionColoring.OFF) {
-								g.fillRect(x + col*pixelSize + maskInset,
-										y + row*pixelSize + maskInset,
-										pixelSize - maskInset*2, pixelSize - maskInset*2);
+					if (showMaskImage) {
+						final int maskInset = pixelSize/8;
+						for (int row = 0; row < maskImage.getHeight(); row++) {
+							for (int col = 0; col < maskImage.getWidth(); col++) {
+								int color = maskImage.getRGB(col, row);
+								if (color != FactionColoring.OFF) {
+									g.fillRect(x + col*pixelSize + maskInset,
+											y + row*pixelSize + maskInset,
+											pixelSize - maskInset*2, pixelSize - maskInset*2);
+								}
 							}
 						}
 					}
@@ -211,6 +242,17 @@ public class MaskCreator {
 			
 			saveButton.setEnabled(true);
 			resetMaskButton.setEnabled(true);
+			showHideMaskButton.setEnabled(true);
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
+	
+	private void loadMaskImage(File file) {
+		try {
+			defaultMaskSaveTarget = file;
+			maskImage = ImageIO.read(file);
+			imageView.repaint();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}

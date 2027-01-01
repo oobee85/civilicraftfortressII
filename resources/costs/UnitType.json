@@ -17,6 +17,7 @@
 	},
 	{
 		"image":"Images/units/mason.png",
+		"factionColorMask":"Images/units/mason_mask.png",
 		"cost":{"FOOD":60},
 		"stats":{"movespeed":20,"buildtime":100,"health":100,"healspeed":200},
 		"attackstyles":[

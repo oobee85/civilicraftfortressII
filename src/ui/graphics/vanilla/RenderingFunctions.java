@@ -1017,6 +1017,12 @@ public class RenderingFunctions {
 					null);
 		} else {
 			g.drawImage(bI, drawx, drawy, tileSize, tileSize, null);
+			if (building.getFactionID() != World.NO_FACTION_ID) {
+				BufferedImage factionColorImage = FactionColoring.getImage(building.getType(), building.getMipMap(), building.getFaction().color(), bI, tileSize);
+				if (factionColorImage != null) {
+					g.drawImage(factionColorImage, drawx, drawy, tileSize, tileSize, null);
+				}
+			}
 		}
 	}
 
@@ -1028,7 +1034,7 @@ public class RenderingFunctions {
 		Image drawnImage = unit.getMipMap().getImage(size);
 		state.g.drawImage(drawnImage, drawatx, drawaty, size, size, null);
 		if (unit.getFactionID() != World.NO_FACTION_ID) {
-			BufferedImage factionColorImage = FactionColoring.getImage(unit.getType(), unit.getFaction().color(), drawnImage, size);
+			BufferedImage factionColorImage = FactionColoring.getImage(unit.getType(), unit.getMipMap(), unit.getFaction().color(), drawnImage, size);
 			if (factionColorImage != null) {
 				state.g.drawImage(factionColorImage, drawatx, drawaty, size, size, null);
 			}

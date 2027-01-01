@@ -243,6 +243,7 @@
 		"name":"CASTLE",
 		"info":"Main hub for your kingdom",
 		"image":"Images/buildings/castle256.png",
+		"factionColorMask":"Images/buildings/castle256_mask.png",
 		"vision":30,
 		"cost":{"WOOD":500, "STONE":500, "BRICK":100, "MITHRIL_BAR":5},
 		"buildsunits":["WORKER", "MASON", "PRIEST", "CARAVAN"],
