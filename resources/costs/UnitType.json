@@ -53,7 +53,7 @@
 	},
 	{
 		"image":"Images/units/spearman.png",
-		"cost":{"BRONZE_BAR":2,"WOOD":100,"FOOD":100},
+		"cost":{"BRONZE_BAR":4,"WOOD":100,"FOOD":100},
 		"stats":{"movespeed":20,"buildtime":200,"health":500,"healspeed":200},
 		"name":"SPEARMAN",
 		"attackstyles":[
@@ -66,7 +66,7 @@
 	},
 	{
 		"image":"Images/units/archer.png",
-		"cost":{"BRONZE_BAR":1,"FOOD":200},
+		"cost":{"BRONZE_BAR":2,"FOOD":200},
 		"stats":{"movespeed":20,"buildtime":200,"health":200,"healspeed":200},
 		"name":"ARCHER",
 		"attributes":["hostile"],
@@ -79,7 +79,7 @@
 	},
 	{
 		"image":"Images/units/swordsman.png",
-		"cost":{"IRON_BAR":4,"WOOD":100,"FOOD":200},
+		"cost":{"IRON_BAR":4,"WOOD":50,"FOOD":100},
 		"stats":{"movespeed":20,"buildtime":200,"health":500,"healspeed":200},
 		"name":"SWORDSMAN",
 		"attackstyles":[
@@ -351,7 +351,7 @@
 	},
 	{
 		"image":"Images/units/roc.png",
-		"stats":{"movespeed":15,"buildtime":300,"health":400,"healspeed":10},
+		"stats":{"movespeed":15,"buildtime":300,"health":500,"healspeed":10},
 		"name":"ROC",
 		"attackstyles":[
 			{"damage":40, "cooldown":40, "range":1}
@@ -366,10 +366,10 @@
 	},
 	{
 		"image":"Images/units/ogre.png",
-		"stats":{"movespeed":30,"buildtime":300,"health":1000,"healspeed":5},
+		"stats":{"movespeed":30,"buildtime":300,"health":2000,"healspeed":5},
 		"name":"OGRE",
 		"attackstyles":[
-			{"damage":60, "cooldown":30, "range":1}
+			{"damage":100, "cooldown":30, "range":1}
 		],
 		"attributes":["hostile","delayedinvasion","cleave"],
 		"targeting":[
@@ -380,11 +380,11 @@
 	},
 	{
 		"image":"Images/units/ent.png",
-		"stats":{"movespeed":30,"buildtime":300,"health":500,"healspeed":10},
+		"stats":{"movespeed":30,"buildtime":300,"health":2000,"healspeed":10},
 		"cost":{"FOOD":300, "WOOD": 300, "ENT": 100},
 		"name":"ENT",
 		"attackstyles":[
-			{"damage":50, "cooldown":50, "range":1}
+			{"damage":100, "cooldown":50, "range":1}
 		],
 		"research":"ANIMAL_HUSBANDRY",
 		"attributes":["hostile","delayedinvasion"],
@@ -399,7 +399,7 @@
 	},
 	{
 		"image":"Images/units/werewolf.png",
-		"stats":{"movespeed":10,"buildtime":300,"health":200,"healspeed":10},
+		"stats":{"movespeed":10,"buildtime":300,"health":1000,"healspeed":10},
 		"cost":{"FOOD":300, "WEREWOLF": 100, "SILVER_ORE": 20},
 		"name":"WEREWOLF",
 		"attackstyles":[
@@ -414,7 +414,7 @@
 	},
 	{
 		"image":"Images/units/lavagolem.png",
-		"stats":{"movespeed":30,"buildtime":0,"health":1000,"healspeed":10},
+		"stats":{"movespeed":30,"buildtime":0,"health":2000,"healspeed":10},
 		"name":"LAVAGOLEM",
 		"attackstyles":[
 			{"damage":200, "cooldown":50, "range":1}
@@ -460,7 +460,7 @@
 	{
 		"image":"Images/units/skeleton.png",
 		"cost":{"WOOD":50},
-		"stats":{"movespeed":25,"buildtime":200,"health":100,"healspeed":50},
+		"stats":{"movespeed":25,"buildtime":200,"health":200,"healspeed":50},
 		"name":"SKELETON",
 		"attackstyles":[
 			{"damage":10, "cooldown":20, "range":1}
@@ -479,7 +479,7 @@
 	{
 		"image":"Images/units/icegiant.png",
 		"cost":{"IRON_BAR":2,"MITHRIL_BAR":2,"FOOD":300},
-		"stats":{"movespeed":30,"buildtime":400,"health":1000,"healspeed":10},
+		"stats":{"movespeed":30,"buildtime":400,"health":2000,"healspeed":10},
 		"name":"ICE_GIANT",
 		"attackstyles":[
 			{"damage":200, "cooldown":50, "range":1}
@@ -650,8 +650,8 @@
 	},
 	{
 		"image":"Images/units/scorpion.png",
-		"cost":{"FOOD":100},
-		"stats":{"movespeed":25,"buildtime":300,"health":100,"healspeed":50},
+		"cost":{"FOOD":200},
+		"stats":{"movespeed":20,"buildtime":300,"health":300,"healspeed":50},
 		"name":"SCORPION",
 		"attackstyles":[
 			{"damage":15, "cooldown":30, "range":1}
