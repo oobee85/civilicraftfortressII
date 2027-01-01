@@ -207,44 +207,46 @@ public class Game {
 				for(UnitType u : buildingUpdate.getProducingUnit()) {
 					localTypes.add(Game.unitTypeMap.get(u.name()));
 				}
-				if (existingBuilding.getProducingUnit().size() > localTypes.size()) {
-					// The existing building queue has an extra entry compared with the same building on the server
-					// this likely means the first entry has finished producing and has been popped
-					// check if the server update matches the rest of the local queue ignoring the first entry
-					int index = 0;
-					boolean match = true;
-					for (UnitType type : existingBuilding.getProducingUnit()) {
-						if (index == 0) {
-							index++;
-							continue;
-						}
-						if (index - 1 > localTypes.size()) {
-							match = false;
-							break;
-						}
-						if (type != localTypes.get(index - 1)) {
-							match = false;
-							break;
-						}
-						index++;
-					}
-					if (match) {
-						existingBuilding.getProducingUnit().remove();
-						System.err.println("queues matched! removed front entry from local queue");
-					}
-					else {
-						existingBuilding.getProducingUnit().clear();
-						existingBuilding.getProducingUnit().addAll(localTypes);
-					}
-				}
-				else if (existingBuilding.getProducingUnit().size() == localTypes.size()) {
-					// likely OK? server and client queues are the same size
-				}
-				else {
-					// existing building has fewer entries than the server building, need to resync
-					existingBuilding.getProducingUnit().clear();
-					existingBuilding.getProducingUnit().addAll(localTypes);
-				}
+				existingBuilding.getProducingUnit().clear();
+				existingBuilding.getProducingUnit().addAll(localTypes);
+//				if (existingBuilding.getProducingUnit().size() > localTypes.size()) {
+//					// The existing building queue has an extra entry compared with the same building on the server
+//					// this likely means the first entry has finished producing and has been popped
+//					// check if the server update matches the rest of the local queue ignoring the first entry
+//					int index = 0;
+//					boolean match = true;
+//					for (UnitType type : existingBuilding.getProducingUnit()) {
+//						if (index == 0) {
+//							index++;
+//							continue;
+//						}
+//						if (index - 1 > localTypes.size()) {
+//							match = false;
+//							break;
+//						}
+//						if (type != localTypes.get(index - 1)) {
+//							match = false;
+//							break;
+//						}
+//						index++;
+//					}
+//					if (match) {
+//						existingBuilding.getProducingUnit().remove();
+//						System.err.println("queues matched! removed front entry from local queue");
+//					}
+//					else {
+//						existingBuilding.getProducingUnit().clear();
+//						existingBuilding.getProducingUnit().addAll(localTypes);
+//					}
+//				}
+//				else if (existingBuilding.getProducingUnit().size() == localTypes.size()) {
+//					// likely OK? server and client queues are the same size
+//				}
+//				else {
+//					// existing building has fewer entries than the server building, need to resync
+//					existingBuilding.getProducingUnit().clear();
+//					existingBuilding.getProducingUnit().addAll(localTypes);
+//				}
 			}
 		}
 		else if(update instanceof Unit) {
@@ -2221,7 +2223,6 @@ public class Game {
 			thingsToPlace.add(Game.unitTypeMap.get("WORKER"));
 			if (easymode || Settings.SPAWN_EXTRA) {
 				addResources(newFaction);
-				newFaction.getResearch(Game.researchTypeMap.get("BRONZE_WORKING")).spendResearch(1000);;
 				thingsToPlace.add(Game.buildingTypeMap.get("BARRACKS"));
 				thingsToPlace.add(Game.buildingTypeMap.get("WORKSHOP"));
 				thingsToPlace.add(Game.buildingTypeMap.get("SMITHY"));

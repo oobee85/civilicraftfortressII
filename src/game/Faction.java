@@ -75,6 +75,7 @@ public class Faction implements Externalizable {
 		latestCompletedResearch = (Research)in.readObject();
 		inventory = (Inventory)in.readObject();
 		upgrades = (Upgrades)in.readObject();
+		researchMap = (HashMap<String, Research>)in.readObject();
 	}
 	@Override
 	public void writeExternal(ObjectOutput out) throws IOException {
@@ -89,6 +90,7 @@ public class Faction implements Externalizable {
 		out.writeObject(latestCompletedResearch);
 		out.writeObject(inventory);
 		out.writeObject(upgrades);
+		out.writeObject(researchMap);
 	}
 	
 	public Faction() { }
