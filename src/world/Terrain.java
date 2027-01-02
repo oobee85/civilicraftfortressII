@@ -7,10 +7,10 @@ public enum Terrain {
 		GRASS 		  (1, 0, 0, new Point(10, 20), new String[] {"Images/terrain/grass16_lowcontrast.png"}),
 		DIRT  		  (1, 0, 0, new Point(1, 10), new String[] {"Images/terrain/dirt16_lowcontrast.png"}),
 		RICHSOIL      (1, 0, 0, new Point(1, 10), new String[] {"Images/terrain/richsoil.png"}),
-		VOLCANO 	  (4, 30, 0.1, new Point(0, 20), new String[] {"Images/terrain/volcano16.png", "Images/terrain/volcano128.png", "Images/terrain/magma512.png"}),
+		VOLCANO 	  (4, 30, 0.1, new Point(0, 20), new String[] {"Images/terrain/volcano16.png", "Images/terrain/volcano128.png", "Images/terrain/magma128.png"}),
 		ROCK 		  (2, 10, 0, new Point(0, 20), new String[] {"Images/terrain/rock16_lowcontrast.png"}),
 		LOWROCK 	  (2, 25, 0, new Point(0, 20), new String[] {"Images/terrain/rock16.png"}),
-		SAND 		  (2, 20, 0, new Point(0, 1), new String[] {"Images/terrain/sand.png"}),
+		SAND 		  (2, 20, 0, new Point(0, 1), new String[] {"Images/terrain/sand32.png"}),
 		BURNED_GROUND (4, 10, 0.08, new Point(0, 20), new String[] {"Images/terrain/burnedground.png"}),
 		OCEAN		  (4, 10, 0.08, new Point(0, 20), new String[] {"Images/terrain/burnedground.png"}), // placeholder terrain, used for ocean biome
 		;

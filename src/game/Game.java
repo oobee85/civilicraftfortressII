@@ -2214,14 +2214,36 @@ public class Game {
 		for (PlayerInfo player : players) {
 			Faction newFaction = new Faction(player.getName(), true, true, true, player.getColor());
 			newFaction.getInventory().addItem(ItemType.WOOD, 100);
-//			newFaction.getInventory().addItem(ItemType.STONE, 200);
 			newFaction.getInventory().addItem(ItemType.FOOD, 200);
-//			newFaction.getInventory().addItem(ItemType.BETTER_WEAPONS, 4);
 			world.addFaction(newFaction);
 
+			BuildingType[] buildings = new BuildingType[] {
+					Game.buildingTypeMap.get("CASTLE"),
+			};
+			PlantType[] plants = new PlantType[] {
+					Game.plantTypeMap.get("BERRY"),
+					Game.plantTypeMap.get("BERRY"),
+					Game.plantTypeMap.get("TREE"),
+					Game.plantTypeMap.get("TREE"),
+					Game.plantTypeMap.get("TREE"),
+					Game.plantTypeMap.get("TREE"),
+					Game.plantTypeMap.get("CACTUS"),
+			};
+			UnitType[] units = new UnitType[] {
+					Game.unitTypeMap.get("WORKER"),
+			};
+			ResourceType[] ores = new ResourceType[] {
+					ResourceType.COPPER,
+					ResourceType.SILVER,
+					ResourceType.COAL,
+					ResourceType.IRON	
+			};
 			LinkedList<Object> thingsToPlace = new LinkedList<>();
-			thingsToPlace.add(Game.buildingTypeMap.get("CASTLE"));
-			thingsToPlace.add(Game.unitTypeMap.get("WORKER"));
+			thingsToPlace.addAll(Arrays.asList(buildings));
+			thingsToPlace.addAll(Arrays.asList(units));
+			thingsToPlace.addAll(Arrays.asList(plants));
+			thingsToPlace.addAll(Arrays.asList(ores));
+			
 			if (easymode || Settings.SPAWN_EXTRA) {
 				addResources(newFaction);
 				thingsToPlace.add(Game.buildingTypeMap.get("BARRACKS"));
@@ -2233,18 +2255,9 @@ public class Game {
 				thingsToPlace.add(Game.unitTypeMap.get("WORKER"));
 				thingsToPlace.add(Game.unitTypeMap.get("CARAVAN"));
 				thingsToPlace.add(Game.unitTypeMap.get("WARRIOR"));
-			}
-			if (Settings.SPAWN_EXTRA) {
+				thingsToPlace.add(Game.unitTypeMap.get("TREBUCHET"));
 				thingsToPlace.add(Game.buildingTypeMap.get("WINDMILL"));
 			}
-			thingsToPlace.add(Game.plantTypeMap.get("STARTINGOREPLANT"));
-			thingsToPlace.add(Game.plantTypeMap.get("BERRY"));
-			thingsToPlace.add(Game.plantTypeMap.get("BERRY"));
-			thingsToPlace.add(Game.plantTypeMap.get("TREE"));
-			thingsToPlace.add(Game.plantTypeMap.get("TREE"));
-			thingsToPlace.add(Game.plantTypeMap.get("TREE"));
-			thingsToPlace.add(Game.plantTypeMap.get("TREE"));
-			thingsToPlace.add(Game.plantTypeMap.get("CACTUS"));
 
 			Tile spawnTile = null;
 
@@ -2284,102 +2297,78 @@ public class Game {
 
 			tovisit.add(spawnTile);
 			visited.add(spawnTile);
+			
+			while (!tovisit.isEmpty()) {
+				Tile current = tovisit.removeFirst();
+				Object placed = null;
+				for (Object thingType : thingsToPlace) {
+					if (thingType instanceof BuildingType) {
+						BuildingType type = (BuildingType) thingType;
+						if (isValidSpawnTileForBuilding(current, type)) {
+							summonBuilding(current, type, newFaction, false, 0);
+							if (current.getPlant() != null) {
+								world.eraseFromExistance(current.getPlant());
+							}
+							placed = thingType;
+							break;
+						}
+					}
+					else if (thingType instanceof ResourceType) {
+						Generation.makeOreVein(current, (ResourceType)thingType, 1, rand);
+						placed = thingType;
+						break;
+					}
+					else if (thingType instanceof PlantType) {
+						if(thingType == Game.plantTypeMap.get("CACTUS")) {
+							if (current.getTerrain() == Terrain.SAND) {
+								world.makePlantVein(current, (PlantType) thingType, 2, rand);
+								placed = thingType;
+								break;
+							}
+						}
+						else if (current.getTerrain().isPlantable(current.getTerrain())
+								&& current.getRoad() == null
+								&& current.liquidAmount < current.liquidType.getMinimumDamageAmount() / 2
+								&& current.hasBuilding() == false) {
+							world.makePlantVein(current, (PlantType) thingType, 2, rand);
+							placed = thingType;
+							break;
+						}
+					}
+					else if (thingType instanceof UnitType) {
+						if (current.liquidAmount < current.liquidType.getMinimumDamageAmount()) {
+							summonUnit(current, (UnitType) thingType, newFaction);
+							placed = thingType;
+							break;
+						}
+					}
+				}
+				if (placed != null) {
+					thingsToPlace.remove(placed);
+				}
+				
+				if (thingsToPlace.isEmpty()) {
+					break;
+				}
 
-			while (!thingsToPlace.isEmpty()) {
-				if (tovisit.size() > 100) {
-					
-					System.err.println(
-							"FAILSAFE, could not find tiles to place " + thingsToPlace.getFirst());
-					Tile current = tovisit.removeFirst();
-					tovisit.clear();
-					visited.clear();
-					visited.add(current);
-					thingsToPlace.remove();
+				if (tovisit.size() < 4) {
+					for (Tile neighbor : current.getNeighbors()) {
+						if (!visited.contains(neighbor)) {
+							visited.add(neighbor);
+							tovisit.add(neighbor);
+						}
+					}
+				}
+				if (visited.size() > 70) {
+					String message = "FAILSAFE, after checking 70 tiles, could not find tiles to place ";
+					for (Object thing : thingsToPlace) {
+						message += thing.toString() + ", ";
+					}
+					System.err.println(message);
 					break;
 				}
 				Collections.shuffle(tovisit);
-				if (tovisit.isEmpty()) {
-					break;
-				}
-				Tile current = tovisit.removeFirst();
-				Object thingType = thingsToPlace.getFirst();
-				if (thingType instanceof BuildingType) {
-					BuildingType type = (BuildingType) thingType;
-					if (isValidSpawnTileForBuilding(current, type)) {
-						summonBuilding(current, type, newFaction, false, 0);
-						thingType = null;
-						if (current.getPlant() != null) {
-							world.eraseFromExistance(current.getPlant());
-						}
-
-					}
-				} else if (thingType instanceof PlantType) {
-					System.out.println(thingType.toString());
-					if(thingType == Game.plantTypeMap.get("STARTINGOREPLANT")) {
-						Generation.makeOreVein(current, ResourceType.COPPER, 1, rand);
-						Generation.makeOreVein(current, ResourceType.SILVER, 1, rand);
-						Generation.makeOreVein(current, ResourceType.IRON, 1, rand);
-						Generation.makeOreVein(current, ResourceType.COAL, 1, rand);
-						thingType = null;
-					}else
-					if (current.getTerrain().isPlantable(current.getTerrain()) && current.getRoad() == null
-							&& current.liquidAmount < current.liquidType.getMinimumDamageAmount() / 2
-							&& current.hasBuilding() == false) {
-						if(thingType == Game.plantTypeMap.get("CACTUS") && current.getTerrain() != Terrain.SAND) {
-//							continue;
-						}else {
-							world.makePlantVein(current, (PlantType) thingType, 2, rand);
-							thingType = null;
-						}
-						
-					}
-					
-				} else if (thingType instanceof UnitType) {
-					if (current.liquidAmount < current.liquidType.getMinimumDamageAmount()) {
-						summonUnit(current, (UnitType) thingType, newFaction);
-						thingType = null;
-					}
-				}
-				if (thingType == null) {
-					tovisit.clear();
-					visited.clear();
-					visited.add(current);
-					thingsToPlace.remove();
-				}
-
-				for (Tile neighbor : current.getNeighbors()) {
-					if (!visited.contains(neighbor)) {
-						visited.add(neighbor);
-						tovisit.add(neighbor);
-					}
-				}
 			}
-			if (Settings.SPAWN_EXTRA) {
-				spawnExtraStuff(newFaction);
-			}
-		}
-	}
-
-	private void spawnExtraStuff(Faction faction) {
-		for (Unit u : faction.getUnits()) {
-			if (u.hasInventory()) {
-				u.getInventory().addItem(ItemType.values()[(int) (Math.random() * ItemType.values().length)],
-						u.getInventory().getMaxStack() / 4);
-			}
-		}
-		Building windmill = null;
-		for (Building b : faction.getBuildings()) {
-			if (b.hasInventory()) {
-				b.getInventory().addItem(ItemType.values()[(int) (Math.random() * ItemType.values().length)],
-						b.getInventory().getMaxStack() / 4);
-			}
-			if (b.getType() == buildingTypeMap.get("WINDMILL")) {
-				windmill = b;
-			}
-		}
-		if (windmill != null) {
-			windmill.setRemainingEffort(0);
-			windmill.setPlanned(true);
 		}
 	}
 

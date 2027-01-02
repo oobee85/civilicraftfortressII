@@ -603,16 +603,6 @@
 			{"type":"game.Unit", "faction":"CYCLOPS"}
 		]
 	},
-	
-	{
-		"image":"Images/units/trader.png",
-		"stats":{"movespeed":15,"buildtime":0,"health":500,"healspeed":50},
-		"name":"TRADER",
-		"attackstyles":[
-			{"damage":40, "cooldown":20, "range":1}
-		],
-		"loot":{"GOLD_ORE":50}
-	},
 	{
 		"image":"Images/units/twig.png",
 		"stats":{"movespeed":0,"buildtime":0,"health":1000,"healspeed":0},
